@@ -1,0 +1,2005 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BRAND-ON | Guía de Marcas Worten Canarias</title>
+    <!-- Favicon SVG Corporativo BRAND-ON (compatible con GitHub Pages y móviles) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23E30613'/%3E%3Cpath d='M32 14v14' stroke='%23FFFFFF' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M21 20.5a15 15 0 1 0 22 0' fill='none' stroke='%23FFFFFF' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='34' r='3.5' fill='%23FFFFFF'/%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23E30613'/%3E%3Cpath d='M32 14v14' stroke='%23FFFFFF' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M21 20.5a15 15 0 1 0 22 0' fill='none' stroke='%23FFFFFF' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='34' r='3.5' fill='%23FFFFFF'/%3E%3C/svg%3E">
+    <meta name="theme-color" content="#E30613">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons para iconos limpios y modernos -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        worten: {
+                            red: '#E30613',
+                            darkRed: '#B8000B',
+                            lightRed: '#FFF0F1',
+                            dark: '#1A1A1A',
+                            gray: '#F4F5F7'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #F4F5F7;
+            color: #1A1A1A;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Estilo de botones tipo Gel / Glossy moderno */
+        .btn-gel-red {
+            background: linear-gradient(180deg, #FF2A36 0%, #E30613 55%, #B8000B 100%);
+            box-shadow: 0 4px 14px rgba(227, 6, 19, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.55);
+            border: 1px solid #B8000B;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .btn-gel-red:hover {
+            background: linear-gradient(180deg, #FF424D 0%, #EE0A17 55%, #C9000C 100%);
+            box-shadow: 0 6px 20px rgba(227, 6, 19, 0.45), inset 0 1px 2px rgba(255, 255, 255, 0.7);
+            transform: translateY(-1px);
+        }
+        .btn-gel-red:active {
+            transform: translateY(1px) scale(0.98);
+            box-shadow: 0 2px 8px rgba(227, 6, 19, 0.3), inset 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-gel-white {
+            background: linear-gradient(180deg, #FFFFFF 0%, #F3F4F6 100%);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+            border: 1px solid #E5E7EB;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .btn-gel-white:hover {
+            background: linear-gradient(180deg, #FFFFFF 0%, #E5E7EB 100%);
+            box-shadow: 0 5px 14px rgba(0, 0, 0, 0.1), inset 0 1px 1px rgba(255, 255, 255, 1);
+            transform: translateY(-1px);
+        }
+        .btn-gel-white:active {
+            transform: translateY(1px) scale(0.98);
+        }
+
+        .btn-gel-dark {
+            background: linear-gradient(180deg, #374151 0%, #1F2937 55%, #111827 100%);
+            box-shadow: 0 4px 12px rgba(17, 24, 39, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.25);
+            border: 1px solid #111827;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .btn-gel-dark:hover {
+            background: linear-gradient(180deg, #4B5563 0%, #374151 55%, #1F2937 100%);
+            transform: translateY(-1px);
+        }
+        .btn-gel-dark:active {
+            transform: translateY(1px) scale(0.98);
+        }
+
+        /* Tarjetas fluidas */
+        .brand-card {
+            transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .brand-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 28px -5px rgba(0, 0, 0, 0.08), 0 8px 16px -6px rgba(227, 6, 19, 0.08);
+        }
+
+        /* Animación de entrada de modal */
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.95) translateY(10px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .modal-animate {
+            animation: modalFadeIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Scrollbar personalizada */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #F4F5F7; }
+        ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+
+        /* Ocultar scrollbar en barras horizontales táctiles de móvil */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-worten-red selection:text-white overflow-x-hidden">
+
+    <!-- Cabecera Corporativa Worten -->
+    <header class="bg-worten-red text-white sticky top-0 z-30 shadow-lg">
+        <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-3 sm:py-4">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+                <!-- Logo y Título -->
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2.5 sm:gap-3">
+                        <div class="bg-white text-worten-red font-black text-xl sm:text-2xl tracking-tighter px-2.5 sm:px-3 py-1 rounded-2xl shadow-inner flex items-center gap-1">
+                            <i class="ph-bold ph-power text-lg sm:text-xl"></i>
+                            <span>worten</span>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-1.5">
+                                <h1 class="text-base sm:text-xl font-black leading-tight tracking-tight">BRAND-ON</h1>
+                                <span class="text-[10px] font-extrabold uppercase bg-black/25 px-2 py-0.5 rounded-full tracking-wider">Canarias</span>
+                            </div>
+                            <p class="text-[11px] sm:text-xs text-red-100 font-medium">Guía Técnica de Electrodomésticos & PAE</p>
+                        </div>
+                    </div>
+                    <!-- Botón Añadir Marca (Móvil) -->
+                    <button type="button" onclick="openAddModal()" class="md:hidden btn-gel-white text-worten-red font-bold text-xs px-3.5 py-2 rounded-full flex items-center gap-1.5 shadow-sm">
+                        <i class="ph-bold ph-plus text-sm"></i> Nueva
+                    </button>
+                </div>
+
+                <!-- Buscador Instantáneo -->
+                <div class="relative flex-1 max-w-xl">
+                    <div class="absolute inset-y-0 left-0 pl-3.5 sm:pl-4 flex items-center pointer-events-none">
+                        <i class="ph-bold ph-magnifying-glass text-gray-400 text-base sm:text-lg"></i>
+                    </div>
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        placeholder="Buscar marca, país o isla..." 
+                        class="w-full pl-10 sm:pl-11 pr-10 py-2.5 bg-white text-gray-900 placeholder-gray-400 rounded-full text-sm font-medium shadow-inner focus:outline-none focus:ring-4 focus:ring-white/30 transition-all"
+                        oninput="filterBrands()"
+                    >
+                    <button 
+                        type="button"
+                        id="clearSearchBtn" 
+                        onclick="clearSearch()" 
+                        class="hidden absolute inset-y-0 right-0 pr-3.5 flex items-center text-gray-400 hover:text-worten-red transition-colors"
+                        title="Limpiar búsqueda"
+                    >
+                        <i class="ph-fill ph-x-circle text-lg"></i>
+                    </button>
+                </div>
+
+                <!-- Botón Añadir Marca (Escritorio) -->
+                <div class="hidden md:flex items-center gap-3">
+                    <button type="button" onclick="openAddModal()" class="btn-gel-white text-worten-red font-bold text-sm px-5 py-2.5 rounded-full flex items-center gap-2">
+                        <i class="ph-bold ph-plus-circle text-lg"></i>
+                        <span>Añadir Marca</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Barra de Filtros Deslizable en Móvil y Estadísticas -->
+    <section class="bg-white border-b border-gray-200 shadow-xs">
+        <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-3">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
+                <!-- Filtros por Categoría (scroll horizontal limpio en móvil) -->
+                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 sm:pb-0" id="categoryFilters">
+                    <button type="button" onclick="setCategory('ALL')" data-cat="ALL" class="filter-btn btn-gel-red text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-full shrink-0">
+                        Todas (<span id="countAll">0</span>)
+                    </button>
+                    <button type="button" onclick="setCategory('GRANDE')" data-cat="GRANDE" class="filter-btn btn-gel-white text-gray-700 text-xs sm:text-sm font-semibold px-4 py-2 rounded-full shrink-0">
+                        <i class="ph-bold ph-washing-machine mr-1 text-worten-red"></i> Grandes (<span class="acronym-term underline decoration-dotted decoration-worten-red cursor-pointer font-bold" onclick="event.stopPropagation(); openAcronymModal('GAE')">GAE</span>)
+                    </button>
+                    <button type="button" onclick="setCategory('PAE')" data-cat="PAE" class="filter-btn btn-gel-white text-gray-700 text-xs sm:text-sm font-semibold px-4 py-2 rounded-full shrink-0">
+                        <i class="ph-bold ph-blender mr-1 text-worten-red"></i> Pequeños (<span class="acronym-term underline decoration-dotted decoration-worten-red cursor-pointer font-bold" onclick="event.stopPropagation(); openAcronymModal('PAE')">PAE</span>)
+                    </button>
+                    <button type="button" onclick="setCategory('PROPIA')" data-cat="PROPIA" class="filter-btn btn-gel-white text-gray-700 text-xs sm:text-sm font-semibold px-4 py-2 rounded-full shrink-0">
+                        <i class="ph-bold ph-seal-check mr-1 text-worten-red"></i> Marca Propia
+                    </button>
+                </div>
+
+                <!-- Filtro por Orden / Estrellas -->
+                <div class="flex items-center justify-between sm:justify-start gap-2">
+                    <span class="text-[11px] font-bold text-gray-500 uppercase tracking-wider shrink-0">Ordenar:</span>
+                    <select id="sortSelect" onchange="filterBrands()" class="w-full sm:w-auto bg-gray-100 border border-gray-200 text-gray-700 text-xs sm:text-sm font-semibold rounded-full px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-worten-red cursor-pointer">
+                        <option value="rating_desc">Mejor Valoradas (5★ a 1★)</option>
+                        <option value="name_asc">Alfabético (A - Z)</option>
+                        <option value="canarias_first">Con sede/SAT directo Canarias</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contenido Principal: Grid de Tarjetas -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-3.5 sm:px-6 lg:px-8 py-5 sm:py-8 pb-28">
+        <!-- Info de resultados y ayuda siglas -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 sm:mb-5">
+            <p id="resultsCounter" class="text-xs sm:text-sm text-gray-600 font-semibold">Mostrando todas las marcas</p>
+            <div class="flex items-center gap-2 text-[11px] sm:text-xs text-gray-500">
+                <span class="inline-flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-full border border-gray-200 shadow-2xs">
+                    <i class="ph-fill ph-info text-worten-red text-sm"></i> Pulsa en cualquier <span class="underline decoration-dotted decoration-worten-red font-bold text-gray-700">SIGLA</span> para ver qué significa
+                </span>
+            </div>
+        </div>
+
+        <!-- Contenedor Grid -->
+        <div id="brandsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
+            <!-- Las tarjetas se renderizan dinámicamente con JS -->
+        </div>
+
+        <!-- Estado Vacío -->
+        <div id="emptyState" class="hidden text-center py-12 sm:py-16 px-4 bg-white rounded-3xl border border-gray-200 shadow-sm">
+            <div class="w-14 h-14 sm:w-16 sm:h-16 bg-worten-lightRed text-worten-red rounded-full flex items-center justify-center mx-auto mb-4">
+                <i class="ph-bold ph-magnifying-glass text-2xl sm:text-3xl"></i>
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-gray-900 mb-1">No encontramos esa marca</h3>
+            <p class="text-xs sm:text-sm text-gray-500 max-w-md mx-auto mb-5">Prueba con otro término de búsqueda o añade la marca manualmente al repositorio.</p>
+            <button type="button" onclick="clearSearch()" class="btn-gel-red text-white text-xs sm:text-sm font-bold px-6 py-2.5 rounded-full">
+                Mostrar todas las marcas
+            </button>
+        </div>
+    </main>
+
+    <!-- Footer Informativo -->
+    <footer class="bg-white border-t border-gray-200 py-5 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-gray-500">
+            <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-worten-red inline-block"></span>
+                <span class="font-semibold text-gray-700">BRAND-ON</span>
+                <span>· Herramienta de consulta interna Worten Canarias</span>
+            </div>
+            <p class="text-center sm:text-right">Valoraciones según consenso (<span class="acronym-term underline decoration-dotted decoration-worten-red cursor-pointer font-bold text-gray-700" onclick="openAcronymModal('OCU')">OCU</span>, Trustpilot y reseñas verificadas).</p>
+        </div>
+    </footer>
+
+    <!-- BARRA FLOTANTE DEL COMPARADOR DE MARCAS (Optimizada para móvil) -->
+    <div id="compareFloatingBar" class="fixed bottom-3 left-1/2 -translate-x-1/2 z-40 hidden w-[94%] max-w-3xl bg-gray-900/95 backdrop-blur-md text-white px-4 py-3 rounded-3xl shadow-2xl border border-gray-700 transition-all duration-300">
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
+            <div class="flex items-center gap-2 flex-wrap justify-between sm:justify-start">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-gray-400 flex items-center gap-1">
+                    <i class="ph-bold ph-scales text-worten-red text-sm"></i> Comparar (<span id="compareCount">0</span>/3):
+                </span>
+                <div id="compareSelectedPills" class="flex items-center gap-1.5 flex-wrap">
+                    <!-- Pills dinámicas de marcas seleccionadas -->
+                </div>
+            </div>
+            <div class="flex items-center justify-end gap-2 shrink-0 border-t sm:border-t-0 border-gray-800 pt-2 sm:pt-0">
+                <button type="button" onclick="clearCompare()" class="text-xs text-gray-400 hover:text-white px-3 py-1.5 rounded-full transition-colors">
+                    Vaciar
+                </button>
+                <button type="button" onclick="openCompareModal()" id="launchCompareBtn" class="btn-gel-red text-white text-xs sm:text-sm font-bold px-4 sm:px-5 py-2 rounded-full flex items-center gap-1.5">
+                    <span>Comparar Ahora</span>
+                    <i class="ph-bold ph-arrows-left-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE FICHA TÉCNICA DETALLADA (CON CABECERA Y PIE FIJOS PARA CERRAR FÁCIL EN MÓVIL) -->
+    <div id="detailModal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center sm:p-4" onclick="closeDetailModal(event)">
+        <div class="bg-white w-full sm:max-w-2xl max-h-[92vh] sm:max-h-[88vh] rounded-t-3xl sm:rounded-3xl overflow-hidden shadow-2xl border border-gray-100 modal-animate flex flex-col" onclick="event.stopPropagation()">
+            
+            <!-- Cabecera Sticky del Modal (Siempre accesible con botón X grande) -->
+            <div class="bg-gradient-to-r from-worten-red to-worten-darkRed px-4 sm:px-6 py-4 sm:py-5 text-white shrink-0 flex items-start justify-between gap-3 shadow-md">
+                <div class="min-w-0">
+                    <div class="flex items-center gap-1.5 flex-wrap mb-1.5">
+                        <span id="modalCategoryBadge" class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider bg-white/20 px-2.5 py-0.5 rounded-full">
+                            Categoría
+                        </span>
+                        <span id="modalOriginBadge" class="text-[11px] sm:text-xs font-semibold bg-black/25 px-2.5 py-0.5 rounded-full flex items-center gap-1">
+                            País
+                        </span>
+                    </div>
+                    <h2 id="modalBrandName" class="text-2xl sm:text-3xl font-black tracking-tight truncate">Nombre Marca</h2>
+                </div>
+                <button type="button" onclick="closeDetailModal()" aria-label="Cerrar ficha" class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white text-worten-red hover:bg-red-50 flex items-center justify-center shadow-lg shrink-0 active:scale-95 transition-transform">
+                    <i class="ph-bold ph-x text-xl"></i>
+                </button>
+            </div>
+
+            <!-- Cuerpo Scrollable del Modal -->
+            <div class="p-4 sm:p-6 space-y-4 sm:space-y-5 overflow-y-auto flex-1">
+                
+                <!-- NUEVO: Narrativa de Identidad de Marca (Empieza con Nombre, País y Esencia) -->
+                <div class="bg-gradient-to-br from-slate-50 to-gray-100/90 rounded-2xl p-4 border border-gray-200/90 shadow-2xs">
+                    <div class="flex items-center gap-2 mb-1.5">
+                        <span class="w-6 h-6 rounded-full bg-worten-red text-white flex items-center justify-center text-xs shrink-0">
+                            <i class="ph-bold ph-buildings"></i>
+                        </span>
+                        <h4 class="text-xs font-extrabold uppercase tracking-wider text-gray-500">Presentación e Identidad de Marca</h4>
+                    </div>
+                    <p id="modalBrandNarrative" class="text-sm sm:text-[15px] text-gray-800 leading-relaxed font-medium">
+                        Narrativa de la marca...
+                    </p>
+                </div>
+
+                <!-- Bloque de Valoración Interactiva -->
+                <div class="bg-white rounded-2xl p-4 border border-gray-200 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-gray-400 block mb-1">Reputación en Internet</span>
+                        <div class="flex items-center gap-2">
+                            <div id="modalStarsContainer" class="flex items-center gap-1 text-2xl">
+                                <!-- Estrellas interactivas -->
+                            </div>
+                            <span id="modalRatingText" class="text-base sm:text-lg font-extrabold text-gray-900 ml-1">4.5 / 5</span>
+                        </div>
+                    </div>
+                    <div class="text-left sm:text-right border-t sm:border-t-0 pt-2.5 sm:pt-0 border-gray-100">
+                        <span id="modalVerdictBadge" class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-green-100 text-green-800">
+                            Muy Recomendada
+                        </span>
+                        <p class="text-[11px] text-gray-400 mt-1">Toca las estrellas para ajustar nota</p>
+                    </div>
+                </div>
+
+                <!-- Argumento Técnico de Venta en Tienda -->
+                <div>
+                    <h4 class="text-xs font-extrabold uppercase tracking-wider text-amber-700 mb-1.5 flex items-center gap-1.5">
+                        <i class="ph-fill ph-lightbulb text-amber-500 text-base"></i> Argumento Técnico para el Cliente
+                    </h4>
+                    <div class="bg-amber-50/90 p-3.5 sm:p-4 rounded-2xl border border-amber-200/80">
+                        <p id="modalTechArgument" class="text-xs sm:text-sm text-gray-800 leading-relaxed font-medium">
+                            Argumento técnico...
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Análisis de Opiniones de Usuarios -->
+                <div>
+                    <h4 class="text-xs font-extrabold uppercase tracking-wider text-worten-red mb-1.5 flex items-center gap-1.5">
+                        <i class="ph-fill ph-chat-centered-text text-worten-red text-base"></i> Opinión General de Compradores
+                    </h4>
+                    <p id="modalReputationSummary" class="text-xs sm:text-sm text-gray-700 leading-relaxed bg-worten-lightRed/50 p-3.5 sm:p-4 rounded-2xl border border-red-100">
+                        Resumen de opiniones...
+                    </p>
+                </div>
+
+                <!-- Datos Técnicos y Contacto -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="bg-gray-50 p-3.5 rounded-2xl border border-gray-200/80 flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-gray-400 block">Teléfono Atención / <span class="underline decoration-dotted decoration-worten-red cursor-pointer" onclick="openAcronymModal('SAT')">SAT</span></span>
+                            <span id="modalPhone" class="text-sm font-extrabold text-gray-900 truncate block">900 000 000</span>
+                        </div>
+                        <button type="button" onclick="copyPhone()" class="btn-gel-white text-gray-700 text-xs font-bold px-3.5 py-2 rounded-full flex items-center gap-1 shrink-0" title="Copiar teléfono">
+                            <i class="ph-bold ph-copy text-worten-red"></i> Copiar
+                        </button>
+                    </div>
+
+                    <div class="bg-gray-50 p-3.5 rounded-2xl border border-gray-200/80 flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-gray-400 block">Web Oficial España</span>
+                            <span class="text-xs font-semibold text-gray-600 truncate block">Catálogo y soporte</span>
+                        </div>
+                        <a id="modalWebsite" href="#" target="_blank" rel="noopener noreferrer" class="btn-gel-red text-white text-xs font-bold px-4 py-2 rounded-full flex items-center gap-1 shrink-0">
+                            Visitar <i class="ph-bold ph-arrow-up-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Presencia y Sede en Canarias -->
+                <div class="bg-emerald-50/80 p-3.5 sm:p-4 rounded-2xl border border-emerald-200">
+                    <div class="flex items-center gap-2 mb-1">
+                        <i class="ph-fill ph-map-pin text-emerald-600 text-base"></i>
+                        <span id="modalCanariasStatus" class="text-xs font-extrabold uppercase tracking-wider text-emerald-800">Presencia en Canarias</span>
+                    </div>
+                    <p id="modalCanariasLocation" class="text-xs sm:text-sm text-gray-700 leading-relaxed">
+                        Ubicación en islas...
+                    </p>
+                </div>
+            </div>
+
+            <!-- Pie Sticky del Modal con Botón Cerrar cómodo para el pulgar -->
+            <div class="bg-gray-50 px-4 sm:px-6 py-3 border-t border-gray-200 shrink-0 flex items-center justify-between gap-3">
+                <button type="button" onclick="toggleCompareFromModal()" id="modalCompareBtn" class="btn-gel-white text-gray-800 text-xs sm:text-sm font-bold px-4 py-2.5 rounded-full flex items-center gap-1.5">
+                    <i class="ph-bold ph-scales text-worten-red"></i>
+                    <span>Comparar</span>
+                </button>
+                <button type="button" onclick="closeDetailModal()" class="btn-gel-dark text-white text-xs sm:text-sm font-bold px-6 py-2.5 rounded-full flex items-center gap-1.5">
+                    <i class="ph-bold ph-x-circle"></i>
+                    <span>Cerrar Ficha</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL COMPARADOR LADO A LADO POR TIPO DE ELECTRODOMÉSTICO (ADAPTADO PARA MÓVIL) -->
+    <div id="compareModal" style="z-index: 5000;" class="fixed inset-0 hidden bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center sm:p-4" onclick="closeCompareModal(event)">
+        <div class="bg-white w-full sm:max-w-5xl max-h-[93vh] sm:max-h-[90vh] rounded-t-3xl sm:rounded-3xl overflow-hidden shadow-2xl border border-gray-100 modal-animate flex flex-col" onclick="event.stopPropagation()">
+            
+            <!-- Cabecera Sticky Modal Comparador -->
+            <div class="bg-gradient-to-r from-gray-900 via-gray-800 to-worten-darkRed px-4 sm:px-6 py-4 text-white shrink-0 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                    <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-2xl bg-worten-red flex items-center justify-center shadow-lg shrink-0">
+                        <i class="ph-bold ph-scales text-xl sm:text-2xl text-white"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <h2 class="text-lg sm:text-2xl font-extrabold tracking-tight truncate">Comparativa Técnica</h2>
+                        <p class="text-[11px] sm:text-xs text-gray-300 truncate">Elige el aparato para ver argumentos reales</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeCompareModal()" aria-label="Cerrar comparativa" class="w-10 h-10 rounded-full bg-white text-gray-900 hover:bg-gray-100 flex items-center justify-center shadow-md shrink-0">
+                    <i class="ph-bold ph-x text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Barra Selectora de Tipo de Electrodoméstico -->
+            <div class="bg-worten-lightRed/70 border-b border-red-100 px-4 sm:px-6 py-3 shrink-0 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                    <span class="w-6 h-6 rounded-full bg-worten-red text-white font-bold text-xs flex items-center justify-center shrink-0">1</span>
+                    <label for="applianceTypeSelect" class="text-xs sm:text-sm font-extrabold text-gray-900">¿Qué electrodoméstico busca el cliente?</label>
+                </div>
+                <div class="flex-1 max-w-md">
+                    <select id="applianceTypeSelect" onchange="renderCompareResults()" class="w-full bg-white border-2 border-worten-red text-gray-900 text-xs sm:text-sm font-bold rounded-full px-3.5 py-2 shadow-xs focus:outline-none focus:ring-4 focus:ring-worten-red/20 cursor-pointer">
+                        <option value="GENERAL">-- Vista General de Marca --</option>
+                        <optgroup label="Grandes Electrodomésticos (GAE)">
+                            <option value="LAVADORA">🧺 Lavadora / Lavasecadora</option>
+                            <option value="SECADORA">👕 Secadora</option>
+                            <option value="FRIGORIFICO">❄️ Frigorífico / Nevera / Combi</option>
+                            <option value="LAVAVAJILLAS">🍽️ Lavavajillas</option>
+                            <option value="HORNO">🔥 Horno</option>
+                            <option value="PLACA">🍳 Placa de Inducción / Vitrocerámica</option>
+                            <option value="CAMPANA">💨 Campana Extractora</option>
+                            <option value="AIRE_ACONDICIONADO">🌬️ Aire Acondicionado / Climatización</option>
+                        </optgroup>
+                        <optgroup label="Pequeños Electrodomésticos (PAE)">
+                            <option value="ASPIRADOR">🧹 Aspirador Escoba / Robot Aspirador</option>
+                            <option value="CAFETERA">☕ Cafetera Superautomática / Espresso</option>
+                            <option value="FREIDORA_AIRE">🍟 Freidora de Aire (Airfryer)</option>
+                            <option value="BATIDORA_ROBOT">🥣 Batidora / Robot de Cocina</option>
+                            <option value="OLLA_ARROCERA">🍚 Olla Arrocera / Multicooker</option>
+                            <option value="PLANCHADO">👔 Plancha / Centro de Planchado</option>
+                            <option value="CUIDADO_PERSONAL">💇 Cuidado Personal (Secador / Afeitadora)</option>
+                        </optgroup>
+                        <optgroup label="Imagen y Otros">
+                            <option value="TELEVISOR">📺 Televisor / Smart TV</option>
+                        </optgroup>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Contenedor Scrollable de Resultados (Tarjetas apiladas en móvil / Columnas en escritorio) -->
+            <div class="p-4 sm:p-6 overflow-y-auto flex-1">
+                <div id="compareTableContainer">
+                    <!-- Renderizado dinámico -->
+                </div>
+            </div>
+
+            <!-- Pie Sticky del Modal Comparador -->
+            <div class="bg-gray-50 px-4 sm:px-6 py-3 border-t border-gray-200 shrink-0 flex items-center justify-between gap-3">
+                <p class="hidden sm:block text-xs text-gray-500"><i class="ph-fill ph-info text-worten-red"></i> Pulsa en cualquier <span class="underline decoration-dotted decoration-worten-red font-bold text-gray-700">sigla</span> para ver su significado.</p>
+                <button type="button" onclick="closeCompareModal()" class="btn-gel-dark text-white text-xs sm:text-sm font-bold px-6 py-2.5 rounded-full w-full sm:w-auto flex items-center justify-center gap-1.5">
+                    <i class="ph-bold ph-x-circle"></i>
+                    <span>Cerrar Comparativa</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- VENTANITA INFORMATIVA DE SIGLAS (POPUP MODAL SIEMPRE AL FRENTE z-index 9999) -->
+    <div id="acronymModal" style="z-index: 9999;" class="fixed inset-0 hidden bg-black/65 backdrop-blur-xs flex items-center justify-center p-4" onclick="closeAcronymModal(event)">
+        <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border-2 border-worten-red/30 modal-animate" onclick="event.stopPropagation()">
+            <div class="bg-worten-red px-5 py-3.5 text-white flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <span class="bg-white text-worten-red font-black text-[10px] px-2.5 py-0.5 rounded-full uppercase tracking-wider">Sigla</span>
+                    <h3 id="acronymTitle" class="text-lg sm:text-xl font-extrabold tracking-tight">SIGLA</h3>
+                </div>
+                <button type="button" onclick="closeAcronymModal()" aria-label="Cerrar sigla" class="w-9 h-9 rounded-full bg-white text-worten-red hover:bg-red-50 flex items-center justify-center shadow-sm transition-colors">
+                    <i class="ph-bold ph-x text-base"></i>
+                </button>
+            </div>
+            <div class="p-5 space-y-3">
+                <div>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-gray-400 block">Significado completo</span>
+                    <p id="acronymFull" class="text-sm sm:text-base font-bold text-gray-900 mt-0.5">Significado</p>
+                </div>
+                <div class="bg-gray-50 p-3.5 rounded-2xl border border-gray-200/80">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-worten-red block mb-1">¿Qué implica para el cliente?</span>
+                    <p id="acronymDesc" class="text-xs sm:text-sm text-gray-700 leading-relaxed">Explicación sencilla...</p>
+                </div>
+            </div>
+            <div class="bg-gray-50 px-5 py-3 border-t border-gray-200 flex justify-end">
+                <button type="button" onclick="closeAcronymModal()" class="btn-gel-red text-white text-xs sm:text-sm font-bold px-5 py-2.5 rounded-full w-full sm:w-auto">
+                    Entendido, cerrar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL PARA AÑADIR NUEVA MARCA (Optimizado para móvil) -->
+    <div id="addModal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center sm:p-4" onclick="closeAddModal(event)">
+        <div class="bg-white w-full sm:max-w-lg max-h-[92vh] rounded-t-3xl sm:rounded-3xl overflow-hidden shadow-2xl border border-gray-100 modal-animate flex flex-col" onclick="event.stopPropagation()">
+            <div class="bg-worten-dark text-white px-5 py-4 shrink-0 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <i class="ph-bold ph-plus-circle text-worten-red text-xl"></i>
+                    <h3 class="font-bold text-base sm:text-lg">Añadir Nueva Marca</h3>
+                </div>
+                <button type="button" onclick="closeAddModal()" class="w-9 h-9 rounded-full bg-white text-gray-900 flex items-center justify-center">
+                    <i class="ph-bold ph-x"></i>
+                </button>
+            </div>
+            
+            <form id="addBrandForm" onsubmit="saveNewBrand(event)" class="p-4 sm:p-6 space-y-4 overflow-y-auto flex-1">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Nombre de la Marca *</label>
+                        <input type="text" id="newName" required placeholder="Ej. Miele" class="w-full px-3.5 py-2 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-worten-red">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Categoría *</label>
+                        <select id="newCategory" class="w-full px-3.5 py-2 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-worten-red bg-white">
+                            <option value="GRANDE">Gran Electrodoméstico (GAE)</option>
+                            <option value="PAE">Pequeño Electrodoméstico (PAE)</option>
+                            <option value="AMBOS">Ambos (GAE y PAE)</option>
+                            <option value="PROPIA">Marca Propia Worten</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 uppercase mb-1">País de Origen *</label>
+                        <input type="text" id="newCountry" required placeholder="Ej. Alemania 🇩🇪" class="w-full px-3.5 py-2 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-worten-red">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Valoración Usuarios *</label>
+                        <select id="newRating" class="w-full px-3.5 py-2 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-worten-red bg-white">
+                            <option value="5">⭐⭐⭐⭐⭐ (5 - Excelente)</option>
+                            <option value="4" selected>⭐⭐⭐⭐ (4 - Muy Buena)</option>
+                            <option value="3">⭐⭐⭐ (3 - Correcta)</option>
+                            <option value="2">⭐⭐ (2 - Mejorable)</option>
+                            <option value="1">⭐ (1 - Baja)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Teléfono SAT / Contacto</label>
+                        <input type="text" id="newPhone" placeholder="Ej. 900 123 456" class="w-full px-3.5 py-2 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-worten-red">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Web Oficial</label>
+                        <input type="url" id="newWebsite" placeholder="https://www..." class="w-full px-3.5 py-2 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-worten-red">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Presencia / Sede en Canarias *</label>
+                    <input type="text" id="newCanarias" required placeholder="Ej. SAT Oficial en Telde (GC) y La Laguna (TF)" class="w-full px-3.5 py-2 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-worten-red">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Resumen de Opiniones / Notas</label>
+                    <textarea id="newSummary" rows="2" placeholder="Breve descripción de puntos fuertes y opinión de los clientes..." class="w-full px-3.5 py-2 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-worten-red"></textarea>
+                </div>
+
+                <div class="flex justify-end gap-3 pt-2">
+                    <button type="button" onclick="closeAddModal()" class="btn-gel-white text-gray-700 font-bold text-sm px-5 py-2.5 rounded-full">Cancelar</button>
+                    <button type="submit" class="btn-gel-red text-white font-bold text-sm px-6 py-2.5 rounded-full">Guardar Marca</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notificación Toast Flotante -->
+    <div id="toastNotification" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-gray-900 text-white px-5 py-3 rounded-full shadow-xl flex items-center gap-2.5 text-sm font-medium">
+        <i class="ph-fill ph-check-circle text-emerald-400 text-lg"></i>
+        <span id="toastMessage">Acción completada</span>
+    </div>
+
+    <script>
+        // Diccionario de siglas técnicas y comerciales para consulta rápida en tienda
+        const acronymsDictionary = {
+            'GAE': {
+                full: 'Grandes Aparatos Electrodomésticos (Gama Blanca)',
+                desc: 'Engloba los electrodomésticos de gran volumen y uso estructural en el hogar: lavadoras, secadoras, frigoríficos, congeladores, lavavajillas, hornos, placas y campanas.'
+            },
+            'PAE': {
+                full: 'Pequeños Aparatos Electrodomésticos',
+                desc: 'Electrodomésticos portátiles o de encimera divididos en cocina (freidoras de aire, batidoras, cafeteras), cuidado del hogar (aspiradores, planchas) y cuidado personal (secadores, afeitadoras).'
+            },
+            'SAT': {
+                full: 'Servicio de Asistencia Técnica',
+                desc: 'Red de talleres y técnicos oficiales autorizados por la marca para reparar averías, gestionar garantías y suministrar repuestos originales en las islas.'
+            },
+            'BSH': {
+                full: 'Bosch und Siemens Hausgeräte (Grupo BSH)',
+                desc: 'El mayor fabricante de electrodomésticos de Europa. Agrupa bajo una misma ingeniería y red técnica en España a las marcas Bosch, Siemens y Balay.'
+            },
+            'OCU': {
+                full: 'Organización de Consumidores y Usuarios',
+                desc: 'Asociación independiente española que realiza análisis comparativos de laboratorio y encuestas reales de fiabilidad y averías a miles de usuarios.'
+            },
+            'OEM': {
+                full: 'Original Equipment Manufacturer (Fabricante de Equipos Originales)',
+                desc: 'Grandes fábricas especializadas (como Midea, Vestel o Gree) que diseñan y producen electrodomésticos para marcas propias como Becken o Kunft. Significa que por dentro llevan la misma ingeniería probada que marcas conocidas, pero a menor precio.'
+            },
+            'SEB': {
+                full: 'Société d\'Emboutissage de Bourgogne (Groupe SEB)',
+                desc: 'Multinacional francesa líder mundial en pequeño electrodoméstico. Engloba marcas como Moulinex, Rowenta, Tefal y Krups, destacando por su compromiso de 15 años de reparabilidad.'
+            },
+            'LiDAR': {
+                full: 'Light Detection and Ranging (Navegación Láser)',
+                desc: 'Sensor láser giratorio en robots aspiradores que mapea la casa con precisión milimétrica incluso a oscuras, permitiendo limpiar por habitaciones sin chocar con muebles.'
+            },
+            'Inverter': {
+                full: 'Motor o Compresor sin Escobillas de Velocidad Variable',
+                desc: 'En lugar de encenderse y apagarse a golpes, regula su velocidad de forma continua. Reduce drásticamente el ruido, el consumo eléctrico y el desgaste mecánico.'
+            },
+            'Direct Drive': {
+                full: 'Motor de Tracción Directa al Tambor (Tecnología LG)',
+                desc: 'El motor va unido directamente al centro del tambor de la lavadora sin correa ni poleas. Menos piezas móviles significa menos vibraciones, menos ruido y mayor durabilidad.'
+            },
+            'EcoBubble': {
+                full: 'Disolución de Detergente en Burbujas (Tecnología Samsung)',
+                desc: 'Mezcla agua, aire y detergente antes de entrar al tambor, creando espuma activa que penetra en los tejidos 40 veces más rápido, permitiendo lavar eficazmente en agua fría.'
+            },
+            'AutoDos': {
+                full: 'Autodosificación Inteligente de Detergente',
+                desc: 'Sistema (como i-DOS en Bosch/Balay o AutoDose en AEG) que calcula el peso y suciedad de la ropa y libera la dosis exacta de detergente, ahorrando hasta un 30% de producto y agua.'
+            },
+            'No-Frost': {
+                full: 'Sistema de Refrigeración sin Escarcha',
+                desc: 'Reparte aire frío seco mediante ventiladores evitando que se forme hielo en las paredes del congelador y conservando mejor los alimentos sin mezclar olores.'
+            },
+            'Zeolith': {
+                full: 'Secado por Minerales Naturales Zeolitas (Bosch/Siemens)',
+                desc: 'Mineral natural que absorbe la humedad y libera calor seco dentro del lavavajillas, logrando secar incluso recipientes de plástico con un consumo eléctrico mínimo.'
+            }
+        };
+
+        // Función para transformar automáticamente siglas conocidas en enlaces interactivos
+        function formatAcronyms(text) {
+            if (!text) return '';
+            let formatted = text;
+            const keys = Object.keys(acronymsDictionary).sort((a, b) => b.length - a.length);
+            keys.forEach(sigla => {
+                // Evitar reemplazar dentro de etiquetas HTML ya creadas usando límite de palabra seguro
+                const escapedSigla = sigla.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                const regex = new RegExp(`(^|[^\\w>])${escapedSigla}(?=$|[^\\w<])`, 'g');
+                formatted = formatted.replace(regex, `$1<span class="acronym-term underline decoration-dotted decoration-worten-red cursor-pointer font-bold text-gray-900 hover:text-worten-red transition-colors" onclick="event.stopPropagation(); openAcronymModal('${sigla}')" title="Pulsa para ver significado de ${sigla}">${sigla}</span>`);
+            });
+            return formatted;
+        }
+
+        // Matriz de argumentos técnicos específicos por tipo de electrodoméstico y marca
+        const applianceComparisons = {
+            'LAVADORA': {
+                label: 'Lavadora / Lavasecadora',
+                defaultTech: 'Motor Inverter estándar y programas eco de bajo consumo.',
+                defaultArg: 'Ofrece ciclos equilibrados para uso diario. Conviene revisar capacidad de tambor (kg) y revoluciones de centrifugado (1200-1400 rpm) según tamaño familiar.',
+                brands: {
+                    'bosch': { tech: 'Motor EcoSilence Drive + Autodosificación AutoDos + ActiveWater', arg: 'La más silenciosa y precisa en consumo: mide la carga al gramo para no gastar agua de más y su autodosificación evita el exceso de jabón que estropea la ropa y la máquina.' },
+                    'balay': { tech: 'Motor ExtraSilencio + Función Pausa+Carga + Control sencillo', arg: 'Misma ingeniería y fiabilidad mecánica que Bosch (grupo BSH), pero con mandos mucho más claros e intuitivos para clientes que buscan facilidad sin menús complejos.' },
+                    'lg': { tech: 'Motor AI Direct Drive (sin correa) + Vapor Steam', arg: 'Tecnológicamente superior en movimiento de tambor: al ir el motor unido directo al tambor sin correa ni poleas, vibra menos, dura más y detecta el tipo de tejido con Inteligencia Artificial.' },
+                    'samsung': { tech: 'Tecnología EcoBubble + Motor Digital Inverter', arg: 'Especialista en lavado en frío: disuelve el detergente en burbujas antes de entrar al tambor para lavar en agua fría con la misma eficacia que en caliente, cuidando colores y ahorrando luz.' },
+                    'aeg': { tech: 'Sistema ÖKOMix + ProSense (cuidado textil delicado)', arg: 'La mejor opción para ropa delicada: premezcla el detergente y suavizante con agua antes de tocar las prendas para evitar manchas químicas y desgaste de fibras.' },
+                    'haier': { tech: 'Motor Direct Motion + Tratamiento antibacterias ABT', arg: 'Motor acoplado directamente al tambor muy silencioso y goma de escotilla con tratamiento antibacterias que evita el moho y malos olores típico de la humedad.' },
+                    'whirlpool': { tech: 'Sensores 6th Sense + Vapor FreshCare+', arg: 'Ideal para gente ocupada: si el cliente tarda en tender, el tambor mueve la ropa con vapor suave hasta 6 horas después de acabar para evitar arrugas y mal olor.' },
+                    'candy': { tech: 'Modelos Slim fondo reducido + Ciclos rápidos <59 min', arg: 'La solución número uno cuando el hueco es estrecho (40-45 cm de fondo) o cuando se buscan ciclos diarios rápidos a precio económico.' },
+                    'becken': { tech: 'Programas esenciales + Garantía directa en tienda Worten', arg: 'Excelente opción económica para pisos de alquiler o presupuestos ajustados, con la tranquilidad de gestionar cualquier incidencia directamente en Worten Canarias.' }
+                }
+            },
+            'SECADORA': {
+                label: 'Secadora',
+                defaultTech: 'Condensación o Bomba de Calor estándar.',
+                defaultArg: 'Recomendamos siempre Bomba de Calor frente a condensación tradicional porque seca a menor temperatura (no encoge la ropa) y consume menos de la mitad de electricidad.',
+                brands: {
+                    'bosch': { tech: 'Bomba de calor + Condensador autolimpiante SelfCleaning', arg: 'En modelos superiores limpia automáticamente las pelusas del condensador en cada ciclo, manteniendo el consumo eléctrico bajo durante toda la vida útil.' },
+                    'aeg': { tech: 'Tecnología SensiDry + AbsoluteCare', arg: 'Referente absoluta en secado delicado: seca a la mitad de temperatura que una secadora convencional, permitiendo secar lana y ropa técnica sin que encoja.' },
+                    'lg': { tech: 'Bomba de calor Dual Inverter + Condensador autolimpiante', arg: 'Doble cilindro Inverter que acelera el secado o maximiza el ahorro energético según el programa elegido, con 10 años de garantía en motor y compresor.' },
+                    'samsung': { tech: 'OptimalDry (3 sensores) + Filtro 2 en 1', arg: 'Sus sensores de humedad, temperatura y limpieza detienen el ciclo en el segundo exacto en que la ropa está seca para no sobrecalentar las fibras.' },
+                    'balay': { tech: 'Bomba de calor + Sensores de humedad AutoSecado', arg: 'Secado homogéneo y muy fácil de programar con paneles claros y buen aislamiento acústico.' }
+                }
+            },
+            'FRIGORIFICO': {
+                label: 'Frigorífico / Nevera / Combi',
+                defaultTech: 'Sistema No-Frost estándar y iluminación LED.',
+                defaultArg: 'En Canarias es clave revisar la clase climática (SN-T) para que rinda bien en verano y la capacidad de los cajones de verduras y carnes.',
+                brands: {
+                    'lg': { tech: 'DoorCooling+ + Linear Cooling + Compresor Inverter', arg: 'Enfría hasta un 32% más rápido gracias a su cascada de aire frontal DoorCooling, manteniendo la temperatura estable incluso al abrir mucho la puerta en verano.' },
+                    'samsung': { tech: 'Aislamiento SpaceMax + Twin Cooling Plus', arg: 'Gracias a paredes más finas de alta densidad ofrece hasta 30-40 litros más de capacidad interior manteniendo las mismas medidas exteriores estándar.' },
+                    'bosch': { tech: 'Sistema VitaFresh + MultiAirflow + PerfectFit', arg: 'Sus cajones VitaFresh regulan humedad y temperatura para triplicar la duración de frutas y carnes, y se puede pegar completamente a la pared sin perder apertura.' },
+                    'balay': { tech: 'Cajones ExtraFresh + Tiradores integrados + No-Frost', arg: 'Calidad de frío alemana BSH con una distribución interior muy práctica y repuestos inmediatos en Canarias.' },
+                    'hisense': { tech: 'Metal Cooling + Total No-Frost + Gran capacidad', arg: 'Imbatible en relación litros/precio: incorpora placa trasera metálica (Metal Cooling) que recupera el frío al instante tras abrir la puerta por mucho menos dinero que marcas europeas.' },
+                    'haier': { tech: 'Cajones MyZone + Luz antibacterias ABT + Diseño Multipuerta', arg: 'Líder mundial en frigoríficos multipuerta y cajones convertibles donde puedes elegir la temperatura exacta del cajón (0°C carne, fruta o bebida rápida).' },
+                    'becken': { tech: 'Total No-Frost + Diseño Inox económico', arg: 'La opción más accesible con respaldo directo en tiendas Worten Canarias para segundas residencias o renovación rápida.' }
+                }
+            },
+            'LAVAVAJILLAS': {
+                label: 'Lavavajillas',
+                defaultTech: 'Programas Eco y media carga estándar.',
+                defaultArg: 'Clave fijarse en la tercera bandeja para cubiertos (gana mucho espacio abajo), el nivel de decibelios (menos de 44 dB es muy silencioso) y el sistema de secado.',
+                brands: {
+                    'bosch': { tech: 'Secado por minerales Zeolith + Motor EcoSilence', arg: 'El rey del lavavajillas: su mineral natural Zeolith absorbe la humedad y genera calor seco, logrando secar incluso los tápers de plástico sin gastar luz.' },
+                    'siemens': { tech: 'Zeolith + varioSpeed Plus + Cestas flexComfort', arg: 'Máxima velocidad y flexibilidad interior: permite acortar cualquier programa hasta un 66% manteniendo la máxima limpieza y brillo en copas.' },
+                    'balay': { tech: 'Motor ExtraSilencio + Cesta regulable RackMatic', arg: 'Fiabilidad total del grupo BSH con una de las tasas de averías más bajas del mercado según la OCU.' },
+                    'aeg': { tech: 'Brazo aspersor satélite + Apertura automática AirDry', arg: 'Su aspersor doble rotativo llega a cada rincón aunque esté muy cargado y abre la puerta 10 cm al final para secar con aire natural.' },
+                    'midea': { tech: 'Doble zona de lavado + Tercera bandeja', arg: 'Ofrece prestaciones de gama media (3ª bandeja y media carga) a precio de entrada con muy buena robustez mecánica.' }
+                }
+            },
+            'HORNO': {
+                label: 'Horno',
+                defaultTech: 'Multifunción ventilado y esmalte de fácil limpieza.',
+                defaultArg: 'Conviene diferenciar entre limpieza Pirólisis (quema la grasa a 500°C convirtiéndola en ceniza) y limpieza por vapor/agua (Aqualisis / HydroClean).',
+                brands: {
+                    'teka': { tech: 'Sistema HydroClean PRO + SurroundTemp + Delegación Canarias', arg: 'Es la marca líder en encastre en Canarias: limpia el horno en 24 minutos con solo un vaso de agua y dispone de stock y repuestos inmediatos en las islas.' },
+                    'bosch': { tech: 'Aire caliente 3D/4D + Pirólisis + Termosonda', arg: 'Su turbina reparte el calor de forma tan uniforme que permite hornear en 3 niveles a la vez sin mezclar sabores.' },
+                    'balay': { tech: 'Aqualisis + Pirólisis + Raíles telescópicos Comfort', arg: 'Combina limpieza por agua para el día a día con pirólisis profunda, además de guías extraíbles muy seguras para no quemarse.' },
+                    'siemens': { tech: 'Cocción con vapor pulseSteam + Pantallas TFT', arg: 'Añade impulsos de vapor durante el horneado para lograr pan crujiente por fuera y asados súper jugosos por dentro.' },
+                    'aeg': { tech: 'Sonda térmica + Ventilador XXL + SteamBake', arg: 'Control exacto de la temperatura interior de la carne para que nunca quede seca.' }
+                }
+            },
+            'PLACA': {
+                label: 'Placa de Inducción / Vitrocerámica',
+                defaultTech: 'Control táctil y zonas de cocción estándar.',
+                defaultArg: 'La inducción calienta el doble de rápido que la vitrocerámica, gasta un 40% menos de luz y es mucho más segura porque el cristal no quema al retirar el recipiente.',
+                brands: {
+                    'balay': { tech: 'Control Deslizante + Zonas Gigantes 28-32 cm + Sprint', arg: 'Referencia en España: sus zonas gigantes permiten usar paelleras o sartenes grandes calentando toda la base por igual.' },
+                    'bosch': { tech: 'DirectSelect + Sensor de fritura PerfectFry', arg: 'Controla la temperatura del aceite para que no se queme ni humee, manteniendo siempre el punto exacto de fritura.' },
+                    'siemens': { tech: 'flexInducción + touchSlider', arg: 'Permite unir zonas para colocar planchas rectangulares o recipientes de cualquier tamaño en cualquier punto.' },
+                    'teka': { tech: 'Zonas Flex + Cristal Schott Ceran + Soporte local', arg: 'Gran resistencia del cristal cerámico y excelente relación calidad-precio con respaldo directo en Canarias.' }
+                }
+            },
+            'CAMPANA': {
+                label: 'Campana Extractora',
+                defaultTech: 'Extracción convencional y filtros metálicos lavables.',
+                defaultArg: 'Importante revisar la capacidad de extracción (m³/h) según tamaño de cocina y el nivel sonoro.',
+                brands: {
+                    'teka': { tech: 'Motores Blindados EcoPower + Iluminación LED', arg: 'Especialistas históricos en extracción: motores muy duraderos, fáciles de limpiar y con recambios garantizados en las islas.' },
+                    'bosch': { tech: 'Motor EcoSilence + Sensor PerfectAir', arg: 'Ajusta automáticamente la potencia de aspiración según la cantidad de humo y olor detectado, siendo de las más silenciosas.' },
+                    'balay': { tech: 'Filtros lavables en lavavajillas + Extracción perimetral', arg: 'Diseño limpio, muy silenciosa y sin bordes cortantes en el interior al cambiar filtros.' }
+                }
+            },
+            'AIRE_ACONDICIONADO': {
+                label: 'Aire Acondicionado / Climatización',
+                defaultTech: 'Tecnología Inverter frío/calor.',
+                defaultArg: 'En Canarias es vital que tenga tratamiento anticorrosión en la unidad exterior por la salinidad costera y bajo nivel sonoro nocturno.',
+                brands: {
+                    'midea': { tech: 'Inverter Quattro + Recubrimiento anticorrosión Golden Fin', arg: 'Es el mayor fabricante mundial de aire acondicionado. Su aleta dorada protege contra el salitre canario y ofrece una fiabilidad altísima a precio muy competitivo.' },
+                    'lg': { tech: 'Compresor Dual Inverter + Control Wi-Fi ThinQ', arg: 'Enfría un 40% más rápido con un ruido mínimo (19 dB en modo sueño) y permite encenderlo desde el móvil antes de llegar a casa.' },
+                    'samsung': { tech: 'Tecnología WindFree (sin corrientes de aire frío)', arg: 'Difunde el aire fresco a través de 23.000 microagujeros sin chorro de aire directo, ideal para dormitorios o personas sensibles al aire.' },
+                    'hisense': { tech: 'Gas ecológico R32 + Filtro 4 en 1 + Bajo consumo', arg: 'Excelente opción calidad-precio con bomba de calor eficiente y filtros antibacterias.' },
+                    'orbegozo': { tech: 'Climatización portátil y ventilación de alto caudal', arg: 'En ventiladores y aire portátil destaca por su potencia de aire y sencillez mecánica sin averías.' }
+                }
+            },
+            'ASPIRADOR': {
+                label: 'Aspirador Escoba / Robot Aspirador',
+                defaultTech: 'Filtración ciclónica y batería de litio.',
+                defaultArg: 'Conviene fijarse en la potencia de succión real (AirWatts o Pascales), el tipo de cepillo (anti-enredos) y si tiene navegación láser en caso de robots.',
+                brands: {
+                    'dyson': { tech: 'Motores Hyperdymium + Ciclones Root Cyclone + Láser', arg: 'La referencia absoluta en aspiración sin cable: no pierde succión al llenarse, su filtro HEPA sella el 99,99% de alérgenos y su láser hace visible el polvo microscópico.' },
+                    'rowenta': { tech: 'Tubo articulado Flex + Gatillo Boost', arg: 'Su tubo se dobla 90° para aspirar debajo de sofás y camas sin agacharse, con una ergonomía y reparabilidad de 15 años.' },
+                    'irobot': { tech: 'Doble rodillo de goma patente Roomba + Dirt Detect', arg: 'En robots aspiradores es el mejor para casas con mascotas o alfombras: sus rodillos de goma no enredan pelo y tiene repuestos disponibles durante décadas.' },
+                    'xiaomi': { tech: 'Navegación láser LiDAR LDS + Mapeo por habitaciones', arg: 'Imbatible en robots láser por su precio: mapea la casa con precisión milimétrica incluso a oscuras y se controla al detalle desde el móvil.' },
+                    'cecotec': { tech: 'Alta potencia en Pascales + Packs muy completos', arg: 'Ofrece especificaciones muy altas y muchos accesorios por la mitad de precio; comprándola en Worten facilitamos al cliente la gestión de garantía.' },
+                    'bosch': { tech: 'Baterías intercambiables Power For All (alianza Bosch)', arg: 'Usa las mismas baterías de 18V que las herramientas Bosch, permitiendo duplicar la autonomía fácilmente y con gran durabilidad.' }
+                }
+            },
+            'CAFETERA': {
+                label: 'Cafetera Superautomática / Espresso',
+                defaultTech: 'Bomba de presión de 15-19 bares y vaporizador.',
+                defaultArg: 'Diferenciar entre café recién molido (superautomática: máximo aroma y ahorro por taza) y brazo tradicional (estilo barista).',
+                brands: {
+                    'delonghi': { tech: 'Grupo infusor extraíble + Molinillos de acero + LatteCrema', arg: 'Líder mundial en café: su grupo infusor se saca con un clic y se lava bajo el grifo en 10 segundos sin pastillas químicas, y hace la crema de leche más densa.' },
+                    'philips': { tech: 'Sistema de leche sin tubos LatteGo + Filtro AquaClean', arg: 'La más limpia y rápida de mantener: su jarra LatteGo tiene solo 2 piezas y ningún tubo interno por donde pase la leche.' },
+                    'smeg': { tech: 'Estética Retro Años 50 + Cuerpo metálico + Thermoblock', arg: 'Combina un calentamiento ultrarrápido de 40 segundos con un diseño icónico en acero que viste la cocina.' }
+                }
+            },
+            'FREIDORA_AIRE': {
+                label: 'Freidora de Aire (Airfryer)',
+                defaultTech: 'Circulación rápida de aire caliente con cesta antiadherente.',
+                defaultArg: 'Importante elegir capacidad según comensales (5,5L-6,5L para 3-4 personas; doble cesta para cocinar dos platos distintos a la vez).',
+                brands: {
+                    'ninja': { tech: 'Doble cesta Dual Zone (Sync/Match) + 240°C Max Crisp', arg: 'Alcanza 240°C (frente a los 200°C habituales) logrando un crujiente real y sincroniza dos cestas independientes para que carne y patatas acaben a la vez.' },
+                    'cosori': { tech: 'Cesta cuadrada + Doble resistencia Dual Blaze (arriba/abajo)', arg: 'La favorita en reseñas: su cesta cuadrada aprovecha mejor el espacio y en modelos Dual Blaze cocina por arriba y por abajo sin tener que agitar la cesta.' },
+                    'cecotec': { tech: 'Tecnología PerfectCook + Gran capacidad económica', arg: 'Ofrece capacidades grandes y acabados inox a precios muy accesibles para iniciarse.' },
+                    'philips': { tech: 'Tecnología Rapid Air con base en forma de estrella', arg: 'Los inventores de la Airfryer: su base patentada hace girar el aire dejando los alimentos tiernos por dentro y crujientes por fuera.' }
+                }
+            },
+            'BATIDORA_ROBOT': {
+                label: 'Batidora / Robot de Cocina',
+                defaultTech: 'Cuchillas de acero inoxidable y selector de velocidades.',
+                defaultArg: 'Valorar la potencia real del motor, el diseño de la campana antisalpicaduras y la disponibilidad de repuestos.',
+                brands: {
+                    'braun': { tech: 'Eje móvil ActiveBlade + Campana antisalpicaduras PowerBell', arg: 'La Minipimer por excelencia: sus cuchillas suben y bajan triturando alimentos duros sin esfuerzo y sin manchar la cocina.' },
+                    'moulinex': { tech: 'Cuchillas Powelix + Reparabilidad 15 años Groupe SEB', arg: 'Tritura un 30% más rápido sin grumos y cuenta con garantía de repuestos asequibles durante 15 años.' },
+                    'taurus': { tech: 'Sistema Turbo Rotation System + Recambios nacionales', arg: 'Muy robusta y duradera con excelente servicio de accesorios en España.' },
+                    'bosch': { tech: 'Cuchilla QuattroBlade de 4 filos + Ergonomía SoftTouch', arg: 'Muy silenciosa, sin vibraciones en la mano y con acoples sólidos.' }
+                }
+            },
+            'OLLA_ARROCERA': {
+                label: 'Olla Arrocera / Multicooker',
+                defaultTech: 'Cubeta antiadherente y función automática mantener caliente.',
+                defaultArg: 'Permite cocinar arroz suelto perfecto sin vigilar el fuego, además de cocción al vapor de verduras y pescados.',
+                brands: {
+                    'ninja': { tech: 'Foodi Multi-Cooker (Olla a presión + Airfryer + Vapor)', arg: 'Es un todo en uno de altísima potencia: cocina arroz, guisos a presión un 70% más rápido y dora con aire caliente en la misma olla.' },
+                    'moulinex': { tech: 'Cubeta esférica + Cocción inteligente por inducción/calor', arg: 'Su cubeta redondeada distribuye el calor de forma homogénea para que el arroz no se pegue ni se pase.' },
+                    'cecotec': { tech: 'Ollas programables GM + Cubeta Excelsior', arg: 'Muy populares por permitir programar la hora exacta de la comida con múltiples menús de cocina tradicional.' },
+                    'orbegozo': { tech: 'Olla arrocera clásica con vaporera + Tapa cristal', arg: 'Sencilla, económica y muy fiable para preparar arroz y verduras al vapor sin complicaciones.' },
+                    'becken': { tech: 'Función cocción y calor automático + Garantía Worten', arg: 'La opción más económica y práctica para uso diario con respaldo directo en tienda.' }
+                }
+            },
+            'PLANCHADO': {
+                label: 'Plancha / Centro de Planchado',
+                defaultTech: 'Vapor continuo y golpe de vapor vertical.',
+                defaultArg: 'El centro de planchado ofrece mucha más presión (bares) que una plancha normal, planchando prendas gruesas de una sola pasada.',
+                brands: {
+                    'rowenta': { tech: 'Suela Microsteam 400 agujeros + Punta de precisión', arg: 'Líder indiscutible en planchado: sus 400 microagujeros reparten el vapor por toda la suela y su punta llega fácilmente entre botones y cuellos.' },
+                    'philips': { tech: 'Tecnología OptimalTEMP (sin regulador de temperatura)', arg: 'Garantiza cero quemaduras: puedes pasar de vaqueros a seda sin ajustar nada e incluso dejar la plancha apoyada encima de la ropa sin que se queme.' },
+                    'braun': { tech: 'Suela bidireccional FreeGlide 3D (curvada hacia atrás)', arg: 'Desliza hacia atrás sin atascarse con botones, bolsillos ni cremalleras.' }
+                }
+            },
+            'CUIDADO_PERSONAL': {
+                label: 'Cuidado Personal (Secador / Afeitadora)',
+                defaultTech: 'Motor DC/AC e iones negativos anti-encrespamiento.',
+                defaultArg: 'Los motores AC profesionales duran mucho más y secan más rápido sin quemar el cabello.',
+                brands: {
+                    'dyson': { tech: 'Motor digital V9 + Control inteligente del calor (40 veces/seg)', arg: 'Mide la temperatura del aire 40 veces por segundo para nunca superar los 150°C, protegiendo el brillo natural del cabello y secando en la mitad de tiempo.' },
+                    'philips': { tech: 'Tecnología OneBlade + Sensores SenseIQ', arg: 'Líder en afeitado y perfilado: recorta, perfila y afeita cualquier longitud de vello sin irritar la piel.' },
+                    'braun': { tech: 'Láminas sónicas Series 7/9 + Cabezal flexible 360°', arg: 'Especialistas en afeitado apurado con láminas que capturan el pelo difícil en menos pasadas.' }
+                }
+            },
+            'TELEVISOR': {
+                label: 'Televisor / Smart TV',
+                defaultTech: 'Resolución 4K UHD con Smart TV y HDR.',
+                defaultArg: 'En televisores conviene diferenciar la tecnología del panel (OLED para negros puros y cine; QLED/MiniLED para salones muy luminosos).',
+                brands: {
+                    'lg': { tech: 'Paneles OLED evo + Procesador α9/α11 AI + webOS', arg: 'El referente mundial en televisores OLED: cada píxel se ilumina de forma independiente logrando negros puros infinitos y el mejor mando Magic Remote tipo puntero.' },
+                    'samsung': { tech: 'Tecnología Neo QLED / Quantum Dot + Pantalla Mate Glare-Free', arg: 'La mejor opción para salones muy luminosos como los de Canarias: ofrece el máximo brillo y colores vivos sin reflejos de ventanas.' },
+                    'philips': { tech: 'Tecnología Ambilight (luces LED traseras inmersivas)', arg: 'Única en el mercado con luces LED en los bordes que proyectan los colores de la pantalla en la pared, haciendo que la tele parezca más grande y descansando la vista.' },
+                    'hisense': { tech: 'Mini-LED ULED + Dolby Vision IQ + Modo Juego 144Hz', arg: 'La mejor relación prestaciones/precio: ofrece paneles Mini-LED con cientos de zonas de atenuación por el precio de un televisor LED básico de otras marcas.' },
+                    'xiaomi': { tech: 'Google TV integrado + Diseño metálico sin marcos', arg: 'Excelente opción económica con sistema operativo Google TV muy fluido y todas las apps disponibles.' }
+                }
+            }
+        };
+
+        // Obtener el argumento específico para una marca y tipo de electrodoméstico
+        function getApplianceSpecificData(brand, applianceKey) {
+            if (!applianceKey || applianceKey === 'GENERAL') {
+                return {
+                    tech: brand.techSpecialty || 'Tecnología estándar de gama',
+                    arg: brand.techArgument || brand.reputationSummary
+                };
+            }
+
+            const appGroup = applianceComparisons[applianceKey];
+            if (!appGroup) {
+                return {
+                    tech: brand.techSpecialty || 'Tecnología estándar',
+                    arg: brand.techArgument || brand.reputationSummary
+                };
+            }
+
+            if (appGroup.brands && appGroup.brands[brand.id]) {
+                return appGroup.brands[brand.id];
+            }
+
+            // Si la marca no fabrica habitualmente ese aparato (ej. Dyson en lavadoras), indicarlo con claridad comercial
+            const isGAEApp = ['LAVADORA', 'SECADORA', 'FRIGORIFICO', 'LAVAVAJILLAS', 'HORNO', 'PLACA', 'CAMPANA', 'AIRE_ACONDICIONADO'].includes(applianceKey);
+            const isPAEApp = ['ASPIRADOR', 'CAFETERA', 'FREIDORA_AIRE', 'BATIDORA_ROBOT', 'OLLA_ARROCERA', 'PLANCHADO', 'CUIDADO_PERSONAL'].includes(applianceKey);
+
+            if ((isGAEApp && brand.category === 'PAE') || (isPAEApp && brand.category === 'GRANDE')) {
+                return {
+                    tech: `No es especialidad de ${brand.name}`,
+                    arg: `${brand.name} está especializada en ${getCategoryLabel(brand.category)}, por lo que no destaca en ${appGroup.label}. Te recomendamos valorar las otras marcas seleccionadas para este aparato.`
+                };
+            }
+
+            return {
+                tech: appGroup.defaultTech,
+                arg: `${appGroup.defaultArg} (${brand.name} aporta ${brand.tagline.toLowerCase()}).`
+            };
+        }
+
+        // Abrir Modal de Comparativa Técnica
+        function openCompareModal() {
+            if (compareList.length < 2) {
+                showToast('Selecciona al menos 2 marcas para comparar');
+                return;
+            }
+
+            // Intentar preseleccionar automáticamente un aparato coherente según las marcas elegidas
+            const selectedBrands = compareList.map(id => brandsData.find(b => b.id === id)).filter(Boolean);
+            const selectEl = document.getElementById('applianceTypeSelect');
+            
+            const allPAE = selectedBrands.every(b => b.category === 'PAE');
+            const allGAE = selectedBrands.every(b => b.category === 'GRANDE');
+            
+            if (allGAE && selectEl.value === 'GENERAL') {
+                selectEl.value = 'LAVADORA';
+            } else if (allPAE && selectEl.value === 'GENERAL') {
+                selectEl.value = 'ASPIRADOR';
+            }
+
+            renderCompareResults();
+
+            document.getElementById('compareModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Renderizar la tabla comparativa según el electrodoméstico elegido en el desplegable
+        // Vista apilada súper legible en móviles y columnas lado a lado en escritorio (lg:)
+        function renderCompareResults() {
+            const selectedBrands = compareList.map(id => brandsData.find(b => b.id === id)).filter(Boolean);
+            const container = document.getElementById('compareTableContainer');
+            const applianceKey = document.getElementById('applianceTypeSelect').value;
+            const applianceTitle = applianceKey === 'GENERAL' ? 'Vista General de Marca' : applianceComparisons[applianceKey].label;
+
+            const colsClass = selectedBrands.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-2';
+
+            let html = `
+                <div class="mb-3 flex items-center justify-between bg-gray-100 px-3.5 py-2 rounded-2xl">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-gray-600">Comparando en:</span>
+                    <span class="text-xs sm:text-sm font-black text-worten-red">${applianceTitle}</span>
+                </div>
+                <div class="grid grid-cols-1 ${colsClass} gap-4 items-stretch">
+            `;
+
+            selectedBrands.forEach(brand => {
+                const specificData = getApplianceSpecificData(brand, applianceKey);
+
+                html += `
+                    <div class="flex flex-col justify-between bg-white border-2 border-gray-200/90 rounded-3xl p-4 shadow-xs space-y-3">
+                        <!-- Cabecera Marca -->
+                        <div class="flex items-center justify-between gap-2 border-b border-gray-100 pb-3">
+                            <div>
+                                <span class="text-[10px] font-bold uppercase text-worten-red bg-worten-lightRed px-2.5 py-0.5 rounded-full inline-block mb-1">${formatAcronyms(getCategoryLabel(brand.category))}</span>
+                                <h3 class="text-xl font-black text-gray-900">${brand.name}</h3>
+                                <span class="text-xs font-semibold text-gray-500 block">${formatAcronyms(brand.country)}</span>
+                            </div>
+                            <div class="text-right bg-gray-50 px-3 py-2 rounded-2xl border border-gray-100 shrink-0">
+                                <div class="flex items-center justify-end gap-0.5 text-sm">${renderStarsHTML(brand.rating, false)}</div>
+                                <span class="text-[11px] font-extrabold text-gray-800 block mt-0.5">${brand.rating}.0 / 5</span>
+                            </div>
+                        </div>
+
+                        <!-- Tecnología Clave en ese Electrodoméstico -->
+                        <div class="bg-worten-lightRed/50 border border-red-100 rounded-2xl p-3">
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-worten-red block mb-1">Tecnología Clave</span>
+                            <p class="text-xs sm:text-sm font-bold text-gray-900 leading-snug">
+                                ${formatAcronyms(specificData.tech)}
+                            </p>
+                        </div>
+
+                        <!-- Argumento Técnico Específico -->
+                        <div class="flex-1 bg-amber-50/70 border border-amber-200/80 rounded-2xl p-3">
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-800 block mb-1">Argumento para el Cliente</span>
+                            <p class="text-xs sm:text-sm text-gray-800 leading-relaxed">
+                                ${formatAcronyms(specificData.arg)}
+                            </p>
+                        </div>
+
+                        <!-- Soporte Canarias -->
+                        <div class="bg-emerald-50/70 border border-emerald-200/80 rounded-2xl p-3">
+                            <div class="flex items-center gap-1.5 mb-0.5">
+                                <i class="ph-fill ph-map-pin text-emerald-600 text-xs"></i>
+                                <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-800">${formatAcronyms(brand.canariasStatus)}</span>
+                            </div>
+                            <p class="text-xs text-gray-700 leading-snug">${formatAcronyms(brand.canariasLocation)}</p>
+                        </div>
+                    </div>
+                `;
+            });
+
+            html += `</div>`;
+            container.innerHTML = html;
+        }
+
+        // Base de datos completa de marcas de Worten Canarias con argumentario técnico de venta
+        let brandsData = [
+            {
+                id: 'bosch',
+                name: 'Bosch',
+                category: 'AMBOS',
+                tagline: 'Ingeniería alemana de referencia en hogar y cocina',
+                country: 'Alemania 🇩🇪',
+                website: 'https://www.bosch-home.es',
+                phone: '976 305 713',
+                hasCanariasHQ: true,
+                canariasStatus: 'Delegación y SAT Oficial',
+                canariasLocation: 'Delegación comercial y almacén regulador en Canarias (Pol. Ind. Arinaga, Gran Canaria y El Mayorazgo, Tenerife), además de red propia de técnicos oficiales BSH en todas las islas.',
+                rating: 5,
+                verdict: 'Top Fiabilidad (5/5)',
+                techSpecialty: 'Motor EcoSilence Drive, autodosificación i-DOS (AutoDos) y secado Zeolith.',
+                techArgument: 'Es la apuesta más segura en precisión y silencio. Su motor EcoSilence sin escobillas ofrece 10 años de garantía, sus paneles antivibración reducen el ruido al mínimo y su sistema de autodosificación inteligente (AutoDos) ahorra agua y detergente en cada lavado.',
+                reputationSummary: 'Una de las marcas mejor valoradas por los consumidores españoles y estudios como la OCU. Destaca por su durabilidad en lavadoras, lavavajillas y frigoríficos, excelente aislamiento acústico y un servicio técnico oficial muy rápido en Canarias.'
+            },
+            {
+                id: 'balay',
+                name: 'Balay',
+                category: 'GRANDE',
+                tagline: 'La marca española más cercana del grupo BSH',
+                country: 'España 🇪🇸 (Grupo BSH)',
+                website: 'https://www.balay.es',
+                phone: '976 305 712',
+                hasCanariasHQ: true,
+                canariasStatus: 'Delegación y SAT Oficial',
+                canariasLocation: 'Comparte estructura logística y Servicio Técnico Oficial BSH en Las Palmas de Gran Canaria (Urb. Ind. Cebadal) y Santa Cruz de Tenerife (Pol. Ind. Costa Sur).',
+                rating: 5,
+                verdict: 'Excelente Calidad-Precio',
+                techSpecialty: 'Tecnología BSH simplificada, motores ExtraSilencio y mandos intuitivos.',
+                techArgument: 'Comparte el mismo corazón mecánico y fábricas que Bosch (grupo BSH), pero con paneles de control mucho más sencillos e intuitivos para clientes que no quieren complicarse con menús digitales complejos.',
+                reputationSummary: 'Altísima satisfacción del cliente en España. Comparte tecnología interna con Bosch y Siemens pero con manejo más intuitivo. Muy apreciada por su facilidad de uso, repuestos garantizados y gran fiabilidad en placas de inducción, hornos y lavado.'
+            },
+            {
+                id: 'lg',
+                name: 'LG',
+                category: 'GRANDE',
+                tagline: 'Innovación tecnológica y motores Inverter de alta durabilidad',
+                country: 'Corea del Sur 🇰🇷',
+                website: 'https://www.lg.com/es',
+                phone: '963 050 500',
+                hasCanariasHQ: true,
+                canariasStatus: 'SAT Oficial en Islas',
+                canariasLocation: 'Sin sede corporativa directa en las islas (central en Madrid), pero cuenta con centros de Servicio Técnico Oficial homologados en Telde/Las Palmas (GC) y La Laguna/Santa Cruz (TF).',
+                rating: 5,
+                verdict: 'Líder en Innovación',
+                techSpecialty: 'Motor AI Direct Drive (sin correa), vapor Steam y compresor Linear Inverter.',
+                techArgument: 'Tecnológicamente líder en lavado y frío. En lavadoras, su motor Direct Drive va unido directo al tambor (sin correa que se rompa) y detecta el peso y suavidad del tejido con Inteligencia Artificial para adaptar el movimiento. En frío, su tecnología DoorCooling enfría un 32% más rápido.',
+                reputationSummary: 'Valoración sobresaliente en frigoríficos americanos, combis No-Frost y lavadoras Direct Drive. Los usuarios destacan el bajo consumo energético, la conectividad ThinQ y la garantía de 10 años en sus compresores y motores.'
+            },
+            {
+                id: 'dyson',
+                name: 'Dyson',
+                category: 'PAE',
+                tagline: 'Tecnología ciclónica de succión y cuidado capilar premium',
+                country: 'Reino Unido 🇬🇧 / Singapur',
+                website: 'https://www.dyson.es',
+                phone: '900 803 649',
+                hasCanariasHQ: false,
+                canariasStatus: 'Envío / Soporte Centralizado',
+                canariasLocation: 'No dispone de sede física ni tienda propia en Canarias. La asistencia técnica y gestión de garantías se realiza por teléfono/web con recogida y envío directo a domicilio.',
+                rating: 5,
+                verdict: 'Referente Premium PAE',
+                techSpecialty: 'Motores digitales Hyperdymium, ciclones Root Cyclone y láser detector de polvo.',
+                techArgument: 'Mientras otras aspiradoras pierden fuerza al llenarse el depósito, su tecnología ciclónica mantiene el 100% de succión constante. Sus filtros HEPA sellados atrapan el 99,99% de partículas microscópicas (ideal para alérgicos) y el cabezal láser revela el polvo invisible en suelos duros.',
+                reputationSummary: 'Considerada el estándar de oro en aspiración sin cable y moldeadores de pelo (Airwrap). Los usuarios aman su potencia constante y ergonomía. El único punto crítico en reseñas es su elevado precio y el coste de baterías de repuesto fuera de garantía.'
+            },
+            {
+                id: 'samsung',
+                name: 'Samsung',
+                category: 'GRANDE',
+                tagline: 'Diseño vanguardista y electrodomésticos conectados',
+                country: 'Corea del Sur 🇰🇷',
+                website: 'https://www.samsung.com/es',
+                phone: '911 750 015',
+                hasCanariasHQ: true,
+                canariasStatus: 'Centros Soporte Oficial',
+                canariasLocation: 'Oficina comercial de soporte en Las Palmas y centros de reparación autorizados en Las Palmas de Gran Canaria (C/ León y Castillo / Miller Bajo) y Santa Cruz de Tenerife.',
+                rating: 4,
+                verdict: 'Muy Recomendada',
+                techSpecialty: 'Lavado en frío EcoBubble, aislamiento SpaceMax y motores Digital Inverter.',
+                techArgument: 'Destaca por aprovechar mejor el espacio y ahorrar energía: su tecnología EcoBubble permite lavar en agua fría con la misma eficacia que en caliente (ahorrando hasta un 70% de luz), y en frigoríficos SpaceMax logra paredes más finas con más litros interiores en el mismo hueco.',
+                reputationSummary: 'Muy buena acogida por su estética moderna (gama Bespoke), capacidad interior SpaceMax en frigoríficos y tecnología EcoBubble en lavado. En reseñas de internet obtiene gran nota en prestaciones, aunque algunos usuarios señalan tiempos de espera variables en repuestos específicos.'
+            },
+            {
+                id: 'siemens',
+                name: 'Siemens',
+                category: 'GRANDE',
+                tagline: 'Vanguardia tecnológica y diseño sofisticado en encastre',
+                country: 'Alemania 🇩🇪 (Grupo BSH)',
+                website: 'https://www.siemens-home.bsh-group.com/es',
+                phone: '976 305 714',
+                hasCanariasHQ: true,
+                canariasStatus: 'Delegación y SAT Oficial',
+                canariasLocation: 'Opera bajo la red oficial BSH Electrodomésticos España con soporte técnico propio y almacén en Gran Canaria y Tenerife.',
+                rating: 5,
+                verdict: 'Gama Alta Fiable',
+                techSpecialty: 'Sensores de precisión varioSpeed, secado Zeolith y placas flexInducción.',
+                techArgument: 'Es la gama más tecnológica y estética del grupo alemán BSH. Incorpora sensores ópticos que miden la turbidez del agua, pantallas TFT táctiles de alta resolución y programas ultrarrápidos varioSpeed para reducir tiempos sin perder calidad.',
+                reputationSummary: 'Excelente reputación entre clientes exigentes. Sus hornos con vapor, placas flexInducción y lavavajillas Zeolith reciben notas altísimas por acabados en acero/cristal y precisión electrónica.'
+            },
+            {
+                id: 'aeg',
+                name: 'AEG',
+                category: 'GRANDE',
+                tagline: 'Cuidado textil avanzado y electrodomésticos de alto rendimiento',
+                country: 'Alemania 🇩🇪 (Grupo Electrolux)',
+                website: 'https://www.aeg.com.es',
+                phone: '912 665 682',
+                hasCanariasHQ: true,
+                canariasStatus: 'SAT Oficial Autorizado',
+                canariasLocation: 'Sin sede corporativa insular; cuenta con servicios técnicos oficiales concertados en Gran Canaria (Las Palmas) y Tenerife (San Cristóbal de La Laguna).',
+                rating: 4,
+                verdict: 'Muy Buena Valoración',
+                techSpecialty: 'Tecnología ProSense, mezcla ÖKOMix y secado delicado SensiDry.',
+                techArgument: 'Especialista absoluta en el cuidado de la ropa delicada. Su tecnología ÖKOMix premezcla el detergente y el suavizante con agua antes de tocar la ropa para evitar manchas y desgaste de fibras, mientras ProSense ajusta tiempo y agua según la carga.',
+                reputationSummary: 'Muy apreciada en secadoras con bomba de calor, lavadoras de gama alta y hornos. Los consumidores destacan el mimo con las prendas delicadas y buenos acabados, situándose un escalón por encima de marcas generalistas.'
+            },
+            {
+                id: 'delonghi',
+                name: 'De\'Longhi',
+                category: 'PAE',
+                tagline: 'Cafeteras espresso, superautomáticas y climatización portátil',
+                country: 'Italia 🇮🇹',
+                website: 'https://www.delonghi.com/es-es',
+                phone: '900 371 388',
+                hasCanariasHQ: false,
+                canariasStatus: 'SAT Concertado en Islas',
+                canariasLocation: 'Sede central española en Barcelona. En Canarias opera mediante talleres de reparación autorizados en Las Palmas de Gran Canaria y Santa Cruz de Tenerife.',
+                rating: 5,
+                verdict: 'Líder en Cafeteras',
+                techSpecialty: 'Molinillos cónicos de acero, sistema Thermoblock y espumador LatteCrema.',
+                techArgument: 'En cafeteras superautomáticas supera a la competencia por su grupo infusor extraíble (se limpia bajo el grifo sin pastillas químicas complejas) y su sistema Thermoblock que calienta el agua exacta en 35 segundos a temperatura estable.',
+                reputationSummary: 'Reputación excelente en cafeteras superautomáticas (Magnifica, Dinamica) y bombas tradicionales (Dedica). Miles de reseñas positivas alaban la calidad del café, durabilidad de sus molinillos y facilidad de limpieza.'
+            },
+            {
+                id: 'becken',
+                name: 'Becken',
+                category: 'PROPIA',
+                tagline: 'Marca exclusiva de Worten: funcionalidad y precio accesible',
+                country: 'Portugal 🇵🇹 (Marca Propia Worten)',
+                website: 'https://canarias.worten.es',
+                phone: '928 912 200',
+                hasCanariasHQ: true,
+                canariasStatus: 'Gestión Directa Tiendas Worten',
+                canariasLocation: 'Respaldo directo en todas las tiendas físicas de Worten Canarias (Gran Canaria, Tenerife, Lanzarote, Fuerteventura, La Palma) y logística local en las islas.',
+                rating: 3,
+                verdict: 'Buena Relación Calidad-Precio',
+                techSpecialty: 'Componentes estandarizados probados y gestión directa postventa en Worten.',
+                techArgument: 'Fabricada por grandes OEM internacionales bajo especificaciones de Worten. Su mayor ventaja competitiva frente a otras marcas económicas es que no dependes de terceros para la garantía: se gestiona directamente en nuestras tiendas de Canarias.',
+                reputationSummary: 'Marca propia del grupo Sonae/Worten. Los clientes valoran muy positivamente su precio económico, estética limpia y la tranquilidad de gestionar la garantía directamente en tienda Worten sin intermediarios. Ideal para segundas residencias o presupuestos ajustados.'
+            },
+            {
+                id: 'kunft',
+                name: 'Kunft',
+                category: 'PROPIA',
+                tagline: 'La gama de entrada más económica de Worten',
+                country: 'Portugal 🇵🇹 (Marca Propia Worten)',
+                website: 'https://canarias.worten.es',
+                phone: '928 912 200',
+                hasCanariasHQ: true,
+                canariasStatus: 'Gestión Directa Tiendas Worten',
+                canariasLocation: 'Soporte directo en la red de tiendas Worten en Canarias. Sustitución o reparación gestionada directamente por el servicio postventa de Worten.',
+                rating: 3,
+                verdict: 'Opción Económica / Primer Precio',
+                techSpecialty: 'Mecánica sencilla sin electrónica compleja y precio mínimo garantizado.',
+                techArgument: 'Ideal cuando el cliente busca funcionalidad directa al menor desembolso posible (alquileres, estudiantes o uso esporádico), con el respaldo inmediato de cambio o soporte en Worten Canarias.',
+                reputationSummary: 'Enfocada 100% al primer precio en microondas, pequeños aparatos de cocina y gama blanca básica. Las opiniones reflejan que cumple correctamente con funciones sencillas por muy poco dinero, aunque con materiales más básicos que marcas tradicionales.'
+            },
+            {
+                id: 'hisense',
+                name: 'Hisense',
+                category: 'GRANDE',
+                tagline: 'Crecimiento imparable en frío y lavado a precios competitivos',
+                country: 'China 🇨🇳',
+                website: 'https://www.hisense.es',
+                phone: '960 468 888',
+                hasCanariasHQ: true,
+                canariasStatus: 'Red SAT Oficial Canarias',
+                canariasLocation: 'Sede central España en Valencia. Dispone de red de asistencia técnica oficial cubierta en Gran Canaria, Tenerife, Lanzarote y Fuerteventura.',
+                rating: 4,
+                verdict: 'Gran Valor en Frío',
+                techSpecialty: 'Tecnología Metal Cooling, Total No-Frost y motores Inverter económicos.',
+                techArgument: 'Ofrece tecnologías propias de gamas muy superiores (como placas interiores Metal Cooling que mantienen el frío al abrir la puerta o cajones de humedad regulable) a un precio hasta un 25% más económico que marcas europeas.',
+                reputationSummary: 'Muy bien valorada en frigoríficos americanos (Cross Door) y combis por ofrecer gran capacidad y acabados inox a precios muy inferiores a marcas europeas. Los usuarios destacan su silenciosidad y buen rendimiento de enfriamiento.'
+            },
+            {
+                id: 'haier',
+                name: 'Haier',
+                category: 'GRANDE',
+                tagline: 'Número 1 mundial en grandes electrodomésticos y vinotecas',
+                country: 'China 🇨🇳',
+                website: 'https://www.haier-europe.com/es_ES',
+                phone: '902 509 123',
+                hasCanariasHQ: true,
+                canariasStatus: 'SAT Oficial en Islas',
+                canariasLocation: 'Presencia mediante distribuidores locales y servicios técnicos oficiales del grupo Haier Europe en Las Palmas y Santa Cruz de Tenerife.',
+                rating: 4,
+                verdict: 'Muy Recomendada',
+                techSpecialty: 'Motor Direct Motion, cajones Fresher Techs y tratamiento antibacterias ABT.',
+                techArgument: 'Su motor Direct Motion va acoplado directamente al eje sin correas (garantía de por vida en motor en muchos modelos) y sus frigoríficos incorporan luz ultravioleta ABT que elimina el 99,9% de bacterias y malos olores.',
+                reputationSummary: 'Sorprende muy gratamente a los compradores por la calidad de construcción de sus frigoríficos multipuerta y lavadoras silenciosas Direct Motion. Se percibe en internet como una marca con acabados premium a precio medio.'
+            },
+            {
+                id: 'cecotec',
+                name: 'Cecotec',
+                category: 'PAE',
+                tagline: 'Innovación española accesible en aspiración y cocina',
+                country: 'España 🇪🇸 (Valencia)',
+                website: 'https://cecotec.es',
+                phone: '963 210 728',
+                hasCanariasHQ: false,
+                canariasStatus: 'SAT Centralizado (Envío)',
+                canariasLocation: 'No tiene sede en Canarias. En compras realizadas en Worten Canarias, la tienda facilita la gestión de garantía frente a los envíos directos desde península.',
+                rating: 3,
+                verdict: 'Popular pero SAT Mejorable',
+                techSpecialty: 'Alta potencia en vatios, navegación láser LiDAR y packs muy equipados.',
+                techArgument: 'Su punto fuerte es ofrecer especificaciones sobre el papel muy altas (motores de muchos vatios, láser LiDAR en robots y múltiples accesorios incluidos) por la mitad de precio que marcas líderes. Comprándola en Worten el cliente evita tener que tramitar envíos a península por su cuenta.',
+                reputationSummary: 'Opiniones polarizadas: sus productos (robots Conga, freidoras Cecofry, robots Mambo) gustan mucho por potencia, accesorios y precio imbatible. Sin embargo, en plataformas como Trustpilot los usuarios penalizan la lentitud de su servicio postventa directo.'
+            },
+            {
+                id: 'ninja',
+                name: 'Ninja',
+                category: 'PAE',
+                tagline: 'Fenómeno mundial en freidoras de aire y batidoras de alta potencia',
+                country: 'Estados Unidos 🇺🇸 (SharkNinja)',
+                website: 'https://ninjakitchen.es',
+                phone: '900 839 453',
+                hasCanariasHQ: false,
+                canariasStatus: 'Soporte Telefónico / Online',
+                canariasLocation: 'Sin delegación física en Canarias. Atención al cliente centralizada en España con gestión de reemplazos por mensajería.',
+                rating: 5,
+                verdict: 'Estrella en Cocina (5/5)',
+                techSpecialty: 'Tecnología Dual Zone (Sync/Match), resistencias de 240°C Max Crisp y cuchillas Auto-iQ.',
+                techArgument: 'A diferencia de freidoras convencionales que llegan a 200°C, Ninja alcanza 240°C (modo Max Crisp) logrando texturas realmente crujientes en menos tiempo, y su función Sync sincroniza dos cestas distintas para que terminen de cocinarse a la vez.',
+                reputationSummary: 'Altísimas valoraciones en todo el mundo. Sus freidoras de aire de doble cesta (Foodi Dual Zone), heladeras Creami y batidoras reciben elogios constantes por su potencia real, robustez de materiales y resultados culinarios superiores.'
+            },
+            {
+                id: 'cosori',
+                name: 'Cosori',
+                category: 'PAE',
+                tagline: 'Referente en freidoras de aire por uniformidad y facilidad',
+                country: 'Estados Unidos 🇺🇸 (Vesync)',
+                website: 'https://cosori.es',
+                phone: '911 230 908',
+                hasCanariasHQ: false,
+                canariasStatus: 'Soporte Online / Garantía Tienda',
+                canariasLocation: 'Sin sede física en Canarias. En Worten Canarias el cliente cuenta con el respaldo directo de tienda durante el periodo de garantía legal.',
+                rating: 5,
+                verdict: 'Favorita en Airfryers',
+                techSpecialty: 'Circulación de aire 360° ThermoIQ, doble resistencia (gama Dual Blaze) y cestas cuadradas.',
+                techArgument: 'Su formato de cesta cuadrada aprovecha mucho mejor la superficie que las cestas redondas. En modelos como Dual Blaze incorpora doble resistencia (arriba y abajo), evitando tener que abrir la cesta a mitad de cocción para remover.',
+                reputationSummary: 'Una de las marcas con mejores reseñas verificadas en cocina saludable. Los usuarios destacan que sus cestas antiadherentes duran más que la media, cocinan de forma muy homogénea y son muy silenciosas.'
+            },
+            {
+                id: 'teka',
+                name: 'Teka',
+                category: 'GRANDE',
+                tagline: 'Encastre de cocina, fregaderos, hornos y campanas extractoras',
+                country: 'Alemania 🇩🇪 / España 🇪🇸',
+                website: 'https://www.teka.com/es-es',
+                phone: '902 111 211',
+                hasCanariasHQ: true,
+                canariasStatus: 'Delegación Propia en Canarias',
+                canariasLocation: 'Cuenta con delegación comercial y almacén propio en Canarias (Pol. Ind. El Goro, Telde - Gran Canaria y Pol. Ind. Güímar/La Laguna - Tenerife), garantizando stock rápido.',
+                rating: 4,
+                verdict: 'Muy Fiable en Encastre',
+                techSpecialty: 'Limpieza HydroClean, hornos SurroundTemp y campanas silenciosas.',
+                techArgument: 'En encastre (hornos, placas y campanas) es la marca con mejor logística local en Canarias. Su sistema HydroClean limpia el horno usando solo un vaso de agua en 24 minutos sin gastar tanta luz como una pirólisis tradicional.',
+                reputationSummary: 'Marca muy arraigada en los hogares canarios gracias a su delegación local. Muy bien valorada en campanas extractoras, placas, hornos pirolíticos y fregaderos por su durabilidad y facilidad para encontrar repuestos.'
+            },
+            {
+                id: 'whirlpool',
+                name: 'Whirlpool',
+                category: 'GRANDE',
+                tagline: 'Tecnología 6th Sense para el ahorro de agua y energía',
+                country: 'Estados Unidos 🇺🇸',
+                website: 'https://www.whirlpool.es',
+                phone: '902 203 204',
+                hasCanariasHQ: true,
+                canariasStatus: 'SAT Oficial en Islas',
+                canariasLocation: 'Sin sede corporativa insular; dispone de servicios técnicos oficiales concertados en Las Palmas de Gran Canaria y Santa Cruz de Tenerife.',
+                rating: 4,
+                verdict: 'Sólida y Equilibrada',
+                techSpecialty: 'Sensores 6th Sense, tecnología FreshCare+ (vapor tras lavado) y hornos Cook4.',
+                techArgument: 'Destaca por su comodidad inteligente: su sistema FreshCare+ masajea la ropa con vapor suave hasta 6 horas después de acabar la lavadora para que no coja mal olor ni arrugas si el cliente no está en casa para tender.',
+                reputationSummary: 'Buena valoración general en lavadoras de carga superior, microondas encastrables (líderes en tecnología Crisp) y frigoríficos. Los clientes aprecian la sencillez de sus programas automáticos Sexto Sentido.'
+            },
+            {
+                id: 'candy',
+                name: 'Candy',
+                category: 'GRANDE',
+                tagline: 'Conectividad inteligente y soluciones compactas a buen precio',
+                country: 'Italia 🇮🇹 (Grupo Haier)',
+                website: 'https://www.candy-home.com/es_ES',
+                phone: '902 100 150',
+                hasCanariasHQ: true,
+                canariasStatus: 'SAT Concertado en Islas',
+                canariasLocation: 'Asistencia técnica cubierta a través de la red de talleres autorizados de Haier Europe en Gran Canaria y Tenerife.',
+                rating: 3,
+                verdict: 'Económica y Conectada',
+                techSpecialty: 'Modelos Slim de fondo reducido (40-45 cm), ciclos rápidos y control Wi-Fi hOn.',
+                techArgument: 'Es la solución perfecta cuando hay problemas de espacio (lavadoras de fondo reducido con gran capacidad) o cuando el cliente busca ciclos rápidos diarios de menos de 59 minutos a un precio muy económico.',
+                reputationSummary: 'Popular por ofrecer lavadoras y secadoras con Wi-Fi (app hOn) y modelos de fondo reducido a precios muy competitivos. Las reseñas indican buena relación prestaciones/precio, aunque con acabados plásticos más sencillos.'
+            },
+            {
+                id: 'moulinex',
+                name: 'Moulinex',
+                category: 'PAE',
+                tagline: 'Tradición francesa en preparación de alimentos y batidoras',
+                country: 'Francia 🇫🇷 (Groupe SEB)',
+                website: 'https://www.moulinex.es',
+                phone: '913 753 338',
+                hasCanariasHQ: true,
+                canariasStatus: 'SAT Oficial Groupe SEB',
+                canariasLocation: 'Amplia red de servicios técnicos oficiales Groupe SEB en Gran Canaria, Tenerife, Lanzarote y Fuerteventura, con compromiso de reparabilidad de 15 años.',
+                rating: 4,
+                verdict: 'Clásico Muy Fiable',
+                techSpecialty: 'Cuchillas Powelix de 4 hojas y compromiso de reparabilidad 15 años SEB.',
+                techArgument: 'Sus cuchillas Powelix trituran hasta un 30% más rápido sin dejar grumos, y pertenece al grupo francés SEB, que garantiza piezas de repuesto a precio justo durante 15 años (frente a marcas baratas que se tiran si se rompe un vaso).',
+                reputationSummary: 'Gran confianza del consumidor en batidoras de mano (Quickchef), picadoras, robots de cocina Companion y panificadoras. Se valora especialmente la disponibilidad de accesorios y repuestos.'
+            },
+            {
+                id: 'rowenta',
+                name: 'Rowenta',
+                category: 'PAE',
+                tagline: 'Referencia en planchado, aspiración silenciosa y cuidado personal',
+                country: 'Alemania 🇩🇪 (Groupe SEB)',
+                website: 'https://www.rowenta.es',
+                phone: '913 753 338',
+                hasCanariasHQ: true,
+                canariasStatus: 'SAT Oficial Groupe SEB',
+                canariasLocation: 'Cobertura técnica oficial mediante los talleres autorizados de Groupe SEB en las principales islas del archipiélago.',
+                rating: 4,
+                verdict: 'Muy Recomendada en Hogar',
+                techSpecialty: 'Suelas Microsteam 400 agujeros, tubo articulado Flex y acústica silenciosa.',
+                techArgument: 'En aspiración escoba destaca por su tubo articulado Flex que permite aspirar debajo de camas y sofás sin agacharse. En planchado, sus suelas con 400 microagujeros distribuyen el vapor mucho mejor que las planchas convencionales.',
+                reputationSummary: 'Muy querida por los usuarios en centros de planchado, ventiladores silenciosos (Turbo Silence) y aspiradores escoba X-Force. Destaca por su buena ergonomía y garantía de reparabilidad.'
+            },
+            {
+                id: 'braun',
+                name: 'Braun',
+                category: 'PAE',
+                tagline: 'Diseño funcional alemán en afeitado y batidoras Minipimer',
+                country: 'Alemania 🇩🇪 (P&G / De\'Longhi)',
+                website: 'https://www.braun.es',
+                phone: '900 814 208',
+                hasCanariasHQ: true,
+                canariasStatus: 'SAT Oficial en Islas',
+                canariasLocation: 'Servicios técnicos autorizados en Las Palmas de Gran Canaria y Santa Cruz de Tenerife para gama de cocina y cuidado personal.',
+                rating: 5,
+                verdict: 'Durabilidad Comprobada',
+                techSpecialty: 'Campana antisalpicaduras PowerBell, eje ActiveBlade y láminas sónicas de afeitado.',
+                techArgument: 'En batidoras de mano, su eje móvil ActiveBlade sube y baja triturando alimentos duros con la mitad de esfuerzo y sin salpicar. En afeitado, sus láminas capturan el vello difícil sin irritar la piel sensible.',
+                reputationSummary: 'Sus batidoras Minipimer y afeitadoras eléctricas Series 7/9 acumulan décadas de reseñas excelentes. Los clientes destacan que son aparatos hechos para durar muchos años sin perder eficacia.'
+            },
+            {
+                id: 'philips',
+                name: 'Philips',
+                category: 'PAE',
+                tagline: 'Líder europeo en cuidado personal, cafeteras y hogar',
+                country: 'Países Bajos 🇳🇱',
+                website: 'https://www.philips.es',
+                phone: '913 496 580',
+                hasCanariasHQ: true,
+                canariasStatus: 'SAT Oficial en Islas',
+                canariasLocation: 'Red de centros de asistencia técnica oficial en Gran Canaria (Las Palmas) y Tenerife (Santa Cruz / La Laguna).',
+                rating: 5,
+                verdict: 'Excelente Reputación',
+                techSpecialty: 'Sistema sin tubos LatteGo, sensores SenseIQ y tecnología OneBlade.',
+                techArgument: 'En cafeteras automáticas su sistema LatteGo espuma la leche en una jarra de solo 2 piezas sin tubos internos, limpiándose bajo el grifo en 15 segundos (el punto más limpio del mercado).',
+                reputationSummary: 'Valoración muy alta en recortadoras OneBlade, depilación Lumea, cepillos Sonicare y cafeteras LatteGo. Los consumidores destacan la suavidad, ergonomía y fiabilidad electrónica.'
+            },
+            {
+                id: 'taurus',
+                name: 'Taurus',
+                category: 'PAE',
+                tagline: 'Marca española histórica de pequeños electrodomésticos',
+                country: 'España 🇪🇸 (Lleida)',
+                website: 'https://taurus-home.com',
+                phone: '902 118 050',
+                hasCanariasHQ: true,
+                canariasStatus: 'SAT Autorizado en Islas',
+                canariasLocation: 'Sede central en Oliana (Lleida). Cuenta con talleres de servicio técnico autorizado en Las Palmas de Gran Canaria y Tenerife.',
+                rating: 4,
+                verdict: 'Buena Calidad-Precio',
+                techSpecialty: 'Sistema Turbo Rotation System en batidoras y recambios nacionales accesibles.',
+                techArgument: 'Marca española con gran trayectoria y excelente disponibilidad de repuestos en las islas. Ofrece motores robustos en batidoras Bapi y climatización portátil a precios muy contenidos.',
+                reputationSummary: 'Muy popular en batidoras Bapi, tostadores, calefacción y ventilación. Los clientes valoran encontrar un producto nacional de confianza a precios muy razonables.'
+            },
+            {
+                id: 'orbegozo',
+                name: 'Orbegozo',
+                category: 'PAE',
+                tagline: 'Amplísimo catálogo de clima, cocina y hogar económico',
+                country: 'España 🇪🇸 (Murcia)',
+                website: 'https://orbegozo.com',
+                phone: '968 305 033',
+                hasCanariasHQ: false,
+                canariasStatus: 'Distribución Local Canarias',
+                canariasLocation: 'Fuerte presencia mediante distribuidores mayoristas en Canarias, aunque no posee sede propia en las islas. Garantía gestionada a través del punto de venta.',
+                rating: 4,
+                verdict: 'Práctica y Económica',
+                techSpecialty: 'Sencillez mecánica sin fallos electrónicos y alto caudal de aire.',
+                techArgument: 'Cuando el cliente busca un ventilador potente o un aparato básico de cocina que funcione años sin placas electrónicas delicadas, Orbegozo ofrece una fiabilidad altísima por muy poco dinero.',
+                reputationSummary: 'Muy bien valorada en ventiladores, estufas, cafeteras italianas y pequeños aparatos básicos. No busca el lujo, pero los compradores coinciden en que ofrece una fiabilidad sorprendente para su bajo precio.'
+            },
+            {
+                id: 'irobot',
+                name: 'iRobot (Roomba)',
+                category: 'PAE',
+                tagline: 'Pioneros en robots aspiradores inteligentes',
+                country: 'Estados Unidos 🇺🇸',
+                website: 'https://www.irobot.es',
+                phone: '900 838 015',
+                hasCanariasHQ: false,
+                canariasStatus: 'Soporte Centralizado',
+                canariasLocation: 'Sin sede física en Canarias. Atención al cliente telefónica y gestión de reparaciones mediante envío.',
+                rating: 4,
+                verdict: 'Referente en Aspiración',
+                techSpecialty: 'Doble rodillo de goma multisuperficie y detección óptica Dirt Detect.',
+                techArgument: 'Su mayor ventaja frente a marcas chinas es su doble rodillo de goma patente exclusiva: no se enreda el pelo largo ni de mascotas y levanta mucha más suciedad de alfombras, además de tener repuestos garantizados durante años.',
+                reputationSummary: 'Muy apreciada por la eficacia de sus cepillos de goma (especialmente para pelos de mascotas) y facilidad para comprar repuestos originales y compatibles. Algunos usuarios señalan que la navegación por cámara es más lenta que el láser LiDAR.'
+            },
+            {
+                id: 'xiaomi',
+                name: 'Xiaomi',
+                category: 'PAE',
+                tagline: 'Ecosistema inteligente de limpieza y aire conectado',
+                country: 'China 🇨🇳',
+                website: 'https://www.mi.com/es',
+                phone: '900 128 128',
+                hasCanariasHQ: true,
+                canariasStatus: 'Tiendas y Soporte en Islas',
+                canariasLocation: 'Presencia comercial con tiendas Xiaomi Store en Gran Canaria (CC Las Arenas / Triana) y Tenerife (CC Meridiano), además de soporte postventa autorizado.',
+                rating: 4,
+                verdict: 'Top Tecnología / Precio',
+                techSpecialty: 'Navegación láser LiDAR LDS, sensores de partículas láser y control app Mi Home.',
+                techArgument: 'Imbatible en inteligencia y sensores por su precio: sus robots aspiradores montan navegación láser LiDAR de mapeo rápido y sus purificadores detectan partículas PM2.5 en tiempo real desde el móvil.',
+                reputationSummary: 'Excelente valoración en robots aspiradores con navegación láser LiDAR, purificadores de aire y freidoras inteligentes. Los usuarios destacan la integración con la app Mi Home y un precio difícil de igualar.'
+            },
+            {
+                id: 'midea',
+                name: 'Midea',
+                category: 'AMBOS',
+                tagline: 'Gigante mundial en climatización y electrodomésticos',
+                country: 'China 🇨🇳',
+                website: 'https://www.midea.com/es',
+                phone: '911 232 230',
+                hasCanariasHQ: true,
+                canariasStatus: 'Red SAT Climatización/Gama Blanca',
+                canariasLocation: 'Operativa en Canarias mediante distribuidores oficiales de climatización y servicios técnicos concertados en Gran Canaria, Tenerife, Lanzarote y Fuerteventura.',
+                rating: 4,
+                verdict: 'Sólida y Competitiva',
+                techSpecialty: 'Compresores Inverter Quattro, motores BLDC y fabricación propia integral.',
+                techArgument: 'Es el mayor fabricante mundial de aire acondicionado y fabrica componentes clave para muchas marcas europeas. Ofrece una robustez mecánica excelente en climatización, lavavajillas y microondas sin pagar sobrecoste de marca.',
+                reputationSummary: 'Uno de los mayores fabricantes del mundo (fabrica componentes para muchas marcas europeas). Muy bien valorada en aire acondicionado, lavavajillas y microondas por ofrecer gran robustez a precios moderados.'
+            },
+            {
+                id: 'smeg',
+                name: 'Smeg',
+                category: 'AMBOS',
+                tagline: 'Icono del diseño retro italiano años 50',
+                country: 'Italia 🇮🇹',
+                website: 'https://www.smeg.com/es',
+                phone: '935 650 250',
+                hasCanariasHQ: false,
+                canariasStatus: 'SAT Autorizado en Islas',
+                canariasLocation: 'Sede española en Barcelona. Cuenta con técnicos autorizados en Las Palmas de Gran Canaria y Santa Cruz de Tenerife.',
+                rating: 4,
+                verdict: 'Diseño Exclusivo',
+                techSpecialty: 'Cuerpos de acero estampado pintado, estética Años 50 y acabados cromados.',
+                techArgument: 'Es una pieza de decoración funcional: frente a tostadores o batidoras de plástico ligero, Smeg emplea carcasas metálicas pesadas de alta calidad y esmaltados exclusivos que revalorizan cualquier cocina.',
+                reputationSummary: 'Amada por su estética única en tostadores, hervidores, batidoras y frigoríficos de colores. Los compradores destacan la calidad de los materiales metálicos y acabados, aunque señalan que se paga un sobreprecio importante por el diseño.'
+            }
+        ];
+
+        let currentCategory = 'ALL';
+        let currentModalBrandId = null;
+        let compareList = []; // IDs de hasta 3 marcas para comparar
+
+        // Inicialización al cargar la página
+        document.addEventListener('DOMContentLoaded', () => {
+            updateCounts();
+            filterBrands();
+        });
+
+        // Abrir ventanita informativa de siglas
+        function openAcronymModal(sigla) {
+            const info = acronymsDictionary[sigla];
+            if (!info) return;
+
+            document.getElementById('acronymTitle').textContent = sigla;
+            document.getElementById('acronymFull').textContent = info.full;
+            document.getElementById('acronymDesc').textContent = info.desc;
+
+            document.getElementById('acronymModal').classList.remove('hidden');
+        }
+
+        // Cerrar ventanita informativa de siglas
+        function closeAcronymModal(event) {
+            if (event && event.target !== event.currentTarget) return;
+            document.getElementById('acronymModal').classList.add('hidden');
+        }
+
+        // Actualizar contadores de filtros
+        function updateCounts() {
+            document.getElementById('countAll').textContent = brandsData.length;
+        }
+
+        // Generar HTML de estrellas (de 1 a 5)
+        function renderStarsHTML(rating, interactive = false) {
+            let html = '';
+            for (let i = 1; i <= 5; i++) {
+                const isFilled = i <= rating;
+                const colorClass = isFilled ? 'text-amber-400' : 'text-gray-300';
+                const iconClass = isFilled ? 'ph-fill ph-star' : 'ph-bold ph-star';
+                if (interactive) {
+                    html += `<button type="button" onclick="updateBrandRating(${i})" class="${colorClass} hover:scale-125 transition-transform focus:outline-none" title="Valorar con ${i} estrellas"><i class="${iconClass}"></i></button>`;
+                } else {
+                    html += `<i class="${iconClass} ${colorClass}"></i>`;
+                }
+            }
+            return html;
+        }
+
+        // Obtener etiqueta legible de categoría
+        function getCategoryLabel(cat) {
+            switch(cat) {
+                case 'GRANDE': return 'Gran Electrodoméstico (GAE)';
+                case 'PAE': return 'Pequeño Electrodoméstico (PAE)';
+                case 'PROPIA': return 'Marca Propia Worten';
+                case 'AMBOS': return 'GAE y PAE';
+                default: return 'Electrodomésticos';
+            }
+        }
+
+        // Cambiar filtro de categoría
+        function setCategory(cat) {
+            currentCategory = cat;
+            
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.classList.remove('btn-gel-white', 'text-gray-700');
+                    btn.classList.add('btn-gel-red', 'text-white');
+                } else {
+                    btn.classList.remove('btn-gel-red', 'text-white');
+                    btn.classList.add('btn-gel-white', 'text-gray-700');
+                }
+            });
+
+            filterBrands();
+        }
+
+        // Limpiar búsqueda
+        function clearSearch() {
+            const input = document.getElementById('searchInput');
+            input.value = '';
+            document.getElementById('clearSearchBtn').classList.add('hidden');
+            filterBrands();
+            input.focus();
+        }
+
+        // Filtrar y ordenar marcas
+        function filterBrands() {
+            const query = document.getElementById('searchInput').value.trim().toLowerCase();
+            const sortBy = document.getElementById('sortSelect').value;
+            const clearBtn = document.getElementById('clearSearchBtn');
+
+            if (query.length > 0) {
+                clearBtn.classList.remove('hidden');
+            } else {
+                clearBtn.classList.add('hidden');
+            }
+
+            let filtered = brandsData.filter(brand => {
+                const matchesSearch = 
+                    brand.name.toLowerCase().includes(query) ||
+                    brand.country.toLowerCase().includes(query) ||
+                    brand.tagline.toLowerCase().includes(query) ||
+                    brand.canariasLocation.toLowerCase().includes(query) ||
+                    (brand.techSpecialty && brand.techSpecialty.toLowerCase().includes(query));
+
+                let matchesCat = true;
+                if (currentCategory === 'GRANDE') {
+                    matchesCat = (brand.category === 'GRANDE' || brand.category === 'AMBOS');
+                } else if (currentCategory === 'PAE') {
+                    matchesCat = (brand.category === 'PAE' || brand.category === 'AMBOS');
+                } else if (currentCategory === 'PROPIA') {
+                    matchesCat = (brand.category === 'PROPIA');
+                }
+
+                return matchesSearch && matchesCat;
+            });
+
+            filtered.sort((a, b) => {
+                if (sortBy === 'rating_desc') {
+                    if (b.rating !== a.rating) return b.rating - a.rating;
+                    return a.name.localeCompare(b.name);
+                } else if (sortBy === 'name_asc') {
+                    return a.name.localeCompare(b.name);
+                } else if (sortBy === 'canarias_first') {
+                    if (a.hasCanariasHQ === b.hasCanariasHQ) return b.rating - a.rating;
+                    return a.hasCanariasHQ ? -1 : 1;
+                }
+                return 0;
+            });
+
+            renderGrid(filtered);
+        }
+
+        // Renderizar tarjetas en el Grid
+        function renderGrid(brands) {
+            const grid = document.getElementById('brandsGrid');
+            const emptyState = document.getElementById('emptyState');
+            const counter = document.getElementById('resultsCounter');
+
+            grid.innerHTML = '';
+
+            if (brands.length === 0) {
+                grid.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                counter.textContent = '0 marcas encontradas';
+                return;
+            }
+
+            grid.classList.remove('hidden');
+            emptyState.classList.add('hidden');
+            counter.textContent = `Mostrando ${brands.length} ${brands.length === 1 ? 'marca' : 'marcas'}`;
+
+            brands.forEach(brand => {
+                const isSelectedToCompare = compareList.includes(brand.id);
+                const card = document.createElement('div');
+                card.className = `brand-card bg-white rounded-3xl border ${isSelectedToCompare ? 'border-worten-red ring-2 ring-worten-red/30' : 'border-gray-200/90'} p-5 flex flex-col justify-between cursor-pointer relative overflow-hidden group`;
+                card.onclick = () => openDetailModal(brand.id);
+
+                const canariasBadge = brand.hasCanariasHQ 
+                    ? `<span class="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full"><i class="ph-fill ph-map-pin text-emerald-600"></i> Sede/<span class="underline decoration-dotted cursor-pointer" onclick="event.stopPropagation(); openAcronymModal('SAT')">SAT</span> Canarias</span>`
+                    : `<span class="inline-flex items-center gap-1 text-[11px] font-medium text-gray-500 bg-gray-100 px-2.5 py-0.5 rounded-full"><i class="ph-bold ph-truck"></i> Soporte Central</span>`;
+
+                card.innerHTML = `
+                    <!-- Acento superior rojo al pasar el ratón -->
+                    <div class="absolute top-0 left-0 right-0 h-1.5 bg-worten-red ${isSelectedToCompare ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'} transition-opacity"></div>
+                    
+                    <div>
+                        <!-- Fila Superior: Categoría y País -->
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-worten-red bg-worten-lightRed px-2.5 py-1 rounded-full">
+                                ${formatAcronyms(getCategoryLabel(brand.category))}
+                            </span>
+                            <span class="text-xs font-semibold text-gray-500">${formatAcronyms(brand.country)}</span>
+                        </div>
+
+                        <!-- Nombre y Especialidad -->
+                        <h3 class="text-xl font-extrabold text-gray-900 group-hover:text-worten-red transition-colors">${brand.name}</h3>
+                        <p class="text-xs text-gray-500 line-clamp-2 mt-1 min-h-[2rem]">${brand.tagline}</p>
+
+                        <!-- Valoración en Estrellas -->
+                        <div class="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between">
+                            <div class="flex items-center gap-0.5 text-base">
+                                ${renderStarsHTML(brand.rating, false)}
+                            </div>
+                            <span class="text-xs font-bold text-gray-700">${brand.rating}.0 / 5</span>
+                        </div>
+                    </div>
+
+                    <!-- Pie de Tarjeta: Canarias, Botón Comparar y Botón Ficha -->
+                    <div class="mt-4 pt-3 border-t border-gray-100 space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            ${canariasBadge}
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button 
+                                type="button"
+                                onclick="event.stopPropagation(); toggleCompare('${brand.id}')" 
+                                class="flex-1 ${isSelectedToCompare ? 'btn-gel-dark text-white' : 'btn-gel-white text-gray-700'} text-xs font-bold py-2 px-3 rounded-full inline-flex items-center justify-center gap-1.5"
+                                title="Añadir al comparador técnico"
+                            >
+                                <i class="ph-bold ${isSelectedToCompare ? 'ph-check-circle text-emerald-400' : 'ph-scales text-worten-red'}"></i>
+                                <span>${isSelectedToCompare ? 'En comparador' : 'Comparar'}</span>
+                            </button>
+                            <span class="btn-gel-red text-white text-xs font-bold px-4 py-2 rounded-full inline-flex items-center gap-1 shrink-0">
+                                Ficha <i class="ph-bold ph-caret-right"></i>
+                            </span>
+                        </div>
+                    </div>
+                `;
+
+                grid.appendChild(card);
+            });
+        }
+
+        // Alternar selección de marca en el comparador
+        function toggleCompare(brandId) {
+            const index = compareList.indexOf(brandId);
+            if (index > -1) {
+                compareList.splice(index, 1);
+            } else {
+                if (compareList.length >= 3) {
+                    showToast('Máximo 3 marcas a la vez en el comparador');
+                    return;
+                }
+                compareList.push(brandId);
+            }
+            updateCompareBar();
+            filterBrands();
+        }
+
+        // Vaciar comparador
+        function clearCompare() {
+            compareList = [];
+            updateCompareBar();
+            filterBrands();
+        }
+
+        // Actualizar barra flotante inferior del comparador
+        function updateCompareBar() {
+            const bar = document.getElementById('compareFloatingBar');
+            const countSpan = document.getElementById('compareCount');
+            const pillsContainer = document.getElementById('compareSelectedPills');
+            const launchBtn = document.getElementById('launchCompareBtn');
+
+            countSpan.textContent = compareList.length;
+
+            if (compareList.length === 0) {
+                bar.classList.add('hidden');
+                return;
+            }
+
+            bar.classList.remove('hidden');
+            pillsContainer.innerHTML = '';
+
+            compareList.forEach(id => {
+                const brand = brandsData.find(b => b.id === id);
+                if (!brand) return;
+                const pill = document.createElement('span');
+                pill.className = 'inline-flex items-center gap-1.5 bg-white/15 text-white text-xs font-bold px-3 py-1 rounded-full border border-white/20';
+                pill.innerHTML = `
+                    <span>${brand.name}</span>
+                    <button onclick="toggleCompare('${brand.id}')" class="hover:text-worten-red transition-colors"><i class="ph-bold ph-x"></i></button>
+                `;
+                pillsContainer.appendChild(pill);
+            });
+
+            if (compareList.length < 2) {
+                launchBtn.classList.add('opacity-60');
+            } else {
+                launchBtn.classList.remove('opacity-60');
+            }
+        }
+
+        // Abrir Modal de Comparativa Técnica
+        function openCompareModal() {
+            if (compareList.length < 2) {
+                showToast('Selecciona al menos 2 marcas para comparar');
+                return;
+            }
+
+            const selectedBrands = compareList.map(id => brandsData.find(b => b.id === id)).filter(Boolean);
+            const container = document.getElementById('compareTableContainer');
+
+            const colsClass = selectedBrands.length === 3 ? 'grid-cols-4' : 'grid-cols-3';
+
+            let html = `
+                <div class="grid ${colsClass} gap-3 items-stretch">
+                    <!-- Columna de etiquetas -->
+                    <div class="flex flex-col justify-between space-y-3 pt-24">
+                        <div class="h-14 flex items-center text-xs font-extrabold uppercase tracking-wider text-gray-500 bg-gray-100 px-3.5 rounded-2xl">Valoración Usuarios</div>
+                        <div class="h-14 flex items-center text-xs font-extrabold uppercase tracking-wider text-gray-500 bg-gray-100 px-3.5 rounded-2xl">País y Grupo</div>
+                        <div class="h-24 flex items-center text-xs font-extrabold uppercase tracking-wider text-worten-red bg-worten-lightRed px-3.5 rounded-2xl">Tecnología Clave</div>
+                        <div class="flex-1 min-h-[140px] flex items-center text-xs font-extrabold uppercase tracking-wider text-amber-800 bg-amber-50 px-3.5 rounded-2xl">Argumento Técnico para el Cliente</div>
+                        <div class="h-28 flex items-center text-xs font-extrabold uppercase tracking-wider text-emerald-800 bg-emerald-50 px-3.5 rounded-2xl">Soporte y SAT en Canarias</div>
+                    </div>
+            `;
+
+            selectedBrands.forEach(brand => {
+                html += `
+                    <div class="flex flex-col justify-between space-y-3 bg-white border border-gray-200 rounded-3xl p-3.5 shadow-xs">
+                        <!-- Cabecera Marca -->
+                        <div class="h-20 flex flex-col items-center justify-center text-center border-b border-gray-100 pb-2">
+                            <span class="text-[10px] font-bold uppercase text-worten-red bg-worten-lightRed px-2.5 py-0.5 rounded-full mb-1">${formatAcronyms(getCategoryLabel(brand.category))}</span>
+                            <h3 class="text-xl font-black text-gray-900">${brand.name}</h3>
+                        </div>
+
+                        <!-- Valoración -->
+                        <div class="h-14 flex flex-col items-center justify-center bg-gray-50 rounded-2xl px-2">
+                            <div class="flex items-center gap-0.5 text-sm">${renderStarsHTML(brand.rating, false)}</div>
+                            <span class="text-[11px] font-bold text-gray-700 mt-0.5">${brand.rating}.0/5 · ${brand.verdict}</span>
+                        </div>
+
+                        <!-- País -->
+                        <div class="h-14 flex items-center justify-center text-center text-xs font-bold text-gray-800 bg-gray-50 rounded-2xl px-2">
+                            ${formatAcronyms(brand.country)}
+                        </div>
+
+                        <!-- Tecnología Clave -->
+                        <div class="h-24 flex items-center justify-center text-center text-xs font-bold text-gray-900 bg-worten-lightRed/40 border border-red-100 rounded-2xl p-2.5 leading-snug">
+                            ${formatAcronyms(brand.techSpecialty || 'Tecnología estándar de gama')}
+                        </div>
+
+                        <!-- Argumento Técnico -->
+                        <div class="flex-1 min-h-[140px] flex items-center text-xs text-gray-700 bg-amber-50/60 border border-amber-200/70 rounded-2xl p-3 leading-relaxed">
+                            ${formatAcronyms(brand.techArgument || brand.reputationSummary)}
+                        </div>
+
+                        <!-- Soporte Canarias -->
+                        <div class="h-28 flex flex-col justify-center text-center bg-emerald-50/60 border border-emerald-200/70 rounded-2xl p-2.5">
+                            <span class="text-[11px] font-extrabold text-emerald-800 mb-1">${formatAcronyms(brand.canariasStatus)}</span>
+                            <p class="text-[11px] text-gray-600 line-clamp-3 leading-tight">${formatAcronyms(brand.canariasLocation)}</p>
+                        </div>
+                    </div>
+                `;
+            });
+
+            html += `</div>`;
+            container.innerHTML = html;
+
+            document.getElementById('compareModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Cerrar Modal Comparador
+        function closeCompareModal(event) {
+            if (event && event.target !== event.currentTarget) return;
+            document.getElementById('compareModal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        // Abrir Modal de Ficha Técnica
+        function openDetailModal(brandId) {
+            const brand = brandsData.find(b => b.id === brandId);
+            if (!brand) return;
+
+            currentModalBrandId = brandId;
+
+            document.getElementById('modalCategoryBadge').innerHTML = formatAcronyms(getCategoryLabel(brand.category));
+            document.getElementById('modalOriginBadge').innerHTML = formatAcronyms(brand.country);
+            document.getElementById('modalBrandName').textContent = brand.name;
+            
+            // Narrativa estructurada sin redundancias de país ni repeticiones léxicas
+            const cleanTagline = brand.tagline.charAt(0).toLowerCase() + brand.tagline.slice(1);
+            const focusPhrase = /^(especialistas|referente|líder|pioneros|icono)/i.test(brand.tagline)
+                ? `reconocida como ${cleanTagline}`
+                : `especializada en ${cleanTagline}`;
+            const narrativeText = `${brand.name} es una firma originaria de ${brand.country}, ${focusPhrase}. En el catálogo de Worten Canarias integra nuestra oferta de ${getCategoryLabel(brand.category)}, destacando con una puntuación media de ${brand.rating} sobre 5 estrellas (${brand.verdict}).`;
+            document.getElementById('modalBrandNarrative').innerHTML = formatAcronyms(narrativeText);
+            
+            document.getElementById('modalStarsContainer').innerHTML = renderStarsHTML(brand.rating, true);
+            document.getElementById('modalRatingText').textContent = `${brand.rating}.0 / 5`;
+            document.getElementById('modalVerdictBadge').textContent = brand.verdict;
+
+            const verdictBadge = document.getElementById('modalVerdictBadge');
+            if (brand.rating >= 4) {
+                verdictBadge.className = 'inline-block text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800';
+            } else if (brand.rating === 3) {
+                verdictBadge.className = 'inline-block text-xs font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-800';
+            } else {
+                verdictBadge.className = 'inline-block text-xs font-bold px-3 py-1 rounded-full bg-red-100 text-red-800';
+            }
+
+            document.getElementById('modalReputationSummary').innerHTML = formatAcronyms(brand.reputationSummary);
+            document.getElementById('modalTechArgument').innerHTML = formatAcronyms(brand.techArgument || 'Consulta especificaciones técnicas del modelo en catálogo.');
+            document.getElementById('modalPhone').textContent = brand.phone || 'Consultar en tienda';
+            
+            const webLink = document.getElementById('modalWebsite');
+            webLink.href = brand.website || 'https://canarias.worten.es';
+
+            document.getElementById('modalCanariasStatus').innerHTML = formatAcronyms(brand.canariasStatus);
+            document.getElementById('modalCanariasLocation').innerHTML = formatAcronyms(brand.canariasLocation);
+
+            // Actualizar estado del botón Comparar dentro del modal
+            const modalCompareBtn = document.getElementById('modalCompareBtn');
+            const isInCompare = compareList.includes(brand.id);
+            modalCompareBtn.innerHTML = isInCompare 
+                ? `<i class="ph-bold ph-check-circle text-emerald-600"></i><span>En comparador</span>`
+                : `<i class="ph-bold ph-scales text-worten-red"></i><span>Comparar</span>`;
+
+            document.getElementById('detailModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Añadir/quitar marca al comparador desde dentro de su ficha técnica
+        function toggleCompareFromModal() {
+            if (!currentModalBrandId) return;
+            toggleCompare(currentModalBrandId);
+            const modalCompareBtn = document.getElementById('modalCompareBtn');
+            const isInCompare = compareList.includes(currentModalBrandId);
+            modalCompareBtn.innerHTML = isInCompare 
+                ? `<i class="ph-bold ph-check-circle text-emerald-600"></i><span>En comparador</span>`
+                : `<i class="ph-bold ph-scales text-worten-red"></i><span>Comparar</span>`;
+        }
+
+        // Cerrar Modal Detalle
+        function closeDetailModal(event) {
+            if (event && event.target !== event.currentTarget) return;
+            document.getElementById('detailModal').classList.add('hidden');
+            document.body.style.overflow = '';
+            currentModalBrandId = null;
+        }
+
+        // Actualizar calificación de estrellas en tiempo real desde la ficha
+        function updateBrandRating(newRating) {
+            if (!currentModalBrandId) return;
+            const brand = brandsData.find(b => b.id === currentModalBrandId);
+            if (!brand) return;
+
+            brand.rating = newRating;
+            const verdicts = {
+                5: 'Sobresaliente (5/5)',
+                4: 'Muy Recomendada (4/5)',
+                3: 'Correcta / Calidad-Precio',
+                2: 'Satisfacción Mejorable',
+                1: 'Baja Valoración'
+            };
+            brand.verdict = verdicts[newRating];
+
+            // Refrescar modal y grid
+            openDetailModal(currentModalBrandId);
+            filterBrands();
+            showToast(`Valoración de ${brand.name} actualizada a ${newRating} estrellas`);
+        }
+
+        // Copiar teléfono al portapapeles (compatible con iframes)
+        function copyPhone() {
+            const phoneText = document.getElementById('modalPhone').textContent;
+            const tempInput = document.createElement('input');
+            tempInput.value = phoneText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            
+            showToast(`Teléfono ${phoneText} copiado al portapapeles`);
+        }
+
+        // Modal Añadir Nueva Marca
+        function openAddModal() {
+            document.getElementById('addBrandForm').reset();
+            document.getElementById('addModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeAddModal(event) {
+            if (event && event.target !== event.currentTarget) return;
+            document.getElementById('addModal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        // Guardar nueva marca
+        function saveNewBrand(e) {
+            e.preventDefault();
+            const name = document.getElementById('newName').value.trim();
+            const category = document.getElementById('newCategory').value;
+            const country = document.getElementById('newCountry').value.trim();
+            const rating = parseInt(document.getElementById('newRating').value, 10);
+            const phone = document.getElementById('newPhone').value.trim() || 'Consultar en tienda';
+            const website = document.getElementById('newWebsite').value.trim() || 'https://canarias.worten.es';
+            const canariasLoc = document.getElementById('newCanarias').value.trim();
+            const summary = document.getElementById('newSummary').value.trim() || 'Marca añadida manualmente al repositorio de consulta de Worten Canarias.';
+
+            const newBrand = {
+                id: 'custom_' + Date.now(),
+                name: name,
+                category: category,
+                tagline: 'Ficha personalizada en catálogo Worten Canarias',
+                country: country,
+                website: website,
+                phone: phone,
+                hasCanariasHQ: canariasLoc.toLowerCase().includes('tenerife') || canariasLoc.toLowerCase().includes('gran canaria') || canariasLoc.toLowerCase().includes('sat'),
+                canariasStatus: 'Info Canarias Registrada',
+                canariasLocation: canariasLoc,
+                rating: rating,
+                verdict: rating >= 4 ? 'Recomendada' : 'Valoración Estándar',
+                techSpecialty: 'Especificaciones personalizadas',
+                techArgument: summary,
+                reputationSummary: summary
+            };
+
+            brandsData.unshift(newBrand);
+            updateCounts();
+            filterBrands();
+            closeAddModal();
+            showToast(`Marca "${name}" añadida correctamente`);
+        }
+
+        // Notificación Toast
+        function showToast(msg) {
+            const toast = document.getElementById('toastNotification');
+            document.getElementById('toastMessage').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // Cerrar modales con tecla Escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if (!document.getElementById('acronymModal').classList.contains('hidden')) {
+                    closeAcronymModal();
+                    return;
+                }
+                closeCompareModal();
+                closeDetailModal();
+                closeAddModal();
+            }
+        });
+    </script>
+</body>
+</html>
