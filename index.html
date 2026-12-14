@@ -116,6 +116,16 @@
         /* Ocultar scrollbar en barras horizontales táctiles de móvil */
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Acento de color por marca y por categoría */
+        .brand-accent-bar { background: var(--brand-accent, #E30613); }
+        .brand-accent-badge {
+            color: var(--brand-accent, #E30613);
+            background: color-mix(in srgb, var(--brand-accent, #E30613) 12%, white);
+            border: 1px solid color-mix(in srgb, var(--brand-accent, #E30613) 32%, white);
+        }
+        .brand-accent-text { color: var(--brand-accent, #E30613); }
+        .cat-dot { display:inline-block; width:.55rem; height:.55rem; border-radius:9999px; margin-right:.35rem; vertical-align:middle; }
     </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-worten-red selection:text-white overflow-x-hidden">
@@ -136,7 +146,7 @@
                                 <h1 class="text-base sm:text-xl font-black leading-tight tracking-tight">BRAND-ON</h1>
                                 <span class="text-[10px] font-extrabold uppercase bg-black/25 px-2 py-0.5 rounded-full tracking-wider">Canarias</span>
                             </div>
-                            <p class="text-[11px] sm:text-xs text-red-100 font-medium">Guía Técnica de Electrodomésticos & PAE</p>
+                            <p class="text-[11px] sm:text-xs text-red-100 font-medium">Guía de marcas · Electrodomésticos, café, menaje y más</p>
                         </div>
                     </div>
                     <!-- Botón Añadir Marca (Móvil) -->
@@ -197,6 +207,18 @@
                     <button type="button" onclick="setCategory('PROPIA')" data-cat="PROPIA" class="filter-btn btn-gel-white text-gray-700 text-xs sm:text-sm font-semibold px-4 py-2 rounded-full shrink-0">
                         <i class="ph-bold ph-seal-check mr-1 text-worten-red"></i> Marca Propia
                     </button>
+                    <button type="button" onclick="setCategory('CAFE')" data-cat="CAFE" class="filter-btn btn-gel-white text-gray-700 text-xs sm:text-sm font-semibold px-4 py-2 rounded-full shrink-0">
+                        <span class="cat-dot" style="background:#7C4A21"></span>Café y cápsulas
+                    </button>
+                    <button type="button" onclick="setCategory('MENAJE')" data-cat="MENAJE" class="filter-btn btn-gel-white text-gray-700 text-xs sm:text-sm font-semibold px-4 py-2 rounded-full shrink-0">
+                        <span class="cat-dot" style="background:#0F766E"></span>Menaje
+                    </button>
+                    <button type="button" onclick="setCategory('ACCESORIOS')" data-cat="ACCESORIOS" class="filter-btn btn-gel-white text-gray-700 text-xs sm:text-sm font-semibold px-4 py-2 rounded-full shrink-0">
+                        <span class="cat-dot" style="background:#475569"></span>Accesorios
+                    </button>
+                    <button type="button" onclick="setCategory('SALUD')" data-cat="SALUD" class="filter-btn btn-gel-white text-gray-700 text-xs sm:text-sm font-semibold px-4 py-2 rounded-full shrink-0">
+                        <span class="cat-dot" style="background:#7C3AED"></span>Salud y cuidado
+                    </button>
                 </div>
 
                 <!-- Filtro por Orden / Estrellas -->
@@ -250,7 +272,7 @@
                 <span class="font-semibold text-gray-700">BRAND-ON</span>
                 <span>· Herramienta de consulta interna Worten Canarias</span>
             </div>
-            <p class="text-center sm:text-right">Valoraciones según consenso (<span class="acronym-term underline decoration-dotted decoration-worten-red cursor-pointer font-bold text-gray-700" onclick="openAcronymModal('OCU')">OCU</span>, Trustpilot y reseñas verificadas).</p>
+            <p class="text-center sm:text-right">Datos actualizados el <strong>14 de diciembre de 2026</strong>. Valoraciones según consenso (<span class="acronym-term underline decoration-dotted decoration-worten-red cursor-pointer font-bold text-gray-700" onclick="openAcronymModal('OCU')">OCU</span>, Trustpilot y reseñas verificadas); teléfonos y presencia en Canarias según webs oficiales de cada marca. Verifica en tienda antes de prometer un dato al cliente.</p>
         </div>
     </footer>
 
@@ -309,6 +331,20 @@
                             <i class="ph-bold ph-buildings"></i>
                         </span>
                         <h4 class="text-xs font-extrabold uppercase tracking-wider text-gray-500">Presentación e Identidad de Marca</h4>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2 mb-3">
+                        <div class="bg-gray-50 border border-gray-100 rounded-2xl p-2.5">
+                            <span class="text-[9px] font-extrabold uppercase tracking-wider text-gray-400 block">Origen de la marca</span>
+                            <span id="modalOriginCountry" class="text-xs font-extrabold text-gray-900 block mt-0.5">—</span>
+                        </div>
+                        <div class="bg-gray-50 border border-gray-100 rounded-2xl p-2.5">
+                            <span class="text-[9px] font-extrabold uppercase tracking-wider text-gray-400 block">Grupo propietario</span>
+                            <span id="modalOriginGroup" class="text-xs font-extrabold text-gray-900 block mt-0.5">—</span>
+                        </div>
+                        <div class="bg-gray-50 border border-gray-100 rounded-2xl p-2.5">
+                            <span class="text-[9px] font-extrabold uppercase tracking-wider text-gray-400 block">Fabricación</span>
+                            <span id="modalOriginManufacturing" class="text-xs font-extrabold text-gray-900 block mt-0.5">Varía según modelo</span>
+                        </div>
                     </div>
                     <p id="modalBrandNarrative" class="text-sm sm:text-[15px] text-gray-800 leading-relaxed font-medium">
                         Narrativa de la marca...
@@ -534,6 +570,10 @@
                             <option value="PAE">Pequeño Electrodoméstico (PAE)</option>
                             <option value="AMBOS">Ambos (GAE y PAE)</option>
                             <option value="PROPIA">Marca Propia Worten</option>
+                            <option value="CAFE">Café y cápsulas</option>
+                            <option value="MENAJE">Menaje de cocina</option>
+                            <option value="ACCESORIOS">Accesorios y recambios</option>
+                            <option value="SALUD">Salud y cuidado personal</option>
                         </select>
                     </div>
                 </div>
@@ -654,7 +694,8 @@
         // Función para transformar automáticamente siglas conocidas en enlaces interactivos
         function formatAcronyms(text) {
             if (!text) return '';
-            let formatted = text;
+            // Separar siglas pegadas a la palabra anterior («grupoBSH»)
+            let formatted = text.replace(/([a-záéíóúñ])(BSH|SAT|OCU|OLED|HEPA|OEM|PAE|GAE|LED|USB|WiFi)\b/g, '$1 $2');
             const keys = Object.keys(acronymsDictionary).sort((a, b) => b.length - a.length);
             keys.forEach(sigla => {
                 // Evitar reemplazar dentro de etiquetas HTML ya creadas usando límite de palabra seguro
@@ -929,25 +970,24 @@
             const applianceKey = document.getElementById('applianceTypeSelect').value;
             const applianceTitle = applianceKey === 'GENERAL' ? 'Vista General de Marca' : applianceComparisons[applianceKey].label;
 
-            const colsClass = selectedBrands.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-2';
-
             let html = `
                 <div class="mb-3 flex items-center justify-between bg-gray-100 px-3.5 py-2 rounded-2xl">
                     <span class="text-xs font-extrabold uppercase tracking-wider text-gray-600">Comparando en:</span>
                     <span class="text-xs sm:text-sm font-black text-worten-red">${applianceTitle}</span>
                 </div>
-                <div class="grid grid-cols-1 ${colsClass} gap-4 items-stretch">
+                <p class="text-[11px] text-gray-500 font-semibold mb-2 text-center">← Desliza para ver cada ficha →</p>
+                <div id="compareSlider" class="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-3 -mx-1 px-1" style="scrollbar-width:none;">
             `;
 
             selectedBrands.forEach(brand => {
                 const specificData = getApplianceSpecificData(brand, applianceKey);
 
                 html += `
-                    <div class="flex flex-col justify-between bg-white border-2 border-gray-200/90 rounded-3xl p-4 shadow-xs space-y-3">
+                    <div style="--brand-accent:${getBrandAccent(brand)};border-top:6px solid ${getBrandAccent(brand)}" class="flex flex-col justify-between bg-white border-2 border-gray-200/90 rounded-3xl p-4 shadow-xs space-y-3 shrink-0 w-[88%] sm:w-[68%] lg:w-[46%] snap-center">
                         <!-- Cabecera Marca -->
                         <div class="flex items-center justify-between gap-2 border-b border-gray-100 pb-3">
                             <div>
-                                <span class="text-[10px] font-bold uppercase text-worten-red bg-worten-lightRed px-2.5 py-0.5 rounded-full inline-block mb-1">${formatAcronyms(getCategoryLabel(brand.category))}</span>
+                                <span class="brand-accent-badge text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full inline-block mb-1">${formatAcronyms(getCategoryLabel(brand.category))}</span>
                                 <h3 class="text-xl font-black text-gray-900">${brand.name}</h3>
                                 <span class="text-xs font-semibold text-gray-500 block">${formatAcronyms(brand.country)}</span>
                             </div>
@@ -985,8 +1025,22 @@
                 `;
             });
 
-            html += `</div>`;
+            html += `</div>
+                <div class="flex items-center justify-center gap-3 mt-1">
+                    <button type="button" onclick="slideCompare(-1)" aria-label="Ficha anterior" class="w-9 h-9 rounded-full bg-gray-900 text-white flex items-center justify-center active:scale-90 transition"><i class="ph-bold ph-caret-left"></i></button>
+                    <span class="text-[11px] font-bold text-gray-500">${selectedBrands.map(b => b.name).join(' · ')}</span>
+                    <button type="button" onclick="slideCompare(1)" aria-label="Ficha siguiente" class="w-9 h-9 rounded-full bg-gray-900 text-white flex items-center justify-center active:scale-90 transition"><i class="ph-bold ph-caret-right"></i></button>
+                </div>`;
             container.innerHTML = html;
+        }
+
+        // Mover el slide del comparador una ficha a izquierda o derecha
+        function slideCompare(direction) {
+            const slider = document.getElementById('compareSlider');
+            if (!slider) return;
+            const card = slider.querySelector(':scope > div');
+            const step = card ? card.offsetWidth + 16 : slider.clientWidth;
+            slider.scrollBy({ left: direction * step, behavior: 'smooth' });
         }
 
         // Base de datos completa de marcas de Worten Canarias con argumentario técnico de venta
@@ -1466,6 +1520,1308 @@
                 techSpecialty: 'Cuerpos de acero estampado pintado, estética Años 50 y acabados cromados.',
                 techArgument: 'Es una pieza de decoración funcional: frente a tostadores o batidoras de plástico ligero, Smeg emplea carcasas metálicas pesadas de alta calidad y esmaltados exclusivos que revalorizan cualquier cocina.',
                 reputationSummary: 'Amada por su estética única en tostadores, hervidores, batidoras y frigoríficos de colores. Los compradores destacan la calidad de los materiales metálicos y acabados, aunque señalan que se paga un sobreprecio importante por el diseño.'
+            },
+            {
+                            "id": "electrolux",
+                            "name": "Electrolux",
+                            "category": "AMBOS",
+                            "section": "Electrodomésticos",
+                            "tagline": "Diseño sueco para cuidar tu casa y tu ropa",
+                            "country": "Suecia 🇸🇪",
+                            "group": "Grupo propio (AB Electrolux)",
+                            "manufacturing": "Varía según modelo · ver etiqueta",
+                            "website": "https://www.electrolux.es",
+                            "phone": "Consultar en tienda",
+                            "hasCanariasHQ": false,
+                            "canariasStatus": "Soporte central / distribuidor",
+                            "canariasLocation": "Sin sede propia confirmada en Canarias. Garantía y servicio técnico a través de Worten y de la red oficial de la marca; verificar en tienda antes de prometer plazos.",
+                            "rating": 4,
+                            "verdict": "Muy Recomendada",
+                            "techSpecialty": "Lavado, frío y cocina con foco en cuidado de tejidos y eficiencia",
+                            "techArgument": "Marca sueca fundada en 1919 y uno de los grandes fabricantes mundiales de electrodomésticos. En tienda se defiende bien en lavado, frío y cocina empotrable, con gamas amplias para ajustar presupuesto sin bajar a marcas desconocidas.",
+                            "reputationSummary": "Marca histórica y muy reconocida en Europa, presente en más de 150 países. Reputación sólida en gran electrodoméstico, aunque el resultado depende mucho de la gama elegida.",
+                            "accent": "#011E41"
+            },
+            {
+                            "id": "dreame",
+                            "name": "Dreame",
+                            "category": "PAE",
+                            "section": "Electrodomésticos",
+                            "tagline": "Limpieza inteligente con motores de alta velocidad",
+                            "country": "China 🇨🇳",
+                            "group": "Grupo propio (Dreame Technology)",
+                            "manufacturing": "China",
+                            "website": "https://es.dreametech.com",
+                            "phone": "Consultar en tienda",
+                            "hasCanariasHQ": false,
+                            "canariasStatus": "Soporte central / distribuidor",
+                            "canariasLocation": "Sin sede propia confirmada en Canarias. Garantía y servicio técnico a través de Worten y de la red oficial de la marca; verificar en tienda antes de prometer plazos.",
+                            "rating": 4,
+                            "verdict": "Muy Recomendada",
+                            "techSpecialty": "Robots aspiradores, aspiradores sin cable y fregado inteligente",
+                            "techArgument": "Nació en China en 2017 especializada en motores digitales de alta velocidad, la pieza clave de un aspirador. Sus robots destacan por navegación, fregado y estaciones que automatizan gran parte del mantenimiento.",
+                            "reputationSummary": "Marca joven que ha crecido muy rápido en robots aspiradores en Europa. Buena reputación tecnológica, con trayectoria más corta que las marcas tradicionales.",
+                            "accent": "#E85D04"
+            },
+            {
+                            "id": "hoover",
+                            "name": "Hoover",
+                            "category": "AMBOS",
+                            "section": "Electrodomésticos",
+                            "tagline": "El nombre clásico de la aspiración, hoy en todo el hogar",
+                            "country": "Estados Unidos 🇺🇸",
+                            "group": "Haier (a través de Candy Hoover, en Europa)",
+                            "manufacturing": "Varía según modelo · ver etiqueta",
+                            "website": "https://www.hoover-home.com/es_ES",
+                            "phone": "Consultar en tienda",
+                            "hasCanariasHQ": false,
+                            "canariasStatus": "Soporte central / distribuidor",
+                            "canariasLocation": "Sin sede propia confirmada en Canarias. Garantía y servicio técnico a través de Worten y de la red oficial de la marca; verificar en tienda antes de prometer plazos.",
+                            "rating": 3,
+                            "verdict": "Buena Relación Calidad-Precio",
+                            "techSpecialty": "Aspiración y lavado con buena relación calidad-precio",
+                            "techArgument": "Nació en Estados Unidos en 1908 y popularizó el aspirador doméstico. Hoy en Europa forma parte del grupo Haier, lo que le da respaldo industrial en lavado y aspiración, como alternativa sensata en precio.",
+                            "reputationSummary": "Marca muy conocida por su historia en aspiración y con catálogo amplio en Europa. Posicionamiento actual de gama media y precio contenido.",
+                            "accent": "#005EB8"
+            },
+            {
+                            "id": "tefal",
+                            "name": "Tefal",
+                            "category": "PAE",
+                            "section": "Electrodomésticos",
+                            "tagline": "La pionera del antiadherente en tu cocina",
+                            "country": "Francia 🇫🇷",
+                            "group": "Groupe SEB",
+                            "manufacturing": "Varía según modelo · ver etiqueta",
+                            "website": "https://www.tefal.es",
+                            "phone": "Consultar en tienda",
+                            "hasCanariasHQ": false,
+                            "canariasStatus": "Soporte central / distribuidor",
+                            "canariasLocation": "Sin sede propia confirmada en Canarias. Garantía y servicio técnico a través de Worten y de la red oficial de la marca; verificar en tienda antes de prometer plazos.",
+                            "rating": 4,
+                            "verdict": "Muy Recomendada",
+                            "techSpecialty": "Cocina antiadherente, planchado y pequeño electrodoméstico de cocina",
+                            "techArgument": "Nació en Francia en 1956 a partir de la primera sartén antiadherente patentada. Forma parte de Groupe SEB, líder mundial en pequeño electrodoméstico, junto a Rowenta, Moulinex y Krups.",
+                            "reputationSummary": "Marca francesa muy consolidada y reconocida, especialmente fuerte en menaje antiadherente y aparatos de cocina de uso diario.",
+                            "accent": "#D90429"
+            },
+            {
+                            "id": "krups",
+                            "name": "Krups",
+                            "category": "PAE",
+                            "section": "Electrodomésticos",
+                            "tagline": "Precisión alemana para los amantes del café",
+                            "country": "Alemania 🇩🇪",
+                            "group": "Groupe SEB",
+                            "manufacturing": "Varía según modelo · ver etiqueta",
+                            "website": "https://www.krups.es",
+                            "phone": "Consultar en tienda",
+                            "hasCanariasHQ": false,
+                            "canariasStatus": "Soporte central / distribuidor",
+                            "canariasLocation": "Sin sede propia confirmada en Canarias. Garantía y servicio técnico a través de Worten y de la red oficial de la marca; verificar en tienda antes de prometer plazos.",
+                            "rating": 4,
+                            "verdict": "Especialista en Café",
+                            "techSpecialty": "Cafeteras superautomáticas, espresso y sistemas de cápsulas",
+                            "techArgument": "Raíces alemanas desde 1846 en Solingen y décadas especializada en café. Ha colaborado con Nestlé en máquinas Nespresso y Nescafé Dolce Gusto, además de sus superautomáticas propias.",
+                            "reputationSummary": "Marca de referencia en máquinas de café, con imagen de precisión alemana. Dentro de Groupe SEB es la especialista en café.",
+                            "accent": "#333333"
+            },
+            {
+                            "id": "kenwood",
+                            "name": "Kenwood",
+                            "category": "PAE",
+                            "section": "Electrodomésticos",
+                            "tagline": "Robots de cocina con herencia británica",
+                            "country": "Reino Unido 🇬🇧",
+                            "group": "De'Longhi",
+                            "manufacturing": "Varía según modelo · ver etiqueta",
+                            "website": "https://www.kenwoodworld.com/es-es",
+                            "phone": "Consultar en tienda",
+                            "hasCanariasHQ": false,
+                            "canariasStatus": "Soporte central / distribuidor",
+                            "canariasLocation": "Sin sede propia confirmada en Canarias. Garantía y servicio técnico a través de Worten y de la red oficial de la marca; verificar en tienda antes de prometer plazos.",
+                            "rating": 4,
+                            "verdict": "Referente en Robots de Cocina",
+                            "techSpecialty": "Robots amasadores y procesadores de alimentos",
+                            "techArgument": "Marca británica fundada en 1947, creadora del robot Kenwood Chef en 1950. Hoy forma parte del grupo italiano De'Longhi. Su sistema de accesorios permite ampliar funciones sin comprar varios aparatos.",
+                            "reputationSummary": "Referencia clásica en robots de cocina y amasadoras en Europa, con reputación alta en preparación de alimentos.",
+                            "accent": "#C8102E"
+            },
+            {
+                            "id": "ufesa",
+                            "name": "Ufesa",
+                            "category": "PAE",
+                            "section": "Electrodomésticos",
+                            "tagline": "Marca española de toda la vida para el día a día",
+                            "country": "España 🇪🇸",
+                            "group": "B&B Trends",
+                            "manufacturing": "Varía según modelo · ver etiqueta",
+                            "website": "https://www.ufesa.es",
+                            "phone": "Consultar en tienda",
+                            "hasCanariasHQ": false,
+                            "canariasStatus": "Soporte central / distribuidor",
+                            "canariasLocation": "Sin sede propia confirmada en Canarias. Garantía y servicio técnico a través de Worten y de la red oficial de la marca; verificar en tienda antes de prometer plazos.",
+                            "rating": 3,
+                            "verdict": "Marca Española Práctica",
+                            "techSpecialty": "Pequeño electrodoméstico práctico: cocina, aspiración y cuidado personal",
+                            "techArgument": "Nació en 1963 en Éibar y es un nombre muy familiar en hogares españoles. Desde 2018 pertenece al grupo español B&B Trends. Opción cercana y funcional para quien prioriza precio y sencillez.",
+                            "reputationSummary": "Marca española histórica, muy conocida en planchas y pequeños aparatos. Posicionamiento práctico y asequible.",
+                            "accent": "#0057A8"
+            },
+            {
+                            "id": "jata",
+                            "name": "Jata",
+                            "category": "PAE",
+                            "section": "Electrodomésticos",
+                            "tagline": "Empresa familiar española, famosa por sus planchas de asar",
+                            "country": "España 🇪🇸",
+                            "group": "Grupo propio (empresa familiar)",
+                            "manufacturing": "Parte en España (Tudela) y resto varía según modelo · ver etiqueta",
+                            "website": "https://www.jata.es",
+                            "phone": "Consultar en tienda",
+                            "hasCanariasHQ": false,
+                            "canariasStatus": "Soporte central / distribuidor",
+                            "canariasLocation": "Sin sede propia confirmada en Canarias. Garantía y servicio técnico a través de Worten y de la red oficial de la marca; verificar en tienda antes de prometer plazos.",
+                            "rating": 3,
+                            "verdict": "Marca Española Práctica",
+                            "techSpecialty": "Planchas de asar y pequeño electrodoméstico de cocina",
+                            "techArgument": "Empresa familiar española fundada en 1943 en Éibar y hoy con sede en Tudela, Navarra. Sus planchas de asar fabricadas en España son su producto más reconocible, dentro de un catálogo muy amplio de PAE.",
+                            "reputationSummary": "Marca española con más de 80 años y buena presencia en comercio de proximidad. Producto práctico y precio accesible.",
+                            "accent": "#B02A30"
+            },
+            {
+                            "id": "solac",
+                            "name": "Solac",
+                            "category": "PAE",
+                            "section": "Electrodomésticos",
+                            "tagline": "Más de un siglo de vapor y café en España",
+                            "country": "España 🇪🇸",
+                            "group": "Taurus Group",
+                            "manufacturing": "Varía según modelo · ver etiqueta",
+                            "website": "https://solac.com",
+                            "phone": "Consultar en tienda",
+                            "hasCanariasHQ": false,
+                            "canariasStatus": "Soporte central / distribuidor",
+                            "canariasLocation": "Sin sede propia confirmada en Canarias. Garantía y servicio técnico a través de Worten y de la red oficial de la marca; verificar en tienda antes de prometer plazos.",
+                            "rating": 3,
+                            "verdict": "Marca Española Práctica",
+                            "techSpecialty": "Centros de planchado, cafeteras y limpieza a vapor",
+                            "techArgument": "Marca española que se remonta a 1916, conocida por cafeteras y planchas. Desde 2014 forma parte de Taurus Group. Alternativa nacional razonable en vapor, planchado y café de uso diario.",
+                            "reputationSummary": "Nombre histórico en hogares españoles. Hoy se posiciona como marca práctica de gama media-baja dentro de Taurus.",
+                            "accent": "#0077B6"
+            },
+            {
+                            "id": "ariete",
+                            "name": "Ariete",
+                            "category": "PAE",
+                            "section": "Electrodomésticos",
+                            "tagline": "Diseño italiano con un punto vintage",
+                            "country": "Italia 🇮🇹",
+                            "group": "De'Longhi",
+                            "manufacturing": "Varía según modelo · ver etiqueta",
+                            "website": "https://www.ariete.net",
+                            "phone": "Consultar en tienda",
+                            "hasCanariasHQ": false,
+                            "canariasStatus": "Soporte central / distribuidor",
+                            "canariasLocation": "Sin sede propia confirmada en Canarias. Garantía y servicio técnico a través de Worten y de la red oficial de la marca; verificar en tienda antes de prometer plazos.",
+                            "rating": 3,
+                            "verdict": "Diseño Italiano",
+                            "techSpecialty": "PAE de cocina con diseño, hornos de pizza y limpieza a vapor",
+                            "techArgument": "Nació en la Toscana en 1964 y desde 2001 forma parte del grupo De'Longhi. Destaca por aparatos de cocina con diseño cuidado, incluidas líneas de estética vintage.",
+                            "reputationSummary": "Marca italiana reconocida por diseño y productos singulares de cocina, con respaldo del grupo De'Longhi.",
+                            "accent": "#9D2C2C"
+            },
+            {
+                            "id": "russellhobbs",
+                            "name": "Russell Hobbs",
+                            "category": "PAE",
+                            "section": "Electrodomésticos",
+                            "tagline": "Estilo británico para desayuno y cocina",
+                            "country": "Reino Unido 🇬🇧",
+                            "group": "Spectrum Brands",
+                            "manufacturing": "Principalmente Asia · ver etiqueta",
+                            "website": "https://es.russellhobbs.com",
+                            "phone": "Consultar en tienda",
+                            "hasCanariasHQ": false,
+                            "canariasStatus": "Soporte central / distribuidor",
+                            "canariasLocation": "Sin sede propia confirmada en Canarias. Garantía y servicio técnico a través de Worten y de la red oficial de la marca; verificar en tienda antes de prometer plazos.",
+                            "rating": 3,
+                            "verdict": "Diseño y Gama Media",
+                            "techSpecialty": "Hervidores, tostadoras, cafeteras y planchado con diseño",
+                            "techArgument": "Fundada en Reino Unido en 1952, llegó a liderar los hervidores en su país. Hoy pertenece al grupo estadounidense Spectrum Brands y mantiene una imagen muy cuidada en desayuno y cocina.",
+                            "reputationSummary": "Marca británica muy conocida en pequeño electrodoméstico de cocina. Su producción ya no es británica: se vende por diseño y gama.",
+                            "accent": "#7A1E2B"
+            },
+            {
+                            "id": "severin",
+                            "name": "Severin",
+                            "category": "PAE",
+                            "section": "Electrodomésticos",
+                            "tagline": "Tradición alemana en pequeño electrodoméstico",
+                            "country": "Alemania 🇩🇪",
+                            "group": "Grupo propio",
+                            "manufacturing": "Principalmente China (Shenzhen) · ver etiqueta",
+                            "website": "https://www.severin.com",
+                            "phone": "Consultar en tienda",
+                            "hasCanariasHQ": false,
+                            "canariasStatus": "Soporte central / distribuidor",
+                            "canariasLocation": "Sin sede propia confirmada en Canarias. Garantía y servicio técnico a través de Worten y de la red oficial de la marca; verificar en tienda antes de prometer plazos.",
+                            "rating": 3,
+                            "verdict": "Gama Media Alemana",
+                            "techSpecialty": "Café, desayuno, parrillas y aparatos de cocina funcionales",
+                            "techArgument": "Empresa alemana con orígenes en 1892 en Sundern y más de 200 aparatos en catálogo. Mantiene sede y desarrollo en Alemania, aunque la fabricación principal está en China desde hace décadas.",
+                            "reputationSummary": "Marca alemana de larga trayectoria, más conocida en Centroeuropa que en España. Producto correcto y duradero en gama media.",
+                            "accent": "#00539F"
+            },
+            {
+                            "id": "clatronic",
+                            "name": "Clatronic",
+                            "category": "PAE",
+                            "section": "Electrodomésticos",
+                            "tagline": "Pequeño electrodoméstico alemán a precio contenido",
+                            "country": "Alemania 🇩🇪",
+                            "group": "Grupo propio (empresa familiar)",
+                            "manufacturing": "Varía según modelo · ver etiqueta",
+                            "website": "https://www.clatronic.com",
+                            "phone": "Consultar en tienda",
+                            "hasCanariasHQ": false,
+                            "canariasStatus": "Soporte central / distribuidor",
+                            "canariasLocation": "Sin sede propia confirmada en Canarias. Garantía y servicio técnico a través de Worten y de la red oficial de la marca; verificar en tienda antes de prometer plazos.",
+                            "rating": 3,
+                            "verdict": "Opción Económica",
+                            "techSpecialty": "PAE de cocina y hogar de gama asequible y catálogo muy amplio",
+                            "techArgument": "Empresa familiar alemana con sede en Kempen y más de 300 artículos de pequeño electrodoméstico. Su propuesta es cubrir muchas necesidades del hogar con precios contenidos.",
+                            "reputationSummary": "Marca alemana conocida en gama económica y productos de nicho. Reputación discreta: cumple como opción asequible.",
+                            "accent": "#CC0000"
+            },
+            {
+                            "id": "flama",
+                            "name": "Flama",
+                            "category": "AMBOS",
+                            "section": "Electrodomésticos",
+                            "tagline": "Marca portuguesa con fabricación propia en parte de su gama",
+                            "country": "Portugal 🇵🇹",
+                            "group": "Grupo propio",
+                            "manufacturing": "Parte en Portugal y resto varía según modelo · ver etiqueta",
+                            "website": "https://www.flama-home.com/es",
+                            "phone": "Consultar en tienda",
+                            "hasCanariasHQ": false,
+                            "canariasStatus": "Soporte central / distribuidor",
+                            "canariasLocation": "Sin sede propia confirmada en Canarias. Garantía y servicio técnico a través de Worten y de la red oficial de la marca; verificar en tienda antes de prometer plazos.",
+                            "rating": 3,
+                            "verdict": "Marca Ibérica",
+                            "techSpecialty": "PAE de cocina, parrillas y aparatos para el hogar",
+                            "techArgument": "Empresa portuguesa con sede y fábrica en Oliveira de Azeméis. Tiene una posición destacada en el mercado portugués de pequeño electrodoméstico y parte de sus productos se fabrican allí.",
+                            "reputationSummary": "Marca bien asentada en Portugal y presente en el mercado ibérico. En España es menos conocida: conviene explicar su origen.",
+                            "accent": "#E85D04"
+            },
+            {
+                            "id": "blackdecker",
+                            "name": "Black+Decker",
+                            "category": "PAE",
+                            "section": "Electrodomésticos",
+                            "tagline": "El gigante americano del bricolaje, también en casa",
+                            "country": "Estados Unidos 🇺🇸",
+                            "group": "Stanley Black & Decker",
+                            "manufacturing": "Varía según modelo · ver etiqueta",
+                            "website": "https://www.blackanddecker.com",
+                            "phone": "Consultar en tienda",
+                            "hasCanariasHQ": false,
+                            "canariasStatus": "Soporte central / distribuidor",
+                            "canariasLocation": "Sin sede propia confirmada en Canarias. Garantía y servicio técnico a través de Worten y de la red oficial de la marca; verificar en tienda antes de prometer plazos.",
+                            "rating": 3,
+                            "verdict": "Marca Muy Conocida",
+                            "techSpecialty": "Aspiradores de mano, limpieza a vapor y PAE práctico",
+                            "techArgument": "Nació en Baltimore en 1910 y es una marca icónica en herramientas y productos para el hogar. Hoy forma parte de Stanley Black & Decker. En electrodoméstico destaca en aspiradores de mano y limpieza práctica.",
+                            "reputationSummary": "Reconocimiento de marca altísimo gracias al bricolaje. En PAE, reputación funcional de gama media; parte de la gama puede fabricarse bajo licencia.",
+                            "accent": "#B45309"
+            },
+            {
+                            "id": "polti",
+                            "name": "Polti",
+                            "category": "PAE",
+                            "section": "Electrodomésticos",
+                            "tagline": "Especialistas italianos en vapor desde 1978",
+                            "country": "Italia 🇮🇹",
+                            "group": "Grupo propio (empresa familiar)",
+                            "manufacturing": "Parte en Italia y resto varía según modelo · ver etiqueta",
+                            "website": "https://www.polti.es",
+                            "phone": "Consultar en tienda",
+                            "hasCanariasHQ": false,
+                            "canariasStatus": "Soporte central / distribuidor",
+                            "canariasLocation": "Sin sede propia confirmada en Canarias. Garantía y servicio técnico a través de Worten y de la red oficial de la marca; verificar en tienda antes de prometer plazos.",
+                            "rating": 4,
+                            "verdict": "Especialista en Vapor",
+                            "techSpecialty": "Limpieza a vapor, Vaporetto y centros de planchado Vaporella",
+                            "techArgument": "Empresa familiar italiana fundada en 1978 que creó Vaporella, el primer centro de planchado con caldera para uso doméstico. Su Vaporetto convirtió el vapor en su especialidad para limpiar sin productos químicos.",
+                            "reputationSummary": "Referente europeo en limpieza y planchado a vapor, con fabricación italiana en parte de su gama.",
+                            "accent": "#0072BC"
+            },
+            {
+                            "id": "nutribullet",
+                            "name": "Nutribullet",
+                            "category": "PAE",
+                            "section": "Electrodomésticos",
+                            "tagline": "La batidora personal para smoothies en segundos",
+                            "country": "Estados Unidos 🇺🇸",
+                            "group": "Grupo De'Longhi (vía Capital Brands)",
+                            "manufacturing": "Varía según modelo · ver etiqueta",
+                            "website": "https://www.nutribullet.com/es-es",
+                            "phone": "Consultar en tienda",
+                            "hasCanariasHQ": false,
+                            "canariasStatus": "Soporte central / distribuidor",
+                            "canariasLocation": "Sin sede propia confirmada en Canarias. Garantía y servicio técnico a través de Worten y de la red oficial de la marca; verificar en tienda antes de prometer plazos.",
+                            "rating": 4,
+                            "verdict": "Referente en Batidoras Personales",
+                            "techSpecialty": "Batidoras personales y de vaso para nutrición y smoothies",
+                            "techArgument": "La marca que popularizó la batidora personal: bates directamente en el vaso y te lo llevas con tapa. Formato compacto y potencia pensada para fruta, hielo y semillas. Detrás está el Grupo De'Longhi.",
+                            "reputationSummary": "Marca muy conocida internacionalmente en su categoría, nacida en Los Ángeles. Su reputación se basa en comodidad y rapidez.",
+                            "accent": "#5B8C2A"
+            },
+            {
+                            "id": "crockpot",
+                            "name": "Crockpot",
+                            "category": "PAE",
+                            "section": "Electrodomésticos",
+                            "tagline": "La olla de cocción lenta original",
+                            "country": "Estados Unidos 🇺🇸",
+                            "group": "Newell Brands",
+                            "manufacturing": "Varía según modelo · ver etiqueta",
+                            "website": "https://www.crockpot.com.es",
+                            "phone": "Consultar en tienda",
+                            "hasCanariasHQ": false,
+                            "canariasStatus": "Soporte central / distribuidor",
+                            "canariasLocation": "Sin sede propia confirmada en Canarias. Garantía y servicio técnico a través de Worten y de la red oficial de la marca; verificar en tienda antes de prometer plazos.",
+                            "rating": 4,
+                            "verdict": "Referente en Cocción Lenta",
+                            "techSpecialty": "Ollas de cocción lenta y multicocción",
+                            "techArgument": "Crockpot creó la categoría en 1971: dejas los ingredientes por la mañana y al volver tienes el guiso hecho a fuego lento, sin vigilar la cocina. Ideal para legumbres, estofados y batch cooking con poco consumo.",
+                            "reputationSummary": "Marca histórica y líder mundial en cocción lenta, integrada en Newell Brands. En España es la referencia que el cliente pide por nombre.",
+                            "accent": "#C8102E"
+            },
+            {
+                            "id": "caso",
+                            "name": "Caso",
+                            "category": "PAE",
+                            "section": "Electrodomésticos",
+                            "tagline": "Diseño alemán para la cocina moderna",
+                            "country": "Alemania 🇩🇪",
+                            "group": "Grupo propio (CASO GmbH, familia Braukmann)",
+                            "manufacturing": "Varía según modelo · ver etiqueta",
+                            "website": "https://caso-design.de",
+                            "phone": "Consultar en tienda",
+                            "hasCanariasHQ": false,
+                            "canariasStatus": "Soporte central / distribuidor",
+                            "canariasLocation": "Sin sede propia confirmada en Canarias. Garantía y servicio técnico a través de Worten y de la red oficial de la marca; verificar en tienda antes de prometer plazos.",
+                            "rating": 4,
+                            "verdict": "Especialista en Vacío y Sous-Vide",
+                            "techSpecialty": "Envasado al vacío, sous-vide, inducción portátil y vinotecas",
+                            "techArgument": "CASO Design es una empresa familiar alemana de Arnsberg especializada en pequeños electrodomésticos con diseño cuidado. Destaca en envasadoras al vacío y cocina sous-vide de nivel semiprofesional para casa.",
+                            "reputationSummary": "Marca alemana consolidada en Europa, menos conocida en España que las generalistas. Producto bien acabado y especializado.",
+                            "accent": "#333F48"
+            },
+            {
+                            "id": "bialetti",
+                            "name": "Bialetti",
+                            "category": "PAE",
+                            "section": "Electrodomésticos",
+                            "tagline": "La cafetera moka italiana de toda la vida",
+                            "country": "Italia 🇮🇹",
+                            "group": "Bialetti Industrie (mayoría de Nuo Capital desde 2025)",
+                            "manufacturing": "Varía según modelo · ver etiqueta",
+                            "website": "https://www.bialetti.com/es_es",
+                            "phone": "Consultar en tienda",
+                            "hasCanariasHQ": false,
+                            "canariasStatus": "Soporte central / distribuidor",
+                            "canariasLocation": "Sin sede propia confirmada en Canarias. Garantía y servicio técnico a través de Worten y de la red oficial de la marca; verificar en tienda antes de prometer plazos.",
+                            "rating": 4,
+                            "verdict": "Inventora de la Moka",
+                            "techSpecialty": "Cafeteras moka, espresso de cápsulas y menaje de cocina",
+                            "techArgument": "Bialetti inventó la cafetera moka en 1933 y su Moka Express es un icono del diseño italiano, con modelos también para inducción. Además tiene gama de cápsulas y utensilios de cocina.",
+                            "reputationSummary": "Marca italiana histórica, reconocida en todo el mundo por la moka. Su nombre pesa más en café tradicional que en electrónica avanzada.",
+                            "accent": "#007A3D"
+            },
+            {
+                            "id": "cata",
+                            "name": "Cata",
+                            "category": "GRANDE",
+                            "section": "Electrodomésticos",
+                            "tagline": "Especialista español en campanas y encastre",
+                            "country": "España 🇪🇸",
+                            "group": "Grupo propio (Cata Group)",
+                            "manufacturing": "España y China, según modelo · ver etiqueta",
+                            "website": "https://www.cata.com",
+                            "phone": "Consultar en tienda",
+                            "hasCanariasHQ": false,
+                            "canariasStatus": "Soporte central / distribuidor",
+                            "canariasLocation": "Sin sede propia confirmada en Canarias. Garantía y servicio técnico a través de Worten y de la red oficial de la marca; verificar en tienda antes de prometer plazos.",
+                            "rating": 4,
+                            "verdict": "Especialista en Extracción",
+                            "techSpecialty": "Campanas extractoras, placas, hornos y microondas de encastre",
+                            "techArgument": "Empresa española fundada en Torelló en 1947 y pionera en extracción doméstica. Su fuerte son las campanas, con mucha variedad de medidas y formatos, y una gama completa de encastre a precios contenidos.",
+                            "reputationSummary": "Marca española muy implantada en cocina de encastre, especialmente en campanas. Producto correcto y buen precio.",
+                            "accent": "#D90429"
+            },
+            {
+                            "id": "daitsu",
+                            "name": "Daitsu",
+                            "category": "AMBOS",
+                            "section": "Electrodomésticos",
+                            "tagline": "Climatización eficiente con respaldo especializado",
+                            "country": "España 🇪🇸",
+                            "group": "Eurofred",
+                            "manufacturing": "Varía según modelo · ver etiqueta",
+                            "website": "https://daitsu.es",
+                            "phone": "Consultar en tienda",
+                            "hasCanariasHQ": false,
+                            "canariasStatus": "Soporte central / distribuidor",
+                            "canariasLocation": "Sin sede propia confirmada en Canarias. Garantía y servicio técnico a través de Worten y de la red oficial de la marca; verificar en tienda antes de prometer plazos.",
+                            "rating": 3,
+                            "verdict": "Marca Española de Clima",
+                            "techSpecialty": "Aire acondicionado, aerotermia, deshumidificadores y calidad del aire",
+                            "techArgument": "Aunque el nombre suene japonés, Daitsu es la marca propia de Eurofred, grupo español especializado en climatización desde 1966: red técnica y repuestos pensados para clima. Opción equilibrada en precio.",
+                            "reputationSummary": "Marca consolidada en el mercado español de climatización. Gama media accesible con buen soporte del grupo.",
+                            "accent": "#0090B8"
+            },
+            {
+                            "id": "meireles",
+                            "name": "Meireles",
+                            "category": "GRANDE",
+                            "section": "Electrodomésticos",
+                            "tagline": "Cocinas portuguesas desde 1931",
+                            "country": "Portugal 🇵🇹",
+                            "group": "Grupo propio (António Meireles, S.A.)",
+                            "manufacturing": "Portugal en su gama principal · ver etiqueta",
+                            "website": "https://www.meireles.pt",
+                            "phone": "Consultar en tienda",
+                            "hasCanariasHQ": false,
+                            "canariasStatus": "Soporte central / distribuidor",
+                            "canariasLocation": "Sin sede propia confirmada en Canarias. Garantía y servicio técnico a través de Worten y de la red oficial de la marca; verificar en tienda antes de prometer plazos.",
+                            "rating": 4,
+                            "verdict": "Especialista en Cocinas",
+                            "techSpecialty": "Cocinas de gas y eléctricas, hornos, placas y campanas",
+                            "techArgument": "Empresa familiar portuguesa fundada en Oporto en 1931, donde fabricó la primera cocina eléctrica del país. Especialista en cocinas independientes, sobre todo de gas, con formatos que otras marcas ya no ofrecen.",
+                            "reputationSummary": "Líder histórico en Portugal en cocinas y muy presente en España en esa categoría. Aparato duradero y sin complicaciones.",
+                            "accent": "#0057A8"
+            },
+            {
+                            "id": "beltax",
+                            "name": "Beltax",
+                            "category": "AMBOS",
+                            "section": "Electrodomésticos",
+                            "tagline": "Electrodomésticos esenciales a precio ajustado",
+                            "country": "Portugal 🇵🇹",
+                            "group": "Grupo propio (marca comercializada por Imporaudio)",
+                            "manufacturing": "Varía según modelo · ver etiqueta",
+                            "website": "https://www.imporaudio.com",
+                            "phone": "Consultar en tienda",
+                            "hasCanariasHQ": false,
+                            "canariasStatus": "Soporte central / distribuidor",
+                            "canariasLocation": "Sin sede propia confirmada en Canarias. Garantía y servicio técnico a través de Worten y de la red oficial de la marca; verificar en tienda antes de prometer plazos.",
+                            "rating": 3,
+                            "verdict": "Opción Económica",
+                            "techSpecialty": "Pequeño electrodoméstico, calefacción, microondas y gama blanca básica",
+                            "techArgument": "Marca portuguesa de electrodomésticos esenciales: tostadoras, microondas, calefacción y gama blanca básica. Propuesta de funciones sencillas y precio bajo, para segunda residencia, alquiler o presupuestos ajustados.",
+                            "reputationSummary": "Marca poco conocida en España, más presente en el mercado portugués. Producto económico y funcional. Propiedad exacta no confirmada.",
+                            "accent": "#E85D04"
+            },
+            {
+                            "id": "ardes",
+                            "name": "Ardes",
+                            "category": "PAE",
+                            "section": "Electrodomésticos",
+                            "tagline": "Pequeño electrodoméstico italiano desde 1945",
+                            "country": "Italia 🇮🇹",
+                            "group": "B&B Trends (desde 2025)",
+                            "manufacturing": "Parte en Italia · varía según modelo, ver etiqueta",
+                            "website": "https://ardes.it",
+                            "phone": "Consultar en tienda",
+                            "hasCanariasHQ": false,
+                            "canariasStatus": "Soporte central / distribuidor",
+                            "canariasLocation": "Sin sede propia confirmada en Canarias. Garantía y servicio técnico a través de Worten y de la red oficial de la marca; verificar en tienda antes de prometer plazos.",
+                            "rating": 3,
+                            "verdict": "Histórica Italiana",
+                            "techSpecialty": "Cocina pequeña, calefacción, ventilación y cuidado personal",
+                            "techArgument": "Marca italiana fundada en 1945, con tradición en hornillos, calefacción y pequeño electrodoméstico, y parte de producción en Italia. Desde 2025 forma parte de B&B Trends, el grupo de Ufesa.",
+                            "reputationSummary": "Marca veterana en Italia, discreta en España. Producto sencillo y correcto.",
+                            "accent": "#B02A30"
+            },
+            {
+                            "id": "sunfeel",
+                            "name": "Sunfeel",
+                            "category": "GRANDE",
+                            "section": "Electrodomésticos",
+                            "tagline": "Gama blanca completa a precio contenido",
+                            "country": "España 🇪🇸",
+                            "group": "Grupo propio",
+                            "manufacturing": "Varía según modelo · ver etiqueta",
+                            "website": "https://sunfeel.es",
+                            "phone": "Consultar en tienda",
+                            "hasCanariasHQ": false,
+                            "canariasStatus": "Soporte central / distribuidor",
+                            "canariasLocation": "Sin sede propia confirmada en Canarias. Garantía y servicio técnico a través de Worten y de la red oficial de la marca; verificar en tienda antes de prometer plazos.",
+                            "rating": 3,
+                            "verdict": "Opción Económica",
+                            "techSpecialty": "Frigoríficos, lavadoras, cocinas, hornos y termos",
+                            "techArgument": "Gama blanca completa —frío, lavado, cocción y termos— centrada en lo esencial y en el precio. Práctica para equipar una cocina o reponer un aparato sin buscar funciones avanzadas; comparar modelo a modelo.",
+                            "reputationSummary": "Marca de posicionamiento económico, sin el reconocimiento de los grandes fabricantes. Origen y grupo no confirmados con fuente oficial sólida: no afirmar origen al cliente.",
+                            "accent": "#D97706"
+            },
+            {
+                            "id": "sogo",
+                            "name": "Sogo",
+                            "category": "PAE",
+                            "section": "Electrodomésticos",
+                            "tagline": "Pequeño electrodoméstico español desde 1981",
+                            "country": "España 🇪🇸",
+                            "group": "Grupo propio (Sanysan Appliances)",
+                            "manufacturing": "Varía según modelo · ver etiqueta",
+                            "website": "https://sogo.es",
+                            "phone": "Consultar en tienda",
+                            "hasCanariasHQ": false,
+                            "canariasStatus": "Soporte central / distribuidor",
+                            "canariasLocation": "Sin sede propia confirmada en Canarias. Garantía y servicio técnico a través de Worten y de la red oficial de la marca; verificar en tienda antes de prometer plazos.",
+                            "rating": 3,
+                            "verdict": "Marca Española Accesible",
+                            "techSpecialty": "Cocina pequeña, hogar, cuidado personal y electrónica de consumo",
+                            "techArgument": "Marca española fundada en Barcelona en 1981, con un catálogo muy amplio de pequeño electrodoméstico a precios accesibles. Declara red de servicio técnico en España y garantía oficial de 3 años.",
+                            "reputationSummary": "Empresa española con más de 40 años. Marca económica y funcional, por debajo de las premium en acabados.",
+                            "accent": "#005EB8"
+            },
+            {
+                            "id": "levoit",
+                            "name": "Levoit",
+                            "category": "PAE",
+                            "section": "Electrodomésticos",
+                            "tagline": "Aire limpio y humidificación inteligente",
+                            "country": "Estados Unidos 🇺🇸",
+                            "group": "VeSync (junto a Cosori y Etekcity)",
+                            "manufacturing": "Principalmente China · ver etiqueta",
+                            "website": "https://levoit.es",
+                            "phone": "Consultar en tienda",
+                            "hasCanariasHQ": false,
+                            "canariasStatus": "Soporte central / distribuidor",
+                            "canariasLocation": "Sin sede propia confirmada en Canarias. Garantía y servicio técnico a través de Worten y de la red oficial de la marca; verificar en tienda antes de prometer plazos.",
+                            "rating": 4,
+                            "verdict": "Referente en Aire y Humidificación",
+                            "techSpecialty": "Purificadores de aire, humidificadores, ventiladores y aspiradoras",
+                            "techArgument": "Se ha hecho un nombre en purificadores de aire y humidificadores con diseño cuidado y modelos conectados a la app VeSync. Filtros HEPA y sensores de calidad del aire son su argumento principal. Marca hermana de Cosori.",
+                            "reputationSummary": "Marca joven con gran crecimiento internacional y reputación alta en su nicho, aunque depende de consumibles como filtros.",
+                            "accent": "#00857C"
+            },
+            {
+                            "id": "babyliss",
+                            "name": "Babyliss",
+                            "category": "PAE",
+                            "section": "Electrodomésticos",
+                            "tagline": "Peluquería en casa con herencia parisina",
+                            "country": "Francia 🇫🇷",
+                            "group": "Conair",
+                            "manufacturing": "Varía según modelo · ver etiqueta",
+                            "website": "https://www.babyliss.es",
+                            "phone": "Consultar en tienda",
+                            "hasCanariasHQ": false,
+                            "canariasStatus": "Soporte central / distribuidor",
+                            "canariasLocation": "Sin sede propia confirmada en Canarias. Garantía y servicio técnico a través de Worten y de la red oficial de la marca; verificar en tienda antes de prometer plazos.",
+                            "rating": 4,
+                            "verdict": "Referente en Peluquería",
+                            "techSpecialty": "Secadores, planchas, rizadores y corte de pelo y barba",
+                            "techArgument": "BaByliss nació en París en los años 60 de la mano de peluqueros y popularizó el rizador eléctrico. Hoy forma parte del grupo estadounidense Conair, con gamas doméstica y profesional.",
+                            "reputationSummary": "Marca internacional consolidada en cuidado capilar, sólida en gama media y profesional accesible.",
+                            "accent": "#222222"
+            },
+            {
+                            "id": "remington",
+                            "name": "Remington",
+                            "category": "PAE",
+                            "section": "Electrodomésticos",
+                            "tagline": "Afeitado y pelo con historia americana",
+                            "country": "Estados Unidos 🇺🇸",
+                            "group": "Spectrum Brands",
+                            "manufacturing": "Varía según modelo · ver etiqueta",
+                            "website": "https://remington-europe.com",
+                            "phone": "Consultar en tienda",
+                            "hasCanariasHQ": false,
+                            "canariasStatus": "Soporte central / distribuidor",
+                            "canariasLocation": "Sin sede propia confirmada en Canarias. Garantía y servicio técnico a través de Worten y de la red oficial de la marca; verificar en tienda antes de prometer plazos.",
+                            "rating": 4,
+                            "verdict": "Pionera en Afeitado Eléctrico",
+                            "techSpecialty": "Afeitadoras, cortapelos, depilación y peluquería eléctrica",
+                            "techArgument": "Lanzó su primera afeitadora eléctrica en 1937 y hoy es una marca completa de cuidado personal del grupo Spectrum Brands: afeitado, corte, depilación IPL doméstica y peluquería con buena relación calidad-precio.",
+                            "reputationSummary": "Marca americana histórica y muy distribuida en Europa. Producto fiable en gama media.",
+                            "accent": "#C8102E"
+            },
+            {
+                            "id": "bellissima",
+                            "name": "Bellissima",
+                            "category": "PAE",
+                            "section": "Electrodomésticos",
+                            "tagline": "Belleza capilar con estilo italiano",
+                            "country": "Italia 🇮🇹",
+                            "group": "Tenacta Group (Imetec)",
+                            "manufacturing": "Varía según modelo · ver etiqueta",
+                            "website": "https://www.bellissima.com",
+                            "phone": "Consultar en tienda",
+                            "hasCanariasHQ": false,
+                            "canariasStatus": "Soporte central / distribuidor",
+                            "canariasLocation": "Sin sede propia confirmada en Canarias. Garantía y servicio técnico a través de Worten y de la red oficial de la marca; verificar en tienda antes de prometer plazos.",
+                            "rating": 4,
+                            "verdict": "Beauty Italiana",
+                            "techSpecialty": "Secadores, planchas, rizadores y cepillos de aire",
+                            "techArgument": "Marca de belleza del grupo italiano Tenacta, el mismo de Imetec, creada en 2005 para herramientas de pelo: cerámica, iones y tecnologías para reducir encrespamiento y daño por calor.",
+                            "reputationSummary": "Marca italiana con buena implantación en España en peluquería eléctrica, positiva en secadores y planchas de gama media.",
+                            "accent": "#A85D68"
+            },
+            {
+                            "id": "beurer",
+                            "name": "Beurer",
+                            "category": "PAE",
+                            "section": "Electrodomésticos",
+                            "tagline": "Salud y bienestar alemanes desde 1919",
+                            "country": "Alemania 🇩🇪",
+                            "group": "Grupo propio (empresa familiar Beurer)",
+                            "manufacturing": "Varía según modelo · ver etiqueta",
+                            "website": "https://www.beurer.com",
+                            "phone": "Consultar en tienda",
+                            "hasCanariasHQ": false,
+                            "canariasStatus": "Soporte central / distribuidor",
+                            "canariasLocation": "Sin sede propia confirmada en Canarias. Garantía y servicio técnico a través de Worten y de la red oficial de la marca; verificar en tienda antes de prometer plazos.",
+                            "rating": 4,
+                            "verdict": "Especialista en Salud en Casa",
+                            "techSpecialty": "Tensiómetros, básculas, calor textil, masaje y belleza",
+                            "techArgument": "Empresa familiar alemana fundada en Ulm en 1919, especializada en salud y bienestar: tensiómetros, básculas, almohadillas y mantas eléctricas, masaje y belleza. Catálogo de salud de los más amplios del lineal.",
+                            "reputationSummary": "Referente europeo en salud doméstica con más de un siglo de historia. Calidad y precisión en su segmento.",
+                            "accent": "#0057A8"
+            },
+            {
+                            "id": "oralb",
+                            "name": "Oral-B",
+                            "category": "PAE",
+                            "section": "Electrodomésticos",
+                            "tagline": "El cepillo eléctrico de referencia",
+                            "country": "Estados Unidos 🇺🇸",
+                            "group": "Procter & Gamble",
+                            "manufacturing": "Varía según modelo · ver etiqueta",
+                            "website": "https://www.oralb.es/es-es",
+                            "phone": "Consultar en tienda",
+                            "hasCanariasHQ": false,
+                            "canariasStatus": "Soporte central / distribuidor",
+                            "canariasLocation": "Sin sede propia confirmada en Canarias. Garantía y servicio técnico a través de Worten y de la red oficial de la marca; verificar en tienda antes de prometer plazos.",
+                            "rating": 5,
+                            "verdict": "Líder en Higiene Bucal",
+                            "techSpecialty": "Cepillos eléctricos, cabezales e higiene bucal",
+                            "techArgument": "Nació en Estados Unidos en 1950 y sus cepillos eléctricos incorporan tecnología Braun, con cabezal redondo oscilante-rotatorio. La gama iO es su plataforma premium, con sensor de presión y conectividad.",
+                            "reputationSummary": "Marca líder mundial en cuidado bucal dentro de Procter & Gamble, con recambios fáciles de encontrar.",
+                            "accent": "#005EB8"
+            },
+            {
+                            "id": "dolcegusto",
+                            "name": "Dolce Gusto",
+                            "category": "CAFE",
+                            "section": "Café y cápsulas",
+                            "tagline": "Sistema multibebida de Nestlé para café y bebidas con leche",
+                            "country": "Suiza 🇨🇭",
+                            "group": "Nestlé (Nescafé)",
+                            "manufacturing": "Varía según modelo · ver etiqueta",
+                            "website": "https://www.dolce-gusto.es",
+                            "phone": "Consultar en tienda",
+                            "hasCanariasHQ": false,
+                            "canariasStatus": "Soporte central / distribuidor",
+                            "canariasLocation": "Sin sede propia confirmada en Canarias. Garantía y servicio técnico a través de Worten y de la red oficial de la marca; verificar en tienda antes de prometer plazos.",
+                            "rating": 4,
+                            "verdict": "Sistema Multibebida Muy Extendido",
+                            "techSpecialty": "Sistema propio Nescafé Dolce Gusto: cápsulas solo compatibles con cafeteras Dolce Gusto, fabricadas por Krups y De'Longhi según el modelo. No sirven en Nespresso ni en otros sistemas, y las cápsulas NEO son un formato distinto.",
+                            "techArgument": "Sistema pensado para quien quiere más que un espresso: capuchino, latte macchiato o chocolate con cápsulas de leche. Confirma que tu cafetera es Dolce Gusto clásica, porque las cápsulas de otros sistemas no encajan.",
+                            "reputationSummary": "Sistema lanzado por Nestlé en 2006 y muy popular en el hogar por su variedad de bebidas. Su punto débil es el coste por cápsula y el residuo.",
+                            "accent": "#C8102E"
+            },
+            {
+                            "id": "tassimo",
+                            "name": "Tassimo",
+                            "category": "CAFE",
+                            "section": "Café y cápsulas",
+                            "tagline": "T DISC con código de barras y cafeteras Bosch",
+                            "country": "Francia 🇫🇷",
+                            "group": "JDE Peet's (Jacobs Douwe Egberts)",
+                            "manufacturing": "Varía según modelo · ver etiqueta",
+                            "website": "https://www.tassimo.com/es",
+                            "phone": "Consultar en tienda",
+                            "hasCanariasHQ": false,
+                            "canariasStatus": "Soporte central / distribuidor",
+                            "canariasLocation": "Sin sede propia confirmada en Canarias. Garantía y servicio técnico a través de Worten y de la red oficial de la marca; verificar en tienda antes de prometer plazos.",
+                            "rating": 4,
+                            "verdict": "Cómodo y Automático",
+                            "techSpecialty": "Sistema Tassimo de JDE Peet's con discos T DISC: la cafetera, fabricada por Bosch, lee el código de barras y ajusta agua, temperatura y tiempo. Solo admite T DISC oficiales; las bebidas con leche suelen usar dos discos.",
+                            "techArgument": "Si buscas apretar un botón y que la máquina decida sola, Tassimo es muy sencillo y tiene marcas conocidas como L'OR, Jacobs o Milka. Solo podrás comprar discos Tassimo, no cápsulas de otros sistemas.",
+                            "reputationSummary": "Presentado en Francia en 2004, se valora por la comodidad y la variedad. Se le reprocha el sistema cerrado y que las bebidas con leche usan dos discos.",
+                            "accent": "#B45309"
+            },
+            {
+                            "id": "deltaq",
+                            "name": "Delta Q",
+                            "category": "CAFE",
+                            "section": "Café y cápsulas",
+                            "tagline": "El sistema de cápsulas portugués de Delta Cafés",
+                            "country": "Portugal 🇵🇹",
+                            "group": "Grupo Nabeiro — Delta Cafés",
+                            "manufacturing": "Portugal (tueste en Campo Maior); cafeteras según modelo · ver etiqueta",
+                            "website": "https://www.mydeltaq.com",
+                            "phone": "Consultar en tienda",
+                            "hasCanariasHQ": false,
+                            "canariasStatus": "Soporte central / distribuidor",
+                            "canariasLocation": "Sin sede propia confirmada en Canarias. Garantía y servicio técnico a través de Worten y de la red oficial de la marca; verificar en tienda antes de prometer plazos.",
+                            "rating": 4,
+                            "verdict": "Espresso Portugués",
+                            "techSpecialty": "Sistema propio Delta Q, lanzado en 2007 por Delta Cafés: cápsulas exclusivas para cafeteras Delta Q, incompatibles con Nespresso o Dolce Gusto. Mezclas numeradas por intensidad.",
+                            "techArgument": "Opción de quien prefiere el café portugués, intenso y con cuerpo, con la intensidad indicada con un número en cada mezcla. Solo funciona con sus cafeteras y sus cápsulas: comprueba dónde las vas a reponer.",
+                            "reputationSummary": "Delta Cafés, fundada en 1961 en Campo Maior, es la referencia del café en Portugal. Fuera de Portugal su red de cápsulas es más limitada.",
+                            "accent": "#222222"
+            },
+            {
+                            "id": "bonka",
+                            "name": "Bonka",
+                            "category": "CAFE",
+                            "section": "Café y cápsulas",
+                            "tagline": "Café tostado en grano y molido de Nestlé España",
+                            "country": "España 🇪🇸",
+                            "group": "Nestlé España",
+                            "manufacturing": "España (según referencia · ver etiqueta)",
+                            "website": "https://www.bonka.es",
+                            "phone": "Consultar en tienda",
+                            "hasCanariasHQ": false,
+                            "canariasStatus": "Soporte central / distribuidor",
+                            "canariasLocation": "Sin sede propia confirmada en Canarias. Garantía y servicio técnico a través de Worten y de la red oficial de la marca; verificar en tienda antes de prometer plazos.",
+                            "rating": 4,
+                            "verdict": "Clásico de Grano y Molido",
+                            "techSpecialty": "Marca de café tostado de Nestlé España, en grano y molido (natural, mezcla con torrefacto, descafeinado y orígenes). No es un sistema de cápsulas: el grano va a cafeteras con molinillo y el molido a italiana, filtro o espresso según la molienda.",
+                            "techArgument": "Si tienes cafetera con molinillo o italiana, Bonka es una opción conocida y fácil de reponer. Fíjate en si es tueste natural o mezcla con torrefacto, porque cambia mucho el sabor.",
+                            "reputationSummary": "Nestlé la lanzó en España en 1979 y es muy reconocida en café tostado. Gama generalista, de consumo diario más que de especialidad.",
+                            "accent": "#7C4A21"
+            },
+            {
+                            "id": "starbucks",
+                            "name": "Starbucks",
+                            "category": "CAFE",
+                            "section": "Café y cápsulas",
+                            "tagline": "Café Starbucks para casa, en cápsulas Nespresso y Dolce Gusto",
+                            "country": "Estados Unidos 🇺🇸",
+                            "group": "Starbucks; cápsulas y café envasado comercializados bajo licencia por Nestlé",
+                            "manufacturing": "Varía según modelo · ver etiqueta",
+                            "website": "https://www.starbucksathome.com",
+                            "phone": "Consultar en tienda",
+                            "hasCanariasHQ": false,
+                            "canariasStatus": "Soporte central / distribuidor",
+                            "canariasLocation": "Sin sede propia confirmada en Canarias. Garantía y servicio técnico a través de Worten y de la red oficial de la marca; verificar en tienda antes de prometer plazos.",
+                            "rating": 4,
+                            "verdict": "Sabor Starbucks en Casa",
+                            "techSpecialty": "Las cápsulas Starbucks at Home las fabrica y comercializa Nestlé bajo licencia perpetua desde 2018, en dos formatos incompatibles entre sí: compatibles con Nespresso Original y con Nescafé Dolce Gusto. No hay cafetera Starbucks propia para estas cápsulas.",
+                            "techArgument": "Puedes tomar las mezclas de Starbucks en tu cafetera de siempre, pero la caja tiene que decir exactamente tu sistema: Nespresso o Dolce Gusto. Café 100% arábica a precio de marca premium.",
+                            "reputationSummary": "Marca global de cafeterías cuyo café envasado gestiona Nestlé fuera de sus tiendas. Se compra por el sabor y la marca.",
+                            "accent": "#00704A"
+            },
+            {
+                            "id": "josephjoseph",
+                            "name": "Joseph Joseph",
+                            "category": "MENAJE",
+                            "section": "Menaje de cocina",
+                            "tagline": "Diseño británico que resuelve problemas cotidianos",
+                            "country": "Reino Unido 🇬🇧",
+                            "group": "Joseph Joseph Ltd",
+                            "manufacturing": "Varía según modelo · ver etiqueta",
+                            "website": "https://www.josephjoseph.com",
+                            "phone": "Consultar en tienda",
+                            "hasCanariasHQ": false,
+                            "canariasStatus": "Soporte central / distribuidor",
+                            "canariasLocation": "Sin sede propia confirmada en Canarias. Garantía y servicio técnico a través de Worten y de la red oficial de la marca; verificar en tienda antes de prometer plazos.",
+                            "rating": 4,
+                            "verdict": "Diseño e Ingenio",
+                            "techSpecialty": "Utensilios, tablas, recipientes y organización con diseño funcional: piezas apilables, plegables o con código de colores. En cocción, algunas gamas de aluminio antiadherente son aptas para inducción; confirma el pictograma de la pieza.",
+                            "techArgument": "Cada producto está pensado para ahorrar espacio o evitar un lío típico de cocina, como tablas por colores para no mezclar alimentos. Ideal para cocinas pequeñas y orden.",
+                            "reputationSummary": "Fundada en 2003 por los hermanos Antony y Richard Joseph, referencia mundial en menaje de diseño. Precios más altos que el menaje convencional.",
+                            "accent": "#5F8D00"
+            },
+            {
+                            "id": "masterpro",
+                            "name": "Masterpro",
+                            "category": "MENAJE",
+                            "section": "Menaje de cocina",
+                            "tagline": "La marca de menaje y cocina de Bergner",
+                            "country": "España 🇪🇸",
+                            "group": "Grupo Bergner (Bergner Europe)",
+                            "manufacturing": "Varía según modelo · ver etiqueta",
+                            "website": "https://www.masterpro-collection.com",
+                            "phone": "Consultar en tienda",
+                            "hasCanariasHQ": false,
+                            "canariasStatus": "Soporte central / distribuidor",
+                            "canariasLocation": "Sin sede propia confirmada en Canarias. Garantía y servicio técnico a través de Worten y de la red oficial de la marca; verificar en tienda antes de prometer plazos.",
+                            "rating": 3,
+                            "verdict": "Gama Media Amplia",
+                            "techSpecialty": "Marca propia de Bergner con sartenes de aluminio prensado o forjado con antiadherente y ollas de acero inoxidable, muchas con fondo apto para inducción. Material y compatibilidad cambian por colección: mirar la ficha de cada pieza.",
+                            "techArgument": "Marca de gama media con aspecto profesional y colecciones para casi todo, de sartenes a baterías completas. Comprueba que el fondo sea apto para tu placa, sobre todo si es de inducción.",
+                            "reputationSummary": "Bergner, con sede europea en Zaragoza, posiciona Masterpro como su línea más cuidada de cocina. La calidad depende de la colección concreta.",
+                            "accent": "#333F48"
+            },
+            {
+                            "id": "celar",
+                            "name": "Celar",
+                            "category": "MENAJE",
+                            "section": "Menaje de cocina",
+                            "tagline": "Fabricante portugués de antiadherentes desde 1978",
+                            "country": "Portugal 🇵🇹",
+                            "group": "Alumínios Cesar, S.A.",
+                            "manufacturing": "Portugal",
+                            "website": "https://www.celar.pt",
+                            "phone": "Consultar en tienda",
+                            "hasCanariasHQ": false,
+                            "canariasStatus": "Soporte central / distribuidor",
+                            "canariasLocation": "Sin sede propia confirmada en Canarias. Garantía y servicio técnico a través de Worten y de la red oficial de la marca; verificar en tienda antes de prometer plazos.",
+                            "rating": 4,
+                            "verdict": "Fabricación Europea",
+                            "techSpecialty": "Sartenes, ollas y baterías, sobre todo de aluminio con revestimiento antiadherente. Todas sirven para gas, eléctrica y vitrocerámica; para inducción solo las piezas con símbolo Bymetall o F.I.T. y el pictograma correspondiente.",
+                            "techArgument": "Menaje fabricado en Portugal, con antiadherente pensado para el día a día y precios razonables. Si tu placa es de inducción, elige solo las líneas marcadas como aptas.",
+                            "reputationSummary": "Empresa portuguesa fundada en 1978, especializada en utensilios metálicos antiadherentes y presente en la gran distribución.",
+                            "accent": "#D90429"
+            },
+            {
+                            "id": "silampos",
+                            "name": "Silampos",
+                            "category": "MENAJE",
+                            "section": "Menaje de cocina",
+                            "tagline": "Acero inoxidable portugués desde 1951",
+                            "country": "Portugal 🇵🇹",
+                            "group": "Sociedade Industrial de Louça Metálica Campos, S.A.",
+                            "manufacturing": "Portugal (Cesar)",
+                            "website": "https://www.silampos.pt",
+                            "phone": "Consultar en tienda",
+                            "hasCanariasHQ": false,
+                            "canariasStatus": "Soporte central / distribuidor",
+                            "canariasLocation": "Sin sede propia confirmada en Canarias. Garantía y servicio técnico a través de Worten y de la red oficial de la marca; verificar en tienda antes de prometer plazos.",
+                            "rating": 5,
+                            "verdict": "Inox de Referencia",
+                            "techSpecialty": "Especialista en acero inoxidable 18/10, con bases difusoras tipo Multidisc y gamas tricapa. Desde 2000 su menaje de acero es compatible con todas las fuentes de calor, incluida la inducción; también conocida por sus ollas a presión.",
+                            "techArgument": "Si quieres una sartén u olla para muchos años y sin antiadherente que se desgaste, el acero de Silampos es una apuesta segura y fabricada en Portugal. Hay que calentar bien la pieza antes de cocinar para que no se pegue.",
+                            "reputationSummary": "Fundada en 1951 en Cesar, fabricante de referencia del menaje de acero en Portugal, con garantías largas en gamas altas.",
+                            "accent": "#0057A8"
+            },
+            {
+                            "id": "vetonek",
+                            "name": "Vetonek",
+                            "category": "MENAJE",
+                            "section": "Menaje de cocina",
+                            "tagline": "Comercio online español generalista; verificar el producto concreto",
+                            "country": "España 🇪🇸",
+                            "group": "Hormigones Vicente, S.L. (nombre comercial Vetonek)",
+                            "manufacturing": "Varía según modelo · ver etiqueta",
+                            "website": "https://vetonek.com",
+                            "phone": "Consultar en tienda",
+                            "hasCanariasHQ": false,
+                            "canariasStatus": "Soporte central / distribuidor",
+                            "canariasLocation": "Sin sede propia confirmada en Canarias. Garantía y servicio técnico a través de Worten y de la red oficial de la marca; verificar en tienda antes de prometer plazos.",
+                            "rating": 3,
+                            "verdict": "Verificar la Pieza Concreta",
+                            "techSpecialty": "No se ha verificado una gama propia de menaje de cocina con materiales o compatibilidad con inducción definidos. En cada artículo hay que comprobar fabricante real, material y pictogramas de placa en la ficha y el embalaje.",
+                            "techArgument": "Con esta marca lo importante no es el nombre, sino la pieza concreta: revisa de qué material es y si lleva el símbolo de inducción si tu placa lo necesita. Si la ficha no lo aclara, mejor una marca de menaje reconocida.",
+                            "reputationSummary": "Nombre comercial de una empresa navarra de venta online con catálogo muy amplio. No tiene trayectoria conocida como fabricante de menaje.",
+                            "accent": "#475569"
+            },
+            {
+                            "id": "proficook",
+                            "name": "ProfiCook",
+                            "category": "MENAJE",
+                            "section": "Menaje de cocina",
+                            "tagline": "Pequeño electrodoméstico de cocina de Clatronic",
+                            "country": "Alemania 🇩🇪",
+                            "group": "Clatronic International GmbH",
+                            "manufacturing": "Varía según modelo · ver etiqueta",
+                            "website": "https://www.proficook.de",
+                            "phone": "Consultar en tienda",
+                            "hasCanariasHQ": false,
+                            "canariasStatus": "Soporte central / distribuidor",
+                            "canariasLocation": "Sin sede propia confirmada en Canarias. Garantía y servicio técnico a través de Worten y de la red oficial de la marca; verificar en tienda antes de prometer plazos.",
+                            "rating": 3,
+                            "verdict": "Mucho Catálogo, Buen Precio",
+                            "techSpecialty": "Marca de pequeño electrodoméstico de cocina del grupo alemán Clatronic: robots, envasadoras al vacío, cocción a baja temperatura, cafeteras y básculas, a menudo con acabados de acero inoxidable. No es menaje de cocción para placa, salvo accesorios concretos.",
+                            "techArgument": "Sirve para equipar la cocina con aparatos que en otras marcas salen más caros, como envasadoras o robots. Compara potencia y capacidad del modelo concreto, porque el catálogo es enorme y desigual.",
+                            "reputationSummary": "Clatronic, con sede en Kempen, vende ProfiCook en toda Europa como su línea de cocina. Se valora la relación precio-prestaciones.",
+                            "accent": "#CC0000"
+            },
+            {
+                            "id": "careprotect",
+                            "name": "Care+Protect",
+                            "category": "ACCESORIOS",
+                            "section": "Accesorios y recambios",
+                            "tagline": "Cuidado y accesorios de electrodomésticos de Haier Europe",
+                            "country": "Europa 🇪🇺",
+                            "group": "Haier Europe (Haier, Candy, Hoover)",
+                            "manufacturing": "Varía según modelo · ver etiqueta",
+                            "website": "https://careplusprotect.com/es",
+                            "phone": "Consultar en tienda",
+                            "hasCanariasHQ": false,
+                            "canariasStatus": "Soporte central / distribuidor",
+                            "canariasLocation": "Sin sede propia confirmada en Canarias. Garantía y servicio técnico a través de Worten y de la red oficial de la marca; verificar en tienda antes de prometer plazos.",
+                            "rating": 4,
+                            "verdict": "Accesorio de Fabricante",
+                            "techSpecialty": "Marca de accesorios y productos de mantenimiento de Haier Europe: descalcificadores, limpiadores, filtros, kits de unión lavadora-secadora y bases antivibración. Muchos son universales, pero kits y filtros deben comprobarse por medidas y modelo.",
+                            "techArgument": "Es la línea de cuidado del propio grupo Haier, el de Candy y Hoover, así que no es un accesorio sin marca. En kits de unión y filtros confirma medidas y compatibilidad con tu aparato.",
+                            "reputationSummary": "Llegó a España como marca profesional de cuidado del hogar y los electrodomésticos de Haier Europe, con gama Ecological certificada EU Ecolabel.",
+                            "accent": "#0090B8"
+            },
+            {
+                            "id": "wpro",
+                            "name": "Wpro",
+                            "category": "ACCESORIOS",
+                            "section": "Accesorios y recambios",
+                            "tagline": "Accesorios universales nacidos en Whirlpool, hoy en el entorno Beko",
+                            "country": "Europa 🇪🇺",
+                            "group": "Origen Whirlpool; actualmente en la familia de marcas de Beko Europe",
+                            "manufacturing": "Varía según modelo · ver etiqueta",
+                            "website": "https://www.wpro-whirlpool.com",
+                            "phone": "Consultar en tienda",
+                            "hasCanariasHQ": false,
+                            "canariasStatus": "Soporte central / distribuidor",
+                            "canariasLocation": "Sin sede propia confirmada en Canarias. Garantía y servicio técnico a través de Worten y de la red oficial de la marca; verificar en tienda antes de prometer plazos.",
+                            "rating": 4,
+                            "verdict": "Universal de Fabricante",
+                            "techSpecialty": "Accesorios y productos de cuidado, instalación y mantenimiento para lavadoras, secadoras, lavavajillas, frío, cocción y campanas, pensados como universales para cualquier marca. En filtros de agua y carbón hay que verificar la compatibilidad por modelo.",
+                            "techArgument": "Wpro nació dentro de Whirlpool y hoy forma parte del entorno de Beko: accesorio universal pero de fabricante. Para filtros y cartuchos, trae el modelo de tu aparato y comprobamos la referencia exacta.",
+                            "reputationSummary": "Con más de 20 años en accesorios, se presenta como la marca universal de cuidado e instalación de su grupo, con catálogo europeo muy completo.",
+                            "accent": "#005EB8"
+            },
+            {
+                            "id": "scanpart",
+                            "name": "Scanpart",
+                            "category": "ACCESORIOS",
+                            "section": "Accesorios y recambios",
+                            "tagline": "Marca propia de accesorios del grupo Elka Pieterman",
+                            "country": "Noruega 🇳🇴",
+                            "group": "Grupo Elka Pieterman (Países Bajos)",
+                            "manufacturing": "Varía según modelo · ver etiqueta",
+                            "website": "https://www.scanpart.eu",
+                            "phone": "Consultar en tienda",
+                            "hasCanariasHQ": false,
+                            "canariasStatus": "Soporte central / distribuidor",
+                            "canariasLocation": "Sin sede propia confirmada en Canarias. Garantía y servicio técnico a través de Worten y de la red oficial de la marca; verificar en tienda antes de prometer plazos.",
+                            "rating": 3,
+                            "verdict": "Compatible Económico",
+                            "techSpecialty": "Accesorios y recambios compatibles: bolsas y filtros de aspiradora, kits de unión, alfombrillas antivibración, descalcificadores y cables. Es marca propia de Elka Pieterman, no del fabricante del aparato, así que hay que casar referencia y modelo.",
+                            "techArgument": "Forma económica de reponer bolsas, filtros o un kit de unión sin pagar el recambio original. Trae la marca y el modelo de tu aparato y verificamos el compatible correcto.",
+                            "reputationSummary": "Marca creada en 1988 con origen noruego y hoy principal marca propia de Elka Pieterman, especialista europeo en accesorios.",
+                            "accent": "#E85D04"
+            },
+            {
+                            "id": "renpho",
+                            "name": "Renpho",
+                            "category": "SALUD",
+                            "section": "Salud y cuidado personal",
+                            "tagline": "Básculas inteligentes y masaje a precio contenido",
+                            "country": "Estados Unidos 🇺🇸",
+                            "group": "Renpho (entidades en California, Hong Kong y Shenzhen)",
+                            "manufacturing": "Varía según modelo · ver etiqueta",
+                            "website": "https://renpho.eu",
+                            "phone": "Consultar en tienda",
+                            "hasCanariasHQ": false,
+                            "canariasStatus": "Soporte central / distribuidor",
+                            "canariasLocation": "Sin sede propia confirmada en Canarias. Garantía y servicio técnico a través de Worten y de la red oficial de la marca; verificar en tienda antes de prometer plazos.",
+                            "rating": 4,
+                            "verdict": "Bienestar Conectado Accesible",
+                            "techSpecialty": "Especialista en bienestar conectado: básculas de composición corporal con app, pistolas y masajeadores de percusión, masajeadores de ojos y pies y tensiómetros. Las mediciones corporales son estimaciones para seguimiento, no diagnóstico médico.",
+                            "techArgument": "Si quieres controlar peso y composición corporal desde el móvil o un masajeador para después de entrenar, Renpho da muchas funciones por poco dinero. Los datos de grasa o músculo son orientativos.",
+                            "reputationSummary": "Creció desde su báscula inteligente vendida online y hoy es una marca global de salud doméstica asequible.",
+                            "accent": "#00857C"
+            },
+            {
+                            "id": "spc",
+                            "name": "SPC",
+                            "category": "SALUD",
+                            "section": "Salud y cuidado personal",
+                            "tagline": "Electrónica de consumo española, sencilla y accesible",
+                            "country": "España 🇪🇸",
+                            "group": "Smart Products Connection (SPC)",
+                            "manufacturing": "Diseñado en España; fabricado en Asia · ver etiqueta",
+                            "website": "https://www.onspc.com",
+                            "phone": "Consultar en tienda",
+                            "hasCanariasHQ": false,
+                            "canariasStatus": "Soporte central / distribuidor",
+                            "canariasLocation": "Sin sede propia confirmada en Canarias. Garantía y servicio técnico a través de Worten y de la red oficial de la marca; verificar en tienda antes de prometer plazos.",
+                            "rating": 3,
+                            "verdict": "Tecnología Fácil",
+                            "techSpecialty": "Electrónica de consumo generalista: telefonía para mayores, tablets, audio, wearables y hogar conectado, con productos de cuidado y seguimiento según la gama. Su fuerte es la facilidad de uso.",
+                            "techArgument": "SPC diseña en Álava productos pensados para usarse sin manual, algo que se agradece en móviles para mayores o relojes sencillos. Compite en claridad y precio, no en prestaciones.",
+                            "reputationSummary": "Empresa alavesa nacida en 1987, con sede en Vitoria-Gasteiz. Referencia española en telefonía para mayores y tablets económicas.",
+                            "accent": "#D90429"
+            },
+            {
+                            "id": "geske",
+                            "name": "Geske",
+                            "category": "SALUD",
+                            "section": "Salud y cuidado personal",
+                            "tagline": "Beauty tech alemana guiada por app",
+                            "country": "Alemania 🇩🇪",
+                            "group": "Geske Beauty Tech GmbH",
+                            "manufacturing": "Varía según modelo · ver etiqueta",
+                            "website": "https://www.geske.com",
+                            "phone": "Consultar en tienda",
+                            "hasCanariasHQ": false,
+                            "canariasStatus": "Soporte central / distribuidor",
+                            "canariasLocation": "Sin sede propia confirmada en Canarias. Garantía y servicio técnico a través de Worten y de la red oficial de la marca; verificar en tienda antes de prometer plazos.",
+                            "rating": 3,
+                            "verdict": "Beauty Tech Joven",
+                            "techSpecialty": "Dispositivos de cuidado facial y corporal: cepillos sónicos, rodillos, microcorrientes y terapias térmicas, muchos guiados por la app de la marca con análisis de piel. Cosmética tecnológica doméstica, no tratamiento médico.",
+                            "techArgument": "Si te gusta seguir una rutina guiada desde el móvil, Geske combina aparato y app con un diseño muy cuidado. El resultado depende de la constancia y de tu tipo de piel.",
+                            "reputationSummary": "Marca berlinesa de beauty tech lanzada en 2022, con crecimiento rápido en retail internacional y trayectoria corta frente a marcas clásicas.",
+                            "accent": "#A85D68"
+            },
+            {
+                            "id": "proficare",
+                            "name": "ProfiCare",
+                            "category": "SALUD",
+                            "section": "Salud y cuidado personal",
+                            "tagline": "Cuidado personal de Clatronic, hermana de ProfiCook",
+                            "country": "Alemania 🇩🇪",
+                            "group": "Clatronic International GmbH",
+                            "manufacturing": "Varía según modelo · ver etiqueta",
+                            "website": "https://www.proficare-germany.de",
+                            "phone": "Consultar en tienda",
+                            "hasCanariasHQ": false,
+                            "canariasStatus": "Soporte central / distribuidor",
+                            "canariasLocation": "Sin sede propia confirmada en Canarias. Garantía y servicio técnico a través de Worten y de la red oficial de la marca; verificar en tienda antes de prometer plazos.",
+                            "rating": 3,
+                            "verdict": "Lo Básico Bien Resuelto",
+                            "techSpecialty": "Pequeños aparatos de cuidado personal y bienestar: secadores y planchas, cortapelos y afeitadoras, higiene bucal, básculas corporales, masaje y mantas térmicas. Línea de cuidado del grupo Clatronic, paralela a ProfiCook en cocina.",
+                            "techArgument": "Para un secador, un cortapelos o una báscula sin gastar mucho, ProfiCare cumple con funciones claras y precio contenido. Compara potencia y accesorios frente a marcas especializadas.",
+                            "reputationSummary": "Presentada en la IFA de Berlín en 2017 como concepto hermano de ProfiCook dentro de Clatronic. Gama práctica de cuidado personal en toda Europa.",
+                            "accent": "#0057A8"
+            },
+            {
+                            "id": "jordan",
+                            "name": "Jordan",
+                            "category": "SALUD",
+                            "section": "Salud y cuidado personal",
+                            "tagline": "Cuidado bucal escandinavo desde 1927",
+                            "country": "Noruega 🇳🇴",
+                            "group": "Orkla (desde 2012)",
+                            "manufacturing": "Varía según modelo · ver etiqueta",
+                            "website": "https://www.jordanoralcare.com/es",
+                            "phone": "Consultar en tienda",
+                            "hasCanariasHQ": false,
+                            "canariasStatus": "Soporte central / distribuidor",
+                            "canariasLocation": "Sin sede propia confirmada en Canarias. Garantía y servicio técnico a través de Worten y de la red oficial de la marca; verificar en tienda antes de prometer plazos.",
+                            "rating": 4,
+                            "verdict": "Especialista Bucal",
+                            "techSpecialty": "Especialista en higiene bucodental: cepillos manuales para adultos y niños por edades, dentífricos, hilo y palillos interdentales y gama Green Clean. No es marca de cepillos eléctricos.",
+                            "techArgument": "Jordan lleva haciendo cepillos desde 1927 y ordena los infantiles por edad, así que acertar con tamaño y dureza es fácil. Si buscas cepillo manual bien diseñado, es una elección segura.",
+                            "reputationSummary": "Empresa noruega fundada en Oslo en 1837, familiar hasta su compra por Orkla en 2012. Líder de cepillos e interdentales en Escandinavia.",
+                            "accent": "#0057A8"
+            },
+            {
+                            "id": "miele",
+                            "name": "Miele",
+                            "category": "AMBOS",
+                            "section": "Electrodomésticos",
+                            "tagline": "La referencia premium alemana: «siempre mejor»",
+                            "country": "Alemania 🇩🇪",
+                            "group": "Grupo propio (empresa familiar Miele)",
+                            "manufacturing": "Principalmente Alemania y Europa · ver etiqueta",
+                            "website": "https://www.miele.es",
+                            "phone": "Consultar en tienda",
+                            "hasCanariasHQ": false,
+                            "canariasStatus": "Soporte central / distribuidor",
+                            "canariasLocation": "Sin sede propia confirmada en Canarias. Garantía y servicio técnico a través de Worten y de la red oficial de la marca; verificar en tienda antes de prometer plazos.",
+                            "rating": 5,
+                            "verdict": "Top Fiabilidad Premium",
+                            "techSpecialty": "Lavado, secado, lavavajillas, frío y cocina de gama alta, además de aspiración",
+                            "techArgument": "Empresa familiar alemana fundada en 1899 en Gütersloh, famosa por probar sus aparatos para una vida útil de 20 años. Es la marca premium clásica del gran electrodoméstico: se paga más, pero durabilidad, silencio y acabado están en otra liga.",
+                            "reputationSummary": "Una de las marcas mejor valoradas en fiabilidad por estudios de consumo europeos. Precio alto y repuestos caros, pero reputación de durar décadas.",
+                            "accent": "#8C0014"
+            },
+            {
+                            "id": "indesit",
+                            "name": "Indesit",
+                            "category": "GRANDE",
+                            "section": "Electrodomésticos",
+                            "tagline": "Gran electrodoméstico italiano, práctico y asequible",
+                            "country": "Italia 🇮🇹",
+                            "group": "Beko Europe (antes Whirlpool EMEA)",
+                            "manufacturing": "Varía según modelo · ver etiqueta",
+                            "website": "https://www.indesit.es",
+                            "phone": "Consultar en tienda",
+                            "hasCanariasHQ": false,
+                            "canariasStatus": "Soporte central / distribuidor",
+                            "canariasLocation": "Sin sede propia confirmada en Canarias. Garantía y servicio técnico a través de Worten y de la red oficial de la marca; verificar en tienda antes de prometer plazos.",
+                            "rating": 3,
+                            "verdict": "Buena Relación Calidad-Precio",
+                            "techSpecialty": "Lavadoras, frigoríficos, lavavajillas y cocción de gama media-baja",
+                            "techArgument": "Marca italiana nacida en 1975, pensada para familias que buscan lo esencial sin pagar gama premium. Tras pasar por Whirlpool, hoy forma parte de Beko Europe. Funciones claras y precios contenidos en lavado y frío.",
+                            "reputationSummary": "Marca muy implantada en Europa en gama accesible. Reputación de producto correcto para el día a día, sin pretensiones premium.",
+                            "accent": "#0057A8"
+            },
+            {
+                            "id": "breville",
+                            "name": "Breville",
+                            "category": "PAE",
+                            "section": "Electrodomésticos",
+                            "tagline": "Pequeño electrodoméstico británico para cocina y desayuno",
+                            "country": "Reino Unido 🇬🇧",
+                            "group": "Newell Brands (en Europa)",
+                            "manufacturing": "Varía según modelo · ver etiqueta",
+                            "website": "https://www.breville.co.uk",
+                            "phone": "Consultar en tienda",
+                            "hasCanariasHQ": false,
+                            "canariasStatus": "Soporte central / distribuidor",
+                            "canariasLocation": "Sin sede propia confirmada en Canarias. Garantía y servicio técnico a través de Worten y de la red oficial de la marca; verificar en tienda antes de prometer plazos.",
+                            "rating": 3,
+                            "verdict": "Gama Media Británica",
+                            "techSpecialty": "Hervidores, tostadoras, sandwicheras, batidoras y preparación de alimentos",
+                            "techArgument": "En Europa, Breville es la marca británica de pequeño electrodoméstico del grupo Newell, con mucha presencia en desayuno y cocina: hervidores, tostadoras y sandwicheras con recubrimientos tipo DuraCeramic. No confundir con la Breville australiana, que en Europa se vende como Sage.",
+                            "reputationSummary": "Marca conocida en Reino Unido y presente en España en gama media. Reputación correcta en desayuno y preparación sencilla.",
+                            "accent": "#5B2C6F"
+            },
+            {
+                            "id": "brita",
+                            "name": "Brita",
+                            "category": "MENAJE",
+                            "section": "Menaje de cocina",
+                            "tagline": "El especialista alemán en filtración de agua",
+                            "country": "Alemania 🇩🇪",
+                            "group": "Grupo propio (empresa familiar BRITA)",
+                            "manufacturing": "Varía según modelo · ver etiqueta",
+                            "website": "https://www.brita.es",
+                            "phone": "Consultar en tienda",
+                            "hasCanariasHQ": false,
+                            "canariasStatus": "Soporte central / distribuidor",
+                            "canariasLocation": "Sin sede propia confirmada en Canarias. Garantía y servicio técnico a través de Worten y de la red oficial de la marca; verificar en tienda antes de prometer plazos.",
+                            "rating": 4,
+                            "verdict": "Referente en Filtración",
+                            "techSpecialty": "Jarras filtrantes, cartuchos MAXTRA, botellas con filtro y sistemas para grifo",
+                            "techArgument": "Empresa familiar alemana fundada en 1966 en Taunusstein, especializada solo en filtrar agua. Sus jarras con cartuchos MAXTRA reducen cal y cloro, algo muy agradecido con el agua dura y para cuidar cafeteras y hervidores. Hay que cambiar el cartucho cada mes aproximadamente.",
+                            "reputationSummary": "Referente mundial en filtración doméstica. Su coste real está en los cartuchos de recambio, fáciles de encontrar.",
+                            "accent": "#0090B8"
+            },
+            {
+                            "id": "tristar",
+                            "name": "Tristar",
+                            "category": "PAE",
+                            "section": "Electrodomésticos",
+                            "tagline": "Pequeño electrodoméstico neerlandés a precio ajustado",
+                            "country": "Países Bajos 🇳🇱",
+                            "group": "Smartwares Group",
+                            "manufacturing": "Varía según modelo · ver etiqueta",
+                            "website": "https://www.tristar.eu",
+                            "phone": "Consultar en tienda",
+                            "hasCanariasHQ": false,
+                            "canariasStatus": "Soporte central / distribuidor",
+                            "canariasLocation": "Sin sede propia confirmada en Canarias. Garantía y servicio técnico a través de Worten y de la red oficial de la marca; verificar en tienda antes de prometer plazos.",
+                            "rating": 3,
+                            "verdict": "Opción Económica",
+                            "techSpecialty": "Freidoras de aire, aspiración, amasadoras, cafeteras, hervidores y calefacción",
+                            "techArgument": "Marca neerlandesa del grupo Smartwares con un catálogo enorme de pequeño electrodoméstico a precios contenidos: freidoras de aire, aspiradores, amasadoras y calefacción. Es la opción de presupuesto ajustado; conviene revisar potencia y capacidad modelo a modelo.",
+                            "reputationSummary": "Marca económica muy distribuida en Europa. Reputación funcional, por debajo de las marcas especialistas en acabados y posventa.",
+                            "accent": "#E85D04"
+            },
+            {
+                            "id": "princess",
+                            "name": "Princess",
+                            "category": "PAE",
+                            "section": "Electrodomésticos",
+                            "tagline": "Cocina pequeña neerlandesa, hermana de Tristar",
+                            "country": "Países Bajos 🇳🇱",
+                            "group": "Smartwares Group",
+                            "manufacturing": "Varía según modelo · ver etiqueta",
+                            "website": "https://www.princesshome.eu",
+                            "phone": "Consultar en tienda",
+                            "hasCanariasHQ": false,
+                            "canariasStatus": "Soporte central / distribuidor",
+                            "canariasLocation": "Sin sede propia confirmada en Canarias. Garantía y servicio técnico a través de Worten y de la red oficial de la marca; verificar en tienda antes de prometer plazos.",
+                            "rating": 3,
+                            "verdict": "Opción Económica",
+                            "techSpecialty": "Freidoras de aire, hervidores, batidoras y aparatos de cocina",
+                            "techArgument": "Marca neerlandesa del grupo Smartwares, el mismo de Tristar, centrada en cocina pequeña: freidoras de aire, hervidores y batidoras con diseño cuidado para su precio. Buena opción si el presupuesto manda y se revisa bien el modelo concreto.",
+                            "reputationSummary": "Marca accesible con presencia en toda Europa. Reputación correcta en gama económica, sin posicionamiento premium.",
+                            "accent": "#B02A30"
+            },
+            {
+                            "id": "ecovacs",
+                            "name": "Ecovacs",
+                            "category": "PAE",
+                            "section": "Electrodomésticos",
+                            "tagline": "Robots Deebot y limpiacristales Winbot",
+                            "country": "China 🇨🇳",
+                            "group": "Grupo propio (Ecovacs Robotics)",
+                            "manufacturing": "China",
+                            "website": "https://www.ecovacs.com/es",
+                            "phone": "Consultar en tienda",
+                            "hasCanariasHQ": false,
+                            "canariasStatus": "Soporte central / distribuidor",
+                            "canariasLocation": "Sin sede propia confirmada en Canarias. Garantía y servicio técnico a través de Worten y de la red oficial de la marca; verificar en tienda antes de prometer plazos.",
+                            "rating": 4,
+                            "verdict": "Especialista en Robots",
+                            "techSpecialty": "Robots aspiradores Deebot, robots limpiacristales Winbot y cortacéspedes robot",
+                            "techArgument": "Empresa china fundada en 1998 en Suzhou, especializada solo en robots domésticos: aspiradores Deebot con estaciones de autovaciado y fregado, y los limpiacristales Winbot. Si buscas robot, es de las especialistas a comparar junto a iRobot y Dreame.",
+                            "reputationSummary": "Una de las grandes marcas mundiales de robots de limpieza, con reputación tecnológica alta en su nicho.",
+                            "accent": "#0077B6"
+            },
+            {
+                            "id": "foodsaver",
+                            "name": "FoodSaver",
+                            "category": "PAE",
+                            "section": "Electrodomésticos",
+                            "tagline": "El envasado al vacío doméstico de referencia",
+                            "country": "Estados Unidos 🇺🇸",
+                            "group": "Newell Brands",
+                            "manufacturing": "Varía según modelo · ver etiqueta",
+                            "website": "https://www.foodsaver.com",
+                            "phone": "Consultar en tienda",
+                            "hasCanariasHQ": false,
+                            "canariasStatus": "Soporte central / distribuidor",
+                            "canariasLocation": "Sin sede propia confirmada en Canarias. Garantía y servicio técnico a través de Worten y de la red oficial de la marca; verificar en tienda antes de prometer plazos.",
+                            "rating": 4,
+                            "verdict": "Referente en Vacío",
+                            "techSpecialty": "Envasadoras al vacío domésticas, bolsas y rollos de vacío",
+                            "techArgument": "Marca americana especializada en conservación al vacío en casa: envasadoras, bolsas y rollos para alargar la vida de los alimentos y cocinar sous-vide. Al ser especialista, su gama de consumibles es amplia y fácil de reponer.",
+                            "reputationSummary": "Referente internacional en envasado doméstico al vacío, dentro de Newell Brands. Reputación sólida en su categoría.",
+                            "accent": "#007A3D"
+            },
+            {
+                            "id": "panasonic",
+                            "name": "Panasonic",
+                            "category": "AMBOS",
+                            "section": "Electrodomésticos",
+                            "tagline": "Gigante japonés; en Worten Canarias, sobre todo climatización",
+                            "country": "Japón 🇯🇵",
+                            "group": "Panasonic Holdings",
+                            "manufacturing": "Varía según modelo · ver etiqueta",
+                            "website": "https://www.panasonic.com/es",
+                            "phone": "Consultar en tienda",
+                            "hasCanariasHQ": false,
+                            "canariasStatus": "Soporte central / distribuidor",
+                            "canariasLocation": "Sin sede propia confirmada en Canarias. Garantía y servicio técnico a través de Worten y de la red oficial de la marca; verificar en tienda antes de prometer plazos.",
+                            "rating": 4,
+                            "verdict": "Marca Japonesa Fiable",
+                            "techSpecialty": "Aire acondicionado y climatización (en Worten Canarias); también electrónica y cuidado personal en otros canales",
+                            "techArgument": "Multinacional japonesa fundada en 1918 en Osaka. En Worten Canarias su presencia en electrodomésticos es sobre todo aire acondicionado, con equipos inverter eficientes y buena red técnica de clima. Es una de las marcas japonesas clásicas en climatización.",
+                            "reputationSummary": "Reputación histórica de fiabilidad en electrónica y climatización. En Canarias conviene confirmar instalador y garantía del equipo concreto.",
+                            "accent": "#0057A8"
+            },
+            {
+                            "id": "fujitsu",
+                            "name": "Fujitsu",
+                            "category": "GRANDE",
+                            "section": "Electrodomésticos",
+                            "tagline": "Climatización japonesa especializada",
+                            "country": "Japón 🇯🇵",
+                            "group": "Fujitsu General",
+                            "manufacturing": "Varía según modelo · ver etiqueta",
+                            "website": "https://www.fujitsu-general.com/es",
+                            "phone": "Consultar en tienda",
+                            "hasCanariasHQ": false,
+                            "canariasStatus": "Soporte central / distribuidor",
+                            "canariasLocation": "Sin sede propia confirmada en Canarias. Garantía y servicio técnico a través de Worten y de la red oficial de la marca; verificar en tienda antes de prometer plazos.",
+                            "rating": 4,
+                            "verdict": "Especialista en Clima",
+                            "techSpecialty": "Aire acondicionado doméstico y comercial, bombas de calor",
+                            "techArgument": "Fujitsu General es la división japonesa especializada en climatización, con mucha implantación en España en aire acondicionado doméstico: equipos inverter silenciosos y eficientes, pensados para funcionar muchas horas. Como en todo clima, la instalación y el instalador importan tanto como la marca.",
+                            "reputationSummary": "Referente en climatización en España desde hace décadas, con buena reputación en eficiencia y silencio.",
+                            "accent": "#D90429"
             }
         ];
 
@@ -1518,6 +2874,35 @@
             return html;
         }
 
+
+        // Color por categoría y acento propio de cada marca (identidad visual, sin perder legibilidad)
+        const categoryColors = {
+            'Electrodomésticos': '#E30613',
+            'Café y cápsulas': '#7C4A21',
+            'Menaje de cocina': '#0F766E',
+            'Accesorios y recambios': '#475569',
+            'Salud y cuidado personal': '#7C3AED'
+        };
+        const brandAccents = {
+            bosch:'#D5001C', balay:'#E30613', lg:'#A50034', dyson:'#111111', samsung:'#1428A0',
+            siemens:'#009999', aeg:'#C8102E', delonghi:'#1B365D', becken:'#E30613', kunft:'#0057A8',
+            hisense:'#00A19A', haier:'#005AAA', cecotec:'#111111', ninja:'#111111', cosori:'#E4002B',
+            teka:'#C8102E', whirlpool:'#8A5A00', candy:'#E30613', moulinex:'#E30613', rowenta:'#111111',
+            braun:'#111111', philips:'#0B5ED7', taurus:'#E30613', orbegozo:'#0057A8', irobot:'#5A8D00',
+            xiaomi:'#D35400', midea:'#0099D8', smeg:'#C8102E'
+        };
+        function getBrandSection(brand) {
+            if (brand.section) return brand.section;
+            if (brand.category === 'CAFE') return 'Café y cápsulas';
+            if (brand.category === 'MENAJE') return 'Menaje de cocina';
+            if (brand.category === 'ACCESORIOS') return 'Accesorios y recambios';
+            if (brand.category === 'SALUD') return 'Salud y cuidado personal';
+            return 'Electrodomésticos';
+        }
+        function getBrandAccent(brand) {
+            return brand.accent || brandAccents[brand.id] || categoryColors[getBrandSection(brand)] || '#E30613';
+        }
+
         // Obtener etiqueta legible de categoría
         function getCategoryLabel(cat) {
             switch(cat) {
@@ -1525,6 +2910,10 @@
                 case 'PAE': return 'Pequeño Electrodoméstico (PAE)';
                 case 'PROPIA': return 'Marca Propia Worten';
                 case 'AMBOS': return 'GAE y PAE';
+                case 'CAFE': return 'Café y cápsulas';
+                case 'MENAJE': return 'Menaje de cocina';
+                case 'ACCESORIOS': return 'Accesorios y recambios';
+                case 'SALUD': return 'Salud y cuidado personal';
                 default: return 'Electrodomésticos';
             }
         }
@@ -1555,25 +2944,36 @@
             input.focus();
         }
 
+        // Normalizar para buscar sin acentos ni apóstrofos:
+        // «delonghi», «De'Longhi» y «de longhi» encuentran lo mismo.
+        function normalizeSearch(str) {
+            return (str || '').toLowerCase().normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .replace(/['’`´\s\-+&]/g, '');
+        }
+
         // Filtrar y ordenar marcas
         function filterBrands() {
-            const query = document.getElementById('searchInput').value.trim().toLowerCase();
+            const rawQuery = document.getElementById('searchInput').value.trim();
+            const query = normalizeSearch(rawQuery);
             const sortBy = document.getElementById('sortSelect').value;
             const clearBtn = document.getElementById('clearSearchBtn');
 
-            if (query.length > 0) {
+            if (rawQuery.length > 0) {
                 clearBtn.classList.remove('hidden');
             } else {
                 clearBtn.classList.add('hidden');
             }
 
             let filtered = brandsData.filter(brand => {
-                const matchesSearch = 
-                    brand.name.toLowerCase().includes(query) ||
-                    brand.country.toLowerCase().includes(query) ||
-                    brand.tagline.toLowerCase().includes(query) ||
-                    brand.canariasLocation.toLowerCase().includes(query) ||
-                    (brand.techSpecialty && brand.techSpecialty.toLowerCase().includes(query));
+                const matchesSearch = !query ||
+                    normalizeSearch(brand.name).includes(query) ||
+                    normalizeSearch(brand.country).includes(query) ||
+                    normalizeSearch(brand.tagline).includes(query) ||
+                    normalizeSearch(brand.canariasLocation).includes(query) ||
+                    (brand.techSpecialty && normalizeSearch(brand.techSpecialty).includes(query)) ||
+                    normalizeSearch(getBrandSection(brand)).includes(query) ||
+                    (brand.group && normalizeSearch(brand.group).includes(query));
 
                 let matchesCat = true;
                 if (currentCategory === 'GRANDE') {
@@ -1582,6 +2982,8 @@
                     matchesCat = (brand.category === 'PAE' || brand.category === 'AMBOS');
                 } else if (currentCategory === 'PROPIA') {
                     matchesCat = (brand.category === 'PROPIA');
+                } else if (['CAFE','MENAJE','ACCESORIOS','SALUD'].includes(currentCategory)) {
+                    matchesCat = (brand.category === currentCategory);
                 }
 
                 return matchesSearch && matchesCat;
@@ -1632,14 +3034,15 @@
                     ? `<span class="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full"><i class="ph-fill ph-map-pin text-emerald-600"></i> Sede/<span class="underline decoration-dotted cursor-pointer" onclick="event.stopPropagation(); openAcronymModal('SAT')">SAT</span> Canarias</span>`
                     : `<span class="inline-flex items-center gap-1 text-[11px] font-medium text-gray-500 bg-gray-100 px-2.5 py-0.5 rounded-full"><i class="ph-bold ph-truck"></i> Soporte Central</span>`;
 
+                card.style.setProperty('--brand-accent', getBrandAccent(brand));
                 card.innerHTML = `
-                    <!-- Acento superior rojo al pasar el ratón -->
-                    <div class="absolute top-0 left-0 right-0 h-1.5 bg-worten-red ${isSelectedToCompare ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'} transition-opacity"></div>
+                    <!-- Acento superior con el color de la marca -->
+                    <div class="brand-accent-bar absolute top-0 left-0 right-0 h-1.5 ${isSelectedToCompare ? 'opacity-100' : 'opacity-70 group-hover:opacity-100'} transition-opacity"></div>
                     
                     <div>
                         <!-- Fila Superior: Categoría y País -->
                         <div class="flex items-center justify-between gap-2 mb-3">
-                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-worten-red bg-worten-lightRed px-2.5 py-1 rounded-full">
+                            <span class="brand-accent-badge text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full">
                                 ${formatAcronyms(getCategoryLabel(brand.category))}
                             </span>
                             <span class="text-xs font-semibold text-gray-500">${formatAcronyms(brand.country)}</span>
@@ -1743,83 +3146,6 @@
             }
         }
 
-        // Abrir Modal de Comparativa Técnica
-        function openCompareModal() {
-            if (compareList.length < 2) {
-                showToast('Selecciona al menos 2 marcas para comparar');
-                return;
-            }
-
-            const selectedBrands = compareList.map(id => brandsData.find(b => b.id === id)).filter(Boolean);
-            const container = document.getElementById('compareTableContainer');
-
-            const colsClass = selectedBrands.length === 3 ? 'grid-cols-4' : 'grid-cols-3';
-
-            let html = `
-                <div class="grid ${colsClass} gap-3 items-stretch">
-                    <!-- Columna de etiquetas -->
-                    <div class="flex flex-col justify-between space-y-3 pt-24">
-                        <div class="h-14 flex items-center text-xs font-extrabold uppercase tracking-wider text-gray-500 bg-gray-100 px-3.5 rounded-2xl">Valoración Usuarios</div>
-                        <div class="h-14 flex items-center text-xs font-extrabold uppercase tracking-wider text-gray-500 bg-gray-100 px-3.5 rounded-2xl">País y Grupo</div>
-                        <div class="h-24 flex items-center text-xs font-extrabold uppercase tracking-wider text-worten-red bg-worten-lightRed px-3.5 rounded-2xl">Tecnología Clave</div>
-                        <div class="flex-1 min-h-[140px] flex items-center text-xs font-extrabold uppercase tracking-wider text-amber-800 bg-amber-50 px-3.5 rounded-2xl">Argumento Técnico para el Cliente</div>
-                        <div class="h-28 flex items-center text-xs font-extrabold uppercase tracking-wider text-emerald-800 bg-emerald-50 px-3.5 rounded-2xl">Soporte y SAT en Canarias</div>
-                    </div>
-            `;
-
-            selectedBrands.forEach(brand => {
-                html += `
-                    <div class="flex flex-col justify-between space-y-3 bg-white border border-gray-200 rounded-3xl p-3.5 shadow-xs">
-                        <!-- Cabecera Marca -->
-                        <div class="h-20 flex flex-col items-center justify-center text-center border-b border-gray-100 pb-2">
-                            <span class="text-[10px] font-bold uppercase text-worten-red bg-worten-lightRed px-2.5 py-0.5 rounded-full mb-1">${formatAcronyms(getCategoryLabel(brand.category))}</span>
-                            <h3 class="text-xl font-black text-gray-900">${brand.name}</h3>
-                        </div>
-
-                        <!-- Valoración -->
-                        <div class="h-14 flex flex-col items-center justify-center bg-gray-50 rounded-2xl px-2">
-                            <div class="flex items-center gap-0.5 text-sm">${renderStarsHTML(brand.rating, false)}</div>
-                            <span class="text-[11px] font-bold text-gray-700 mt-0.5">${brand.rating}.0/5 · ${brand.verdict}</span>
-                        </div>
-
-                        <!-- País -->
-                        <div class="h-14 flex items-center justify-center text-center text-xs font-bold text-gray-800 bg-gray-50 rounded-2xl px-2">
-                            ${formatAcronyms(brand.country)}
-                        </div>
-
-                        <!-- Tecnología Clave -->
-                        <div class="h-24 flex items-center justify-center text-center text-xs font-bold text-gray-900 bg-worten-lightRed/40 border border-red-100 rounded-2xl p-2.5 leading-snug">
-                            ${formatAcronyms(brand.techSpecialty || 'Tecnología estándar de gama')}
-                        </div>
-
-                        <!-- Argumento Técnico -->
-                        <div class="flex-1 min-h-[140px] flex items-center text-xs text-gray-700 bg-amber-50/60 border border-amber-200/70 rounded-2xl p-3 leading-relaxed">
-                            ${formatAcronyms(brand.techArgument || brand.reputationSummary)}
-                        </div>
-
-                        <!-- Soporte Canarias -->
-                        <div class="h-28 flex flex-col justify-center text-center bg-emerald-50/60 border border-emerald-200/70 rounded-2xl p-2.5">
-                            <span class="text-[11px] font-extrabold text-emerald-800 mb-1">${formatAcronyms(brand.canariasStatus)}</span>
-                            <p class="text-[11px] text-gray-600 line-clamp-3 leading-tight">${formatAcronyms(brand.canariasLocation)}</p>
-                        </div>
-                    </div>
-                `;
-            });
-
-            html += `</div>`;
-            container.innerHTML = html;
-
-            document.getElementById('compareModal').classList.remove('hidden');
-            document.body.style.overflow = 'hidden';
-        }
-
-        // Cerrar Modal Comparador
-        function closeCompareModal(event) {
-            if (event && event.target !== event.currentTarget) return;
-            document.getElementById('compareModal').classList.add('hidden');
-            document.body.style.overflow = '';
-        }
-
         // Abrir Modal de Ficha Técnica
         function openDetailModal(brandId) {
             const brand = brandsData.find(b => b.id === brandId);
@@ -1827,9 +3153,19 @@
 
             currentModalBrandId = brandId;
 
-            document.getElementById('modalCategoryBadge').innerHTML = formatAcronyms(getCategoryLabel(brand.category));
+            const modalBadge = document.getElementById('modalCategoryBadge');
+            modalBadge.innerHTML = formatAcronyms(getCategoryLabel(brand.category));
+            modalBadge.style.setProperty('--brand-accent', getBrandAccent(brand));
+            modalBadge.classList.add('brand-accent-badge');
+            modalBadge.style.background = '#ffffff'; // fondo blanco: el texto en color de marca se lee sobre la cabecera roja
             document.getElementById('modalOriginBadge').innerHTML = formatAcronyms(brand.country);
             document.getElementById('modalBrandName').textContent = brand.name;
+            // Origen, grupo y fabricación por separado (sin mezclarlos):
+            // el grupo viene entre paréntesis en el dato de país cuando existe.
+            const countryMatch = (brand.country || '').match(/^(.*?)\s*\((.+)\)\s*$/);
+            document.getElementById('modalOriginCountry').textContent = countryMatch ? countryMatch[1].trim() : (brand.country || '—');
+            document.getElementById('modalOriginGroup').textContent = brand.group || (countryMatch ? countryMatch[2].trim() : 'Grupo propio');
+            document.getElementById('modalOriginManufacturing').textContent = brand.manufacturing || 'Varía según modelo · ver etiqueta';
             
             // Narrativa estructurada sin redundancias de país ni repeticiones léxicas
             const cleanTagline = brand.tagline.charAt(0).toLowerCase() + brand.tagline.slice(1);
