@@ -962,6 +962,15 @@
             document.body.style.overflow = 'hidden';
         }
 
+        // Cerrar Modal de Comparativa Técnica (X, botón «Cerrar Comparativa», fondo y Escape)
+        function closeCompareModal(event) {
+            if (event && event.target !== event.currentTarget) return;
+            document.getElementById('compareModal').classList.add('hidden');
+            if (document.getElementById('detailModal').classList.contains('hidden')) {
+                document.body.style.overflow = '';
+            }
+        }
+
         // Renderizar la tabla comparativa según el electrodoméstico elegido en el desplegable
         // Vista apilada súper legible en móviles y columnas lado a lado en escritorio (lg:)
         function renderCompareResults() {
